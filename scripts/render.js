@@ -17,7 +17,10 @@ function image(id,alt,size,priority=false,cls=''){
  const source=ext=>`<source type="image/${ext}" srcset="${widths.map(n=>asset(id+'-'+n+'.'+ext)+' '+n+'w').join(', ')}" sizes="${size}">`;
  return `<picture class="${cls}">${source('avif')}${source('webp')}<img src="${asset(id+'-display.jpg')}" alt="${e(alt)}" width="${w}" height="${h}" draggable="false" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
 }
-const portrait=image('joseph-huckabee','Portrait of Joseph Huckabee','255px',true,'portrait');
+function portrait(id){
+ const stacked=id==='index'?'37.99rem':'47.99rem';
+ return image('joseph-huckabee','Portrait of Joseph Huckabee',`(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
+}
 function cards(items){
  return items.map((p,i)=>`<a class="project" id="${p.slug}" href="${pathFor(p)}" data-categories="${p.categories.join(' ')}">
     <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,cardSizes,i===0)}${p.watermark?'<span class="mark" aria-hidden="true">© Joseph Huckabee</span>':''}</div>
@@ -100,7 +103,7 @@ function page(id,info,items,p){
  else if(id==='resume')main=template('resume',{linkedin});
  else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>Updated December 24, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Contact Joseph Huckabee</a> or message me on ${linkedin}.</p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
- else main=template(id==='index'?'home':id,{portrait,linkedin,github,resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
+ else main=template(id==='index'?'home':id,{portrait:portrait(id),linkedin,github,resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;
  return template('project-page',{nav,meta,main,kind:p?'detail '+p.type:id,scripts:script?'<script defer src="/'+script+'.js"></script>':'',year:new Date().getFullYear()});
 }

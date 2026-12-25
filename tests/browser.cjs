@@ -32,9 +32,14 @@ routes.push('/missing/path');
     const nav=rect('.mast nav'),toggle=rect('.theme');
     if(rect('main').top+1<rect('.mast').bottom||
        (nav.right>toggle.left+1&&nav.bottom>toggle.top+1&&toggle.bottom>nav.top+1))errors.push('header');
-    if($('.intro .portrait')&&innerWidth<768){
-      const width=rect('.intro .portrait img').width;
-      if(width<Math.min(rect('.intro').width*.65,250)||width>255)errors.push('mobile portrait width '+width);
+    if($('picture.portrait')){
+      const photo=$('picture.portrait img'),r=photo.getBoundingClientRect();
+      const intro=rect('.intro,.about-intro'),copy=rect('.intro>div,.about-title');
+      if(Math.abs(r.height-r.width*photo.naturalHeight/photo.naturalWidth)>1||
+         Math.abs(rect('picture.portrait').height-r.height)>1)errors.push('portrait proportions');
+      if(r.right>intro.right+1||r.left<intro.left-1||r.bottom>intro.bottom+1||
+         (r.left<copy.right&&r.top<copy.bottom))errors.push('portrait placement');
+      if(innerWidth>=768&&(r.width<intro.width*.25||r.width>intro.width*.36))errors.push('portrait scale '+r.width);
     }
     if($('#projects')){
       const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:4;
@@ -76,8 +81,16 @@ routes.push('/missing/path');
      for(const theme of ['light','dark']){
        if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme').click();
        await settle();await audit([route,width,theme]);
-       if(['/work.html','/','/art-direction/dusk-til-dawn.html','/case-studies/historical-glass-museum.html','/contact.html'].includes(route)&&[1440,390,320].includes(width))await snap((route.split('/').pop()||'home')+width+theme);
+       if(['/work.html','/','/about.html','/art-direction/dusk-til-dawn.html','/case-studies/historical-glass-museum.html','/contact.html'].includes(route)&&[1440,390,320].includes(width))await snap((route.split('/').pop()||'home')+width+theme);
      }
+    }
+   }
+   if(route==='/'||route==='/about.html'){
+    for(const [w,h] of [[320,568],[360,640],[375,667],[390,720],[390,844],[430,785],[430,932],[607,900],[608,900],[667,375],[844,390],[1280,720]]){
+     await viewport(w,h);
+     await checkLayout([route,w,h]);
+     const photo=await page.locator('picture.portrait img').boundingBox();
+     if((route==='/'||h>w)&&(photo.y+photo.height>h+1||photo.width<Math.min(w*.44,180)))problems.push([route,w,h,'portrait fit',photo]);
     }
    }
    await viewport(320,640);
