@@ -8,9 +8,9 @@ The Wireframes & Prototypes section was removed from all four website case studi
 
 - Local source: `/Users/josephhuckabee/Desktop/Code/2025_hair_port`.
 - Origin: https://github.com/josephhuckabee/josephhuckabeehair
-- Live site: https://josephhuckabee.com
+- Live site: https://josephhuckabee.github.io/josephhuckabeehair/
 - Read: `index.html`, `portfolio.html`, `services.html`, `contact.html`, `js/script.js`, `css/style.css`, and `netlify/functions/instagram-feed.js`.
-- Live homepage, `/portfolio`, `/services`, and `/contact` returned HTTP 200. This was a read-only check; no forms were submitted or social-provider configuration verified.
+- The GitHub Pages homepage, `portfolio.html`, `services.html`, and `contact.html` returned HTTP 200. No forms were submitted or social-provider configuration verified.
 - The current Contact page is labeled Hair Notes and uses a signup/message form. The write-up does not claim a working appointment scheduler or verified signup delivery.
 - `7543183`: Appointments navigation label changed to Contact; labeled social icons added. The same diff also changes active navigation markup; no fully validated active-navigation behavior is claimed.
 - `9ddfb12`: responsive hero image sizing, image `sizes` values, dynamic viewport behavior, and mobile overflow/safe-area adjustments.

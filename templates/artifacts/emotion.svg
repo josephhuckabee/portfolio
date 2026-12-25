@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-labelledby="title description">
+<title id="title">Optional emotional journey graph</title>
+<desc id="description">Empty chart for four stages. Add observed values to the table, describe the trend here, and label each point before use.</desc>
+<rect width="820" height="330" fill="#fffaf1"/>
+<g fill="none" stroke="#575757"><path d="M145 40V265H770M145 50H770M145 150H770M145 250H770"/></g>
+<g font-family="Arial,sans-serif" font-size="18" fill="#151412">
+<text x="25" y="55">Positive</text><text x="25" y="155">Neutral</text><text x="25" y="255">Negative</text>
+<text x="170" y="300">Stage A</text><text x="330" y="300">Stage B</text><text x="490" y="300">Stage C</text><text x="650" y="300">Stage D</text>
+</g>
+<!-- Add x,y pairs at x = 200, 360, 520, 680. Choose y from 50 through 250. -->
+<polyline points="" stroke="#1448af" stroke-width="4" fill="none"/>
+</svg>

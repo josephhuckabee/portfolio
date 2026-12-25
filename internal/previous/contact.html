@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Joseph Huckabee</title>
+  <meta name="description" content="Contact Joseph Huckabee about product design, UX, art direction, and editorial collaborations.">
+  <meta name="author" content="Joseph Huckabee">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Portrait of Joseph Huckabee, multidisciplinary designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact | Joseph Huckabee">
+  <meta name="twitter:description" content="Contact Joseph Huckabee about product design, UX, art direction, and editorial collaborations.">
+  <meta name="twitter:image" content="https://builtbyjoseph.com/2027_HEADSHOT.png">
+  <link rel="canonical" href="https://builtbyjoseph.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Joseph Huckabee">
+  <meta property="og:description" content="Contact Joseph Huckabee about product design, UX, art direction, and editorial collaborations.">
+  <meta property="og:url" content="https://builtbyjoseph.com/contact.html">
+  <meta property="og:site_name" content="Built by Joseph">
+  <meta property="og:image" content="https://builtbyjoseph.com/2027_HEADSHOT.png">
+
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Joseph Huckabee",
+      "url": "https://builtbyjoseph.com",
+      "jobTitle": "Multidisciplinary Designer",
+      "homeLocation": "New York, NY",
+      "image": "https://builtbyjoseph.com/2027_HEADSHOT.png",
+      "knowsAbout": ["product design", "art direction", "user experience", "visual communication", "brand identity", "accessibility"],
+      "description": "Joseph Huckabee is a multidisciplinary designer in New York City specializing in Product Design & Art Direction."
+    }
+  </script>
+</head>
+<body class="portfolio contact-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" hidden>Dark</button>
+  </header>
+
+  <main id="main" role="main">
+    <section class="contact-modal-page" aria-labelledby="contact-heading">
+      <a class="contact-close" href="index.html">Close</a>
+      <p class="contact-eyebrow">Contact</p>
+      <h1 id="contact-heading">Tell me about your project.</h1>
+      <form id="contact-form" class="contact-form" name="contact" action="/api/contact" method="POST" aria-label="Contact form">
+        <fieldset>
+          <legend>Quick contact form</legend>
+          <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;" />
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+
+          <button type="submit">Send</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; Joseph Huckabee. All rights reserved.</p>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<div class="contact-layout">
+  <div><p class="eyebrow">Contact / New York City</p>
+    <h1>Get in touch</h1>
+    <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
+    <p>You can also reach me on {{linkedin}}.</p>
+  </div>
+  <form id="contact" action="/api/contact" method="post">
+    <p>All fields are required.</p>
+    <div hidden><label>Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <label for="name">Name</label>
+    <input required id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
+    <p class="error" id="name-error"></p>
+    <label for="email">Email</label>
+    <input required id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+    <p class="error" id="email-error"></p>
+    <label for="subject">Subject</label>
+    <input required id="subject" name="subject" maxlength="150" aria-describedby="subject-error">
+    <p class="error" id="subject-error"></p>
+    <label for="message">Message</label>
+    <textarea required id="message" name="message" rows="6" maxlength="3000" aria-describedby="message-error"></textarea>
+    <p class="error" id="message-error"></p>
+    <p>I’ll use these details to respond. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
+    <div id="challenge"></div>
+    <button class="action" type="submit">Send message →</button>
+    <p id="feedback" role="status" tabindex="-1"></p>
+  </form>
+</div>

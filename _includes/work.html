@@ -1,0 +1,11 @@
+<h1 class="sr">Work by Joseph Huckabee</h1>
+<div class="filter-row">
+  <div class="filters" role="group" aria-label="Filter projects" hidden>
+    <button type="button" data-filter="all" aria-pressed="true" aria-controls="projects">All</button>
+    <button type="button" data-filter="product-design" aria-pressed="false" aria-controls="projects">Product Design</button>
+    <button type="button" data-filter="art-direction" aria-pressed="false" aria-controls="projects">Art Direction</button>
+  </div>
+  <p role="status" aria-atomic="true" id="count">{{count}}</p>
+</div>
+<div id="projects" class="work-grid">{{cards}}</div>
+<p id="empty" {{empty}}>No projects in this category. <a href="/work.html">See all work</a></p>

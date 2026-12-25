@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- Generated from projects.js and project content. Run node scripts/build-case-studies.js to refresh. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hair Color Portfolio | Product Design | Joseph Huckabee</title>
+  <meta name="description" content="Full-width photography puts color and texture first. Visitors can enlarge individual images, compare services, and get in touch from the same site.">
+  <meta name="author" content="Joseph Huckabee, Multidisciplinary Designer">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta property="og:title" content="Hair Color Portfolio | Joseph Huckabee">
+  <meta property="og:description" content="Full-width photography puts color and texture first. Visitors can enlarge individual images, compare services, and get in touch from the same site.">
+  <meta property="og:image" content="https://builtbyjoseph.com/images/web-design/hair-color-portfolio.jpg">
+  <meta property="og:image:alt" content="A full-width gallery of three hair color portraits with links to the portfolio and contact page.">
+  <meta property="og:url" content="https://builtbyjoseph.com/case-studies/hair-color-portfolio.html">
+  <link rel="canonical" href="https://builtbyjoseph.com/case-studies/hair-color-portfolio.html">
+  <link href="../style.css" rel="stylesheet">
+  <link href="../case-studies/case-studies.css" rel="stylesheet">
+  <script src="../main.js" defer></script>
+</head>
+<body class="portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work.html" aria-current="location">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" hidden>Dark</button>
+  </header>
+  <main id="main" class="detail-page study-page">
+    <a class="text-link back-link" href="../work.html?category=product-design">← Product Design</a>
+    <div class="detail-intro">
+      <p class="eyebrow">Product Design / Case Study</p>
+      <h1>Hair Color Portfolio</h1>
+      <p>Full-width photography puts color and texture first. Visitors can enlarge individual images, compare services, and get in touch from the same site.</p>
+      <div class="work-actions" id="project-links"><a class="project-link" href="https://josephhuckabee.com" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+<a class="project-link" href="https://github.com/josephhuckabee/josephhuckabeehair" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div>
+    </div>
+    <img class="study-preview" src="../images/web-design/hair-color-portfolio.jpg" alt="A full-width gallery of three hair color portraits with links to the portfolio and contact page." width="1600" height="1000" decoding="async">
+    <div class="study-sections">
+      <section class="study-section" aria-labelledby="project-overview">
+        <h2 id="project-overview"><span>01.</span> Project Overview</h2>
+        <div class="study-copy">
+          <p>A photography-led portfolio for a personal service business.
+I built JosephHuckabee.com to present my hair-color work, explain services, and give visitors routes to learn more and make contact. The experience uses the work itself as its primary introduction.</p>
+          <p><strong>Project type</strong> — Personal brand and service portfolio.</p>
+          <p>The core journey is simple: discover the work, explore the portfolio or service menu, then follow the contact route. Supporting biography and social links give visitors additional context.</p>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="problem-statement">
+        <h2 id="problem-statement"><span>02.</span> Problem Statement</h2>
+        <div class="study-copy">
+          <p>For a visual service, visitors need to judge the work before deciding whether to take the next step. A strong photographic presentation still needs understandable navigation and useful service information.</p>
+          <p>The design challenge was to balance an expressive image-led introduction with practical routes to the full portfolio, biography, services, and contact. Large image files and animated presentation also introduced performance and motion considerations.</p>
+          <p><strong>Put the work first</strong> — Make hair-color photography the dominant content while keeping the business identity and next actions readable.</p>
+          <p><strong>Make browsing practical</strong> — Provide a dedicated gallery, larger image views, a service menu, and a consistent route back to navigation.</p>
+          <p><strong>Support smaller screens and different access needs</strong> — Adapt image sizing, manage motion, provide keyboard-operable interactions, and use explicit form labels.</p>
+          <p><strong>Keep the portfolio maintainable</strong> — Separate page markup, shared styles, and interaction scripts, and retain a static image fallback for the optional social feed.</p>
+          <details><summary>Scope of the brief</summary><p>These are design requirements evident in the implementation, not findings from a documented customer study. No previous-site usability baseline was available.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="role-responsibilities">
+        <h2 id="role-responsibilities"><span>03.</span> Role &amp; Responsibilities</h2>
+        <div class="study-copy">
+          <p><strong>Work shown</strong> — Interface design, responsive layouts, image presentation, and front-end implementation.</p>
+          <details><summary>Implementation notes</summary><p><strong>Technology</strong> — HTML, CSS, and vanilla JavaScript, with Netlify form markup and an optional serverless Instagram integration in the source.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="information-architecture" id="design-process">
+        <h2 id="information-architecture"><span>06.</span> Information Architecture</h2>
+        <div class="study-copy">
+          <p><strong>Information architecture</strong> — Home, Bio, Portfolio, Services, and Contact provide separate destinations for discovery, background, visual evaluation, service details, and communication. Instagram and TikTok links extend the personal brand beyond the site.</p>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="user-flows">
+        <h2 id="user-flows"><span>07.</span> User Flows</h2>
+        <div class="study-copy">
+          <p><strong>Browsing a gallery</strong> — Clients can enlarge a photo, read its caption, and return to the same spot in the gallery. The service menu pairs each treatment with its duration.</p>
+          <details><summary>Interaction details</summary><p><strong>Image browsing</strong> — The portfolio grid supports enlarged image views with captions. The implementation responds to click, Enter, and Space, moves focus to the close control, and returns it to the selected image when the viewer closes. A full modal keyboard audit has not been documented.</p>
+<p><strong>Communication</strong> — The current Contact page presents a Hair Notes signup/message form rather than an appointment scheduler. Its fields and button copy establish a communication interface; provider delivery, mailing-list operations, and booking outcomes have not been verified.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="visual-identity-design-system">
+        <h2 id="visual-identity-design-system"><span>09.</span> Visual Identity &amp; Design System</h2>
+        <div class="study-copy">
+          <p><strong>Visual hierarchy</strong> — Large photographs introduce the work; concise positioning copy and Contact/View portfolio actions create a next step. The service page groups offerings by name, description, and duration, while a contrasting display style separates headings from body text.</p>
+          <p><strong>Motion and performance</strong> — The carousel includes pause/resume controls and checks the visitor’s reduced-motion preference. It pauses when the document is hidden. Responsive image variants, explicit dimensions, lazy loading for later images, and prioritized initial images address the demands of a photography-heavy page.</p>
+          <figure><img src="../images/web-design/hair-gallery.jpg" alt="Existing desktop capture of Joseph Huckabee’s hair portfolio, showing large photographs, navigation, introductory copy, and contact and portfolio buttons." loading="lazy" decoding="async"><figcaption>Existing portfolio capture. It documents a version of the interface and may differ from the current live site.</figcaption></figure>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="usability-testing-iterations">
+        <h2 id="usability-testing-iterations"><span>12.</span> Design Iterations</h2>
+        <div class="study-copy">
+          <p><strong>Framing the photographs</strong> — I adjusted the width and focal point of the opening images for desktop and added a layout for intermediate screen sizes. On phones, the page can scroll as the browser controls change the available space.</p>
+          <p><strong>Naming the next step</strong> — I changed “Appointments” to “Contact” because the page offers a way to send a message. The label tells visitors what they can do before they follow the link.</p>
+          <details><summary>Revision history</summary><p><strong>Adjusting the photographic hero</strong> — Revision 9ddfb12 changed desktop image widths and focal positioning, introduced intermediate-screen sizing, and aligned the image sizes attribute with the layout. The result is a more explicitly controlled image presentation across breakpoints; no load-time improvement was measured.</p>
+<p><strong>Handling mobile viewport space</strong> — The same revision moved from a tightly constrained small-screen layout toward dynamic viewport sizing, normal vertical overflow, and safe-area-aware bottom padding. A later revision, fb26d41, adjusted the mobile header grid and expanded the mobile layout breakpoint.</p>
+<p><strong>Refining navigation language</strong> — Revision 7543183 changed the navigation label from Appointments to Contact and added labeled social-icon links. The label better describes the destination’s current communication role. Other active-navigation details still merit review before claiming the navigation is fully validated.</p>
+<p><strong>Keeping a social-feed fallback</strong> — The client retains its static image links when the optional Instagram request fails or returns no items. The serverless function also handles a missing access token. This provides a defined fallback without proving that the live integration is configured.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="final-product">
+        <h2 id="final-product"><span>13.</span> Final Product</h2>
+        <div class="study-copy">
+          <p>The deployed site combines an image-led homepage, a dedicated gallery, biography, service descriptions, and communication pages. The existing capture above shows the photographic emphasis without substituting generic imagery.</p>
+          <a class="project-link" href="https://josephhuckabee.com/portfolio" target="_blank" rel="noopener noreferrer">Explore the portfolio <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="project-link" href="https://josephhuckabee.com/services" target="_blank" rel="noopener noreferrer">Read the service menu <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="project-link" href="https://josephhuckabee.com/contact" target="_blank" rel="noopener noreferrer">Open the contact page <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <details><summary>Implementation notes</summary><p>The source includes responsive menus, gallery enlargement, carousel motion controls, and an optional social-feed pathway. Form submissions and third-party service delivery were not exercised during this review.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="outcomes-reflections">
+        <h2 id="outcomes-reflections"><span>14.</span> Outcomes &amp; Reflections</h2>
+        <div class="study-copy">
+          <p><strong>Delivered</strong> — A live personal-service portfolio that gives the work prominence and organizes biography, gallery, service, and communication content into recognizable destinations.</p>
+          <p>The project demonstrates the tradeoffs of image-led interaction: photography needs room and visual impact, while motion, image payload, navigation, and communication labels still need deliberate attention.</p>
+          <p>No booking, signup, conversion, or usability improvement is claimed. A useful next step would be to observe prospective clients moving from an image to service information and contact, and verify the complete form-delivery workflow.</p>
+        </div>
+      </section>
+    </div>
+    <a class="text-link back-link" href="../work.html?category=product-design">← More Product Design</a>
+  </main>
+  <footer role="contentinfo">
+    <p>&copy; Joseph Huckabee. All rights reserved.</p>
+  </footer>
+</body>
+</html>

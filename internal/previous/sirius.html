@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from projects.js and project content. Run node scripts/build-case-studies.js to refresh. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirius | Product Design | Joseph Huckabee</title>
+  <meta name="description" content="A star field and contrasting type introduce a guide to astronomy. Readers can explore by topic or sort space news by date, title, and publisher.">
+  <meta name="author" content="Joseph Huckabee, Multidisciplinary Designer">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta property="og:title" content="Sirius | Joseph Huckabee">
+  <meta property="og:description" content="A star field and contrasting type introduce a guide to astronomy. Readers can explore by topic or sort space news by date, title, and publisher.">
+  <meta property="og:image" content="https://builtbyjoseph.com/images/web-design/sirius.jpg">
+  <meta property="og:image:alt" content="The Sirius homepage with a star field, astronomy navigation, and a central introduction.">
+  <meta property="og:url" content="https://builtbyjoseph.com/case-studies/sirius.html">
+  <link rel="canonical" href="https://builtbyjoseph.com/case-studies/sirius.html">
+  <link href="../style.css" rel="stylesheet">
+  <link href="../case-studies/case-studies.css" rel="stylesheet">
+  <script src="../main.js" defer></script>
+</head>
+<body class="portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work.html" aria-current="location">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" hidden>Dark</button>
+  </header>
+  <main id="main" class="detail-page study-page">
+    <a class="text-link back-link" href="../work.html?category=product-design">← Product Design</a>
+    <div class="detail-intro">
+      <p class="eyebrow">Product Design / Case Study</p>
+      <h1>Sirius</h1>
+      <p>A star field and contrasting type introduce a guide to astronomy. Readers can explore by topic or sort space news by date, title, and publisher.</p>
+      <div class="work-actions" id="project-links"><a class="project-link" href="https://sirius2-0.vercel.app" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+<a class="project-link" href="https://github.com/josephhuckabee/sirius2.0" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></div>
+    </div>
+    <img class="study-preview" src="../images/web-design/sirius.jpg" alt="The Sirius homepage with a star field, astronomy navigation, and a central introduction." width="1600" height="1000" decoding="async">
+    <div class="study-sections">
+      <section class="study-section" aria-labelledby="project-overview">
+        <h2 id="project-overview"><span>01.</span> Project Overview</h2>
+        <div class="study-copy">
+          <p>A space-learning website with a news-reading interface.
+Sirius brings astronomy topics and space exploration into a shared visual system, then adds a feed for discovering stories from external publishers.</p>
+          <p><strong>Project type</strong> — Educational content and editorial web experience.</p>
+          <details><summary>Feed availability</summary><p>The live portfolio destination is hosted on Vercel. Its static pages and news interface load, while the Netlify-style function route returns 404 on that host. The case study distinguishes that deployment limitation from the feed logic present in the source.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="problem-statement">
+        <h2 id="problem-statement"><span>02.</span> Problem Statement</h2>
+        <div class="study-copy">
+          <p>An educational site needs to help visitors move between broad concepts, historical figures, and exploration topics without losing their place. A news page adds another task: recognizing the subject, date, and origin of an external story.</p>
+          <p>The product challenge was to connect structured learning content with a changing feed, while keeping navigation and reading patterns consistent across screen sizes.</p>
+          <p>External content also creates a reliability constraint. A visually complete feed needs loading, unavailable, and fallback states as well as story cards. Current headline freshness cannot be inferred from the presence of the page.</p>
+          <p><strong>Organize exploration</strong> — Give space, the Milky Way, astronomers, exploration, cosmology, and news their own destinations in a deliberate order.</p>
+          <p><strong>Create a consistent reading system</strong> — Reuse typography, page layouts, image treatments, and cards across topics.</p>
+          <p><strong>Expose useful news context</strong> — Show story titles, source attribution, dates, and sorting controls, with links back to publishers.</p>
+          <p><strong>Account for data dependencies</strong> — Define fallback behavior and make deployment assumptions explicit when describing the completed experience.</p>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="role-responsibilities">
+        <h2 id="role-responsibilities"><span>03.</span> Role &amp; Responsibilities</h2>
+        <div class="study-copy">
+          <p><strong>Work shown</strong> — Site-specific content organization, responsive interface development, navigation, and news-feed implementation on an Eleventy/Sass starter foundation.</p>
+          <details><summary>Implementation notes</summary><p><strong>Technology</strong> — Eleventy, Nunjucks, Markdown, Sass, and client-side JavaScript; the repository also contains an RSS aggregation function for Netlify.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="information-architecture" id="design-process">
+        <h2 id="information-architecture"><span>06.</span> Information Architecture</h2>
+        <div class="study-copy">
+          <p><strong>Information architecture</strong> — Page metadata assigns navigation order; a shared collection feeds both the desktop links and mobile menu. The same underlying list supports consistent destinations across screen sizes.</p>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="user-flows">
+        <h2 id="user-flows"><span>07.</span> User Flows</h2>
+        <div class="study-copy">
+          <p><strong>Finding a story</strong> — Each story shows its publisher and date. Readers can sort by title, source, or publication date before opening the original article.</p>
+          <details><summary>Interaction details</summary><p><strong>News cards</strong> — The client renders a date, title, and named source for each story. A labeled select offers newest, oldest, title, and source sorting. The reader follows a source link to the publisher rather than reading a reproduced full article.</p>
+<p><strong>Feed states</strong> — The implementation defines a loading message, an unavailable message, a serverless feed request, a browser proxy attempt, and a bundled historical fallback. The available script loads when the page opens; it does not establish continuous background refresh.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="visual-identity-design-system">
+        <h2 id="visual-identity-design-system"><span>09.</span> Visual Identity &amp; Design System</h2>
+        <div class="study-copy">
+          <p><strong>Visual hierarchy</strong> — Fraunces headings and Space Grotesk body text distinguish section titles from explanatory content. Dark surfaces, space imagery, accent colors, and repeated cards create a common presentation across the educational pages.</p>
+          <p><strong>Responsive reading</strong> — Grids collapse at narrower breakpoints and content padding changes for smaller screens. A native details/summary control exposes the compact navigation. The source marks the current page and gives the menu and logo accessible names; no accessibility conformance audit is claimed.</p>
+          <figure><img src="../sirius.png" alt="Sirius wordmark filled with star imagery above the tagline Exploration into Space History." loading="lazy" decoding="async"><figcaption>Existing Sirius brand asset from the portfolio. This is a logo, not a screenshot of the current website.</figcaption></figure>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="usability-testing-iterations">
+        <h2 id="usability-testing-iterations"><span>12.</span> Design Iterations</h2>
+        <div class="study-copy">
+          <p><strong>Navigation</strong> — I gave the compact menu and the desktop navigation the same topic order. On small screens a backdrop separates the open menu from the astronomy images behind it.</p>
+          <p><strong>Reading the news</strong> — I added a news page with sorting controls and links to the original publishers. The site includes an archive of stories to display when it cannot retrieve the feed.</p>
+          <details><summary>Revision history</summary><p><strong>Making page order explicit</strong> — Revision 82e0aa4 introduced navOrder-driven ordering and used the same collection for desktop and compact navigation. This turns navigation order into editable content metadata rather than an incidental file order.</p>
+<p><strong>Adding the news experience</strong> — The same revision added the news page, RSS aggregation function, client rendering, and sort controls. It connected a new content type to the existing visual system and external source links.</p>
+<p><strong>Adding a further fallback</strong> — Revision 3371090 added a bundled JSON fallback after the serverless and proxy attempts. This provides historical material when the request chain fails, but that material should not be described as current live reporting.</p>
+<p><strong>Refining narrow-screen presentation</strong> — Revision d73d881 added a compact-menu backdrop, adjusted mobile hero and object layouts, and moved responsive Sass after the component styles. These are recorded layout changes; there is no documented user-test result establishing their effectiveness.</p>
+<p><strong>Deployment boundary</strong> — The inspected Vercel destination serves the news page and bundled fallback, but not the Netlify function endpoint. A future iteration should verify a compatible backend route and the freshness of rendered results. This portfolio update does not change the Sirius application.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="final-product">
+        <h2 id="final-product"><span>13.</span> Final Product</h2>
+        <div class="study-copy">
+          <p>The live site presents its topic pages through shared navigation and consistent educational layouts. The Space News page contains a loading region and sorting interface, with the client-side request and rendering logic included in the deployment.</p>
+          <a class="project-link" href="https://sirius2-0.vercel.app/SpaceNews/" target="_blank" rel="noopener noreferrer">Open Space News <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="project-link" href="https://sirius2-0.vercel.app/Exploration/" target="_blank" rel="noopener noreferrer">Explore the topic pages <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <p>The news page includes historical stories as a fallback. The live feed endpoint was unavailable when the site was reviewed.</p>
+          <details><summary>Deployment notes</summary><p>Live-feed availability is not claimed: the backend route returned 404 during review, and the browser fallback chain was not visually exercised. The packaged fallback contains historical stories.</p></details>
+        </div>
+      </section>
+      <section class="study-section" aria-labelledby="outcomes-reflections">
+        <h2 id="outcomes-reflections"><span>14.</span> Outcomes &amp; Reflections</h2>
+        <div class="study-copy">
+          <p><strong>Delivered</strong> — A deployed educational website with shared templates, explicit navigation order, responsive topic layouts, and a news-feed interface with multiple data-loading paths.</p>
+          <p>The project highlights that an editorial interface depends on more than card styling. Source attribution, dates, loading behavior, data freshness, and hosting compatibility are part of the reading experience.</p>
+          <p>No audience-growth, engagement, or learning-outcome improvement has been measured for this case study. The next evidence to gather is whether readers can navigate between topics, understand story sources, and recognize stale or unavailable news.</p>
+        </div>
+      </section>
+    </div>
+    <a class="text-link back-link" href="../work.html?category=product-design">← More Product Design</a>
+  </main>
+  <footer role="contentinfo">
+    <p>&copy; Joseph Huckabee. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-labelledby="title description">
+<title id="title">Editable task flow with an optional sign-in route</title>
+<desc id="description">Start at the entry screen. If authentication is needed, sign in. On an error return to sign-in. Otherwise continue to the action, then the success screen and end. Replace the labels and this description together.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1448af"/></marker></defs>
+<rect width="960" height="660" fill="#fffaf1"/>
+<g fill="#fff" stroke="#151412" stroke-width="2">
+<rect x="60" y="40" width="170" height="60" rx="30" fill="#ff9a76"/>
+<rect x="60" y="163" width="170" height="64"/>
+<path d="M350 110L490 195L350 280L210 195Z" transform="translate(80)"/>
+<rect x="675" y="163" width="200" height="64"/>
+<path d="M775 269L910 355L775 441L640 355Z"/>
+<rect x="675" y="503" width="200" height="64"/>
+<rect x="330" y="323" width="200" height="64"/>
+<rect x="330" y="443" width="200" height="64"/>
+<rect x="345" y="561" width="170" height="60" rx="30" fill="#ff9a76"/>
+</g>
+<g stroke="#1448af" stroke-width="3" fill="none" marker-end="url(#arrow)">
+<path d="M145 100V163"/><path d="M230 195H290"/><path d="M570 195H675"/><path d="M775 227V269"/><path d="M430 280V323"/><path d="M640 355H530"/><path d="M775 441V503"/><path d="M875 535H935V195H875"/><path d="M430 387V443"/><path d="M430 507V561"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="19" text-anchor="middle" fill="#151412">
+<text x="145" y="76">Start</text><text x="145" y="202">Entry screen</text><text x="430" y="202">Sign-in required?</text>
+<text x="618" y="180">Yes</text><text x="400" y="306">No</text><text x="775" y="202">Sign in</text><text x="775" y="362">Signed in?</text>
+<text x="586" y="340">Yes</text><text x="750" y="476">No</text><text x="775" y="542">Error and retry</text><text x="430" y="362">[Action]</text>
+<text x="430" y="482">Success screen</text><text x="430" y="599">End</text>
+</g></svg>

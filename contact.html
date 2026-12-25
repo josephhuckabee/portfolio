@@ -1,76 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Joseph Huckabee</title>
-  <meta name="description" content="Contact Joseph Huckabee for front-end development, UX/UI, and data analytics projects.">
+  <title>Contact Joseph Huckabee | Design inquiries</title>
+  <meta name="description" content="Contact Joseph Huckabee in New York City about product design, UX research, art direction, fashion, and editorial opportunities.">
   <meta name="author" content="Joseph Huckabee">
-  <meta name="theme-color" content="#f6f1e8">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="Portrait of Joseph Huckabee, front-end developer and digital designer">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact | Joseph Huckabee">
-  <meta name="twitter:description" content="Contact Joseph Huckabee for front-end development, UX/UI, and data analytics projects.">
-  <meta name="twitter:image" content="https://builtbyjoseph.com/headshot.jpeg">
-  
-  <link rel="canonical" href="https://builtbyjoseph.com/contact.html">
+  <link rel="canonical" href="https://josephhuckabee.com/contact.html">
   <meta property="og:type" content="website">
-  
-    <meta property="og:title" content="Contact | Joseph Huckabee">
-  
-  <meta property="og:description" content="Contact Joseph Huckabee for front-end development, UX/UI, and data analytics projects.">
-  <meta property="og:url" content="https://builtbyjoseph.com/contact.html">
-  <meta property="og:site_name" content="Built by Joseph">
-  
-    <meta property="og:image" content="https://builtbyjoseph.com/headshot.jpeg">
-  
-  
-  <link href="style.css?v=contact-modal-dark" rel="stylesheet" type="text/css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Joseph Huckabee",
-      "url": "https://builtbyjoseph.com",
-      "jobTitle": "Front-End Developer and Digital Designer",
-      "homeLocation": "New York, NY",
-      "image": "https://builtbyjoseph.com/headshot.jpeg",
-      "knowsAbout": ["front-end development", "UX/UI design", "JavaScript", "HTML", "CSS", "brand identity", "data analytics", "accessible web design"],
-      "description": "Joseph Huckabee builds modern, accessible websites, portfolios, brand systems, and digital tools for businesses."
-    }
-  </script>
+  <meta property="og:url" content="https://josephhuckabee.com/contact.html">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Contact Joseph Huckabee | Design inquiries"><meta name="twitter:title" content="Contact Joseph Huckabee | Design inquiries">
+  <meta property="og:description" content="Contact Joseph Huckabee in New York City about product design, UX research, art direction, fashion, and editorial opportunities."><meta name="twitter:description" content="Contact Joseph Huckabee in New York City about product design, UX research, art direction, fashion, and editorial opportunities.">
+  <meta property="og:image" content="https://josephhuckabee.com/display/joseph-huckabee-share.jpg"><meta name="twitter:image" content="https://josephhuckabee.com/display/joseph-huckabee-share.jpg">
+  <meta property="og:image:alt" content="Portrait of Joseph Huckabee"><meta name="twitter:image:alt" content="Portrait of Joseph Huckabee">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://josephhuckabee.com/#site","url":"https://josephhuckabee.com/","name":"Joseph Huckabee","author":{"@id":"https://josephhuckabee.com/#joseph"}},{"@type":"Person","@id":"https://josephhuckabee.com/#joseph","name":"Joseph Huckabee","jobTitle":"Multidisciplinary Designer","homeLocation":{"@type":"City","name":"New York City"},"url":"https://josephhuckabee.com/about.html","knowsAbout":["Product Design","User Experience","Art Direction","Human-Computer Interaction"]},{"@type":"ContactPage","url":"https://josephhuckabee.com/contact.html","name":"Contact Joseph Huckabee | Design inquiries","description":"Contact Joseph Huckabee in New York City about product design, UX research, art direction, fashion, and editorial opportunities.","isPartOf":{"@id":"https://josephhuckabee.com/#site"},"author":{"@id":"https://josephhuckabee.com/#joseph"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://josephhuckabee.com/display/joseph-huckabee-share.jpg","caption":"Portrait of Joseph Huckabee","width":1200,"height":630}}]}</script>
+  <link rel="icon" href="/display/joseph-huckabee-icon32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/display/joseph-huckabee-icon180.png">
+  <link rel="icon" href="/display/joseph-huckabee-icon512.png" sizes="512x512">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/main.js"></script>
+  <script defer src="/contact.js"></script>
 </head>
-<body class="contact-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <main id="main" role="main">
-    <section class="contact-modal-page" aria-labelledby="contact-heading">
-      <a class="contact-close" href="index.html">Close</a>
-      <p class="contact-eyebrow">Quick Contact</p>
-      <h1 id="contact-heading">Let's reach your goals together.</h1>
-      <form id="contact-form" class="contact-form" name="contact" action="/api/contact" method="POST" aria-label="Contact form">
-        <fieldset>
-      <legend>Quick contact form</legend>
-      <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;" />
-
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required />
-
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="email" required />
-
-      <label for="message">Message</label>
-      <textarea id="message" name="message" required></textarea>
-
-      <button type="submit">Send</button>
-        </fieldset>
-      </form>
-    </section>
-
-  </main>
-
-  <script src="main.js"></script>
-  
+<body class="contact">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav aria-label="Main">
+      <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <ul id="navigation"><li><a href="/">Home</a></li><li><a href="/work.html">Work</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <button class="theme" type="button" hidden>Dark</button>
+  </header>
+  <main tabindex="-1" id="main"><div class="contact-layout">
+  <div><p class="eyebrow">Contact / New York City</p>
+    <h1>Get in touch</h1>
+    <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
+    <p>You can also reach me on <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>.</p>
+  </div>
+  <form id="contact" action="/api/contact" method="post">
+    <p>All fields are required.</p>
+    <div hidden><label>Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <label for="name">Name</label>
+    <input required id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
+    <p class="error" id="name-error"></p>
+    <label for="email">Email</label>
+    <input required id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+    <p class="error" id="email-error"></p>
+    <label for="subject">Subject</label>
+    <input required id="subject" name="subject" maxlength="150" aria-describedby="subject-error">
+    <p class="error" id="subject-error"></p>
+    <label for="message">Message</label>
+    <textarea required id="message" name="message" rows="6" maxlength="3000" aria-describedby="message-error"></textarea>
+    <p class="error" id="message-error"></p>
+    <p>I’ll use these details to respond. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
+    <div id="challenge"></div>
+    <button class="action" type="submit">Send message →</button>
+    <p id="feedback" role="status" tabindex="-1"></p>
+  </form>
+</div>
+</main>
+  <footer>
+    <p>© <span id="year">2026</span> Joseph Huckabee. All rights reserved.</p>
+    <nav aria-label="Site policies"><a href="/privacy.html">Privacy</a><a href="/accessibility.html">Accessibility</a><a href="/copyright.html">Copyright &amp; usage</a></nav>
+  </footer>
 </body>
 </html>

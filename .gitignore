@@ -1,0 +1,7 @@
+_site/
+.build-*/
+.private/
+.env
+.env.*
+.DS_Store
+node_modules/

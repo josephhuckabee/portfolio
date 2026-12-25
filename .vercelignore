@@ -1,0 +1,16 @@
+.private/
+.build-*/
+_site/
+.env*
+internal/
+templates/
+tests/
+*.md
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/images/
+/case-studies/
+/art-direction/
+/*.html

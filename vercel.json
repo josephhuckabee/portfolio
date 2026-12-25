@@ -1,19 +1,152 @@
 {
   "redirects": [
     {
+      "source": "/codingprojects",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
       "source": "/codingprojects.html",
-      "destination": "/codingprojects",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/development",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/development.html",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/web-design",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/web-design.html",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/product-design",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/product-design.html",
+      "destination": "/work.html?category=product-design",
+      "permanent": true
+    },
+    {
+      "source": "/designprojects",
+      "destination": "/work.html?category=art-direction",
       "permanent": true
     },
     {
       "source": "/designprojects.html",
-      "destination": "/designprojects",
+      "destination": "/work.html?category=art-direction",
       "permanent": true
     },
     {
-      "source": "/contact.html",
-      "destination": "/contact",
+      "source": "/visual-design",
+      "destination": "/work.html?category=art-direction",
       "permanent": true
+    },
+    {
+      "source": "/visual-design.html",
+      "destination": "/work.html?category=art-direction",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/PRIVACY/",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/PRIVACY/index.html",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/accessibility",
+      "destination": "/accessibility.html",
+      "permanent": true
+    },
+    {
+      "source": "/copyright",
+      "destination": "/copyright.html",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/work.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/art-direction/selected-logos.html",
+      "destination": "/work.html?category=art-direction",
+      "permanent": true
+    }
+  ],
+  "buildCommand": "node scripts/build-case-studies.js",
+  "outputDirectory": "_site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; font-src 'self'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        }
+      ]
+    },
+    {
+      "source": "/display/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

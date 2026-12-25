@@ -1,20 +1,8 @@
 {
   "title": "Sirius",
-  "category": "coding",
-  "links": [
-    {
-      "label": "Visit project",
-      "url": "https://sirius2-0.vercel.app"
-    },
-    {
-      "label": "View source & development history",
-      "url": "https://github.com/josephhuckabee/sirius2.0"
-    }
-  ],
   "sections": [
     {
       "id": "project-overview",
-      "title": "Project Overview",
       "blocks": [
         {
           "type": "text",
@@ -22,28 +10,19 @@
         },
         {
           "type": "text",
-          "text": "Project type — Educational content and editorial web experience.\nWork shown — Site-specific content organization, responsive interface development, navigation, and news-feed implementation on an Eleventy/Sass starter foundation.\nTechnology — Eleventy, Nunjucks, Markdown, Sass, and client-side JavaScript; the repository also contains an RSS aggregation function for Netlify."
-        },
+          "text": "Project type — Educational content and editorial web experience."
+        }
+      ],
+      "notes": [
         {
           "type": "text",
           "text": "The live portfolio destination is hosted on Vercel. Its static pages and news interface load, while the Netlify-style function route returns 404 on that host. The case study distinguishes that deployment limitation from the feed logic present in the source."
-        },
-        {
-          "type": "link",
-          "label": "Visit Sirius",
-          "url": "https://sirius2-0.vercel.app"
-        },
-        {
-          "type": "image",
-          "src": "../sirius.png",
-          "alt": "Sirius wordmark filled with star imagery above the tagline Exploration into Space History.",
-          "caption": "Existing Sirius brand asset from the portfolio. This is a logo, not a screenshot of the current website."
         }
-      ]
+      ],
+      "notesLabel": "Feed availability"
     },
     {
-      "id": "the-problem",
-      "title": "The Problem",
+      "id": "problem-statement",
       "blocks": [
         {
           "type": "text",
@@ -56,13 +35,7 @@
         {
           "type": "text",
           "text": "External content also creates a reliability constraint. A visually complete feed needs loading, unavailable, and fallback states as well as story cards. Current headline freshness cannot be inferred from the presence of the page."
-        }
-      ]
-    },
-    {
-      "id": "goals-objectives",
-      "title": "Goals & Objectives",
-      "blocks": [
+        },
         {
           "type": "text",
           "text": "Organize exploration — Give space, the Milky Way, astronomers, exploration, cosmology, and news their own destinations in a deliberate order."
@@ -82,31 +55,52 @@
       ]
     },
     {
-      "id": "research-discovery",
-      "title": "Research & Discovery",
+      "id": "role-responsibilities",
       "blocks": [
         {
           "type": "text",
-          "text": "The README describes a space-themed Eleventy site with Sass styling, responsive layouts, and a live-news page. Source files establish its content categories, shared templates, navigation ordering, and feed behavior."
-        },
+          "text": "Work shown — Site-specific content organization, responsive interface development, navigation, and news-feed implementation on an Eleventy/Sass starter foundation."
+        }
+      ],
+      "notes": [
         {
           "type": "text",
-          "text": "Git history identifies an Eleventy/Sass starter as the original foundation. My case study focuses on the site-specific changes visible in the project history and does not present the underlying starter as entirely original work."
-        },
-        {
-          "type": "text",
-          "text": "No formal audience research or usability-test record was found. The intended reader tasks are inferred from the implemented content and controls. To complete — Add the original assignment or project brief, your precise responsibilities, and any collaborator or starter credits you want to emphasize."
+          "text": "Technology — Eleventy, Nunjucks, Markdown, Sass, and client-side JavaScript; the repository also contains an RSS aggregation function for Netlify."
         }
       ]
     },
     {
-      "id": "design-process",
-      "title": "Design Process",
+      "id": "information-architecture",
       "blocks": [
         {
           "type": "text",
           "text": "Information architecture — Page metadata assigns navigation order; a shared collection feeds both the desktop links and mobile menu. The same underlying list supports consistent destinations across screen sizes."
+        }
+      ]
+    },
+    {
+      "id": "user-flows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Finding a story — Each story shows its publisher and date. Readers can sort by title, source, or publication date before opening the original article."
+        }
+      ],
+      "notes": [
+        {
+          "type": "text",
+          "text": "News cards — The client renders a date, title, and named source for each story. A labeled select offers newest, oldest, title, and source sorting. The reader follows a source link to the publisher rather than reading a reproduced full article."
         },
+        {
+          "type": "text",
+          "text": "Feed states — The implementation defines a loading message, an unavailable message, a serverless feed request, a browser proxy attempt, and a bundled historical fallback. The available script loads when the page opens; it does not establish continuous background refresh."
+        }
+      ],
+      "notesLabel": "Interaction details"
+    },
+    {
+      "id": "visual-identity-design-system",
+      "blocks": [
         {
           "type": "text",
           "text": "Visual hierarchy — Fraunces headings and Space Grotesk body text distinguish section titles from explanatory content. Dark surfaces, space imagery, accent colors, and repeated cards create a common presentation across the educational pages."
@@ -116,29 +110,27 @@
           "text": "Responsive reading — Grids collapse at narrower breakpoints and content padding changes for smaller screens. A native details/summary control exposes the compact navigation. The source marks the current page and gives the menu and logo accessible names; no accessibility conformance audit is claimed."
         },
         {
+          "type": "image",
+          "src": "../sirius.png",
+          "alt": "Sirius wordmark filled with star imagery above the tagline Exploration into Space History.",
+          "caption": "Existing Sirius brand asset from the portfolio. This is a logo, not a screenshot of the current website."
+        }
+      ]
+    },
+    {
+      "id": "usability-testing-iterations",
+      "title": "Design Iterations",
+      "blocks": [
+        {
           "type": "text",
-          "text": "News cards — The client renders a date, title, and named source for each story. A labeled select offers newest, oldest, title, and source sorting. The reader follows a source link to the publisher rather than reading a reproduced full article."
+          "text": "Navigation — I gave the compact menu and the desktop navigation the same topic order. On small screens a backdrop separates the open menu from the astronomy images behind it."
         },
         {
           "type": "text",
-          "text": "Feed states — The implementation defines a loading message, an unavailable message, a serverless feed request, a browser proxy attempt, and a bundled historical fallback. The available script loads when the page opens; it does not establish continuous background refresh."
+          "text": "Reading the news — I added a news page with sorting controls and links to the original publishers. The site includes an archive of stories to display when it cannot retrieve the feed."
         }
-      ]
-    },
-    {
-      "id": "ai-assisted-workflow",
-      "title": "AI-Assisted Workflow",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "To complete — Confirm whether you used AI tools on this project. If so, add the tool, a specific implementation or review task, the output you evaluated, your refinements, and the checks you performed. AI use documented for the museum project is not assumed to apply here."
-        }
-      ]
-    },
-    {
-      "id": "challenges-iterations",
-      "title": "Challenges & Iterations",
-      "blocks": [
+      ],
+      "notes": [
         {
           "type": "text",
           "text": "Making page order explicit — Revision 82e0aa4 introduced navOrder-driven ordering and used the same collection for desktop and compact navigation. This turns navigation order into editable content metadata rather than an incidental file order."
@@ -159,11 +151,11 @@
           "type": "text",
           "text": "Deployment boundary — The inspected Vercel destination serves the news page and bundled fallback, but not the Netlify function endpoint. A future iteration should verify a compatible backend route and the freshness of rendered results. This portfolio update does not change the Sirius application."
         }
-      ]
+      ],
+      "notesLabel": "Revision history"
     },
     {
-      "id": "final-solution",
-      "title": "Final Solution",
+      "id": "final-product",
       "blocks": [
         {
           "type": "text",
@@ -181,17 +173,19 @@
         },
         {
           "type": "text",
-          "text": "Live-feed availability is not claimed: the backend route returned 404 during review, and the browser fallback chain was not visually exercised. The packaged fallback contains historical stories."
-        },
+          "text": "The news page includes historical stories as a fallback. The live feed endpoint was unavailable when the site was reviewed."
+        }
+      ],
+      "notes": [
         {
           "type": "text",
-          "text": "To complete — Add current screenshots of a topic page, the mobile navigation, and the news interface in populated and unavailable states. Include a recording of sorting only after confirming it in the deployed experience."
+          "text": "Live-feed availability is not claimed: the backend route returned 404 during review, and the browser fallback chain was not visually exercised. The packaged fallback contains historical stories."
         }
-      ]
+      ],
+      "notesLabel": "Deployment notes"
     },
     {
-      "id": "outcomes-reflection",
-      "title": "Outcomes & Reflection",
+      "id": "outcomes-reflections",
       "blocks": [
         {
           "type": "text",
@@ -204,12 +198,17 @@
         {
           "type": "text",
           "text": "No audience-growth, engagement, or learning-outcome improvement has been measured for this case study. The next evidence to gather is whether readers can navigate between topics, understand story sources, and recognize stale or unavailable news."
-        },
-        {
-          "type": "text",
-          "text": "To complete — Add your personal reflections on adapting the starter, the feed implementation, and the decisions you would change in the next version."
         }
       ]
     }
+  ],
+  "authorNotes": [
+    "Add the original assignment or project brief, your precise responsibilities, and any collaborator or starter credits you want to emphasize.",
+    "Confirm whether you used AI tools on this project. If so, add the tool, a specific implementation or review task, the output you evaluated, your refinements, and the checks you performed. AI use documented for the museum project is not assumed to apply here.",
+    "Add current screenshots of a topic page, the mobile navigation, and the news interface in populated and unavailable states. Include a recording of sorting only after confirming it in the deployed experience.",
+    "Add your personal reflections on adapting the starter, the feed implementation, and the decisions you would change in the next version.",
+    "The README describes a space-themed Eleventy site with Sass styling, responsive layouts, and a live-news page. Source files establish its content categories, shared templates, navigation ordering, and feed behavior.",
+    "Git history identifies an Eleventy/Sass starter as the original foundation. My case study focuses on the site-specific changes visible in the project history and does not present the underlying starter as entirely original work.",
+    "No formal audience research or usability-test record was found. The intended reader tasks are inferred from the implemented content and controls."
   ]
 }

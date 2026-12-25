@@ -1,21 +1,7 @@
-module.exports = function(eleventyConfig) {
-  eleventyConfig.on("eleventy.before", () => require("./scripts/build-case-studies.js")());
-  // Keep the explicit .html URLs identical on static servers and Vercel.
-  eleventyConfig.ignores.add("case-studies/**");
-  eleventyConfig.addPassthroughCopy("case-studies/*.html");
-  eleventyConfig.addPassthroughCopy("case-studies/*.css");
-  eleventyConfig.addPassthroughCopy("case-studies/assets");
-  eleventyConfig.addPassthroughCopy("style.css");
-  eleventyConfig.addPassthroughCopy("main.js");
-  eleventyConfig.addPassthroughCopy("*.png");
-  eleventyConfig.addPassthroughCopy("*.jpg");
-  eleventyConfig.addPassthroughCopy("*.jpeg");
-  eleventyConfig.addPassthroughCopy("*.gif");
-
-  return {
-    dir: {
-      input: ".",
-      output: "_site"
-    }
-  };
+// Only the explicit build manifest can populate _site.
+module.exports = function(config) {
+  config.on('eleventy.before', () => require('./scripts/build-case-studies')());
+  for(const target of ['projects.js','_includes/*.html','scripts/*.js','*.css','*.js','display/*'])
+    config.addWatchTarget(target);
+  return {dir:{input:'_includes',output:'_site'},templateFormats:[]};
 };
