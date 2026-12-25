@@ -19,7 +19,8 @@ function image(id,alt,size,priority=false,cls=''){
 }
 function portrait(id){
  const stacked=id==='index'?'37.99rem':'47.99rem';
- return image('joseph-huckabee','Portrait of Joseph Huckabee',`(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
+ const desktop=id==='about'?'(min-width:64rem) min(33vw,29rem), ':'';
+ return image('joseph-huckabee','Portrait of Joseph Huckabee',`${desktop}(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
 }
 function cards(items){
  return items.map((p,i)=>`<a class="project" id="${p.slug}" href="${pathFor(p)}" data-categories="${p.categories.join(' ')}">
