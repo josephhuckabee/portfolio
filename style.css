@@ -112,7 +112,6 @@ footer a,.actions a,.back,.pager a{display:inline-flex;align-items:center;min-he
 @media(min-width:768px){.work-grid,.visuals,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1280px){.work-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1920px){.work-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* The card catches light at the edges. The artwork and type sit above it. */
 .work-grid{row-gap:var(--gap)}
 .project{
@@ -246,7 +245,7 @@ body:has(dialog[open]){overflow:hidden}
  #navigation{display:grid;margin-top:.5rem}
  .intro,.contact-layout,.about-intro,.about-section,.project-copy{grid-template-columns:minmax(0,1fr);gap:1.7rem}
  .about .portrait{grid-column:auto;grid-row:auto}
- .intro .portrait{justify-self:start;width:min(50%,12rem)}
+ .intro .portrait{width:min(70%,255px)}
  .pager{flex-direction:column;align-items:start}
  .eyebrow span{width:100%}
  .intro h1{font-size:clamp(2.4rem,12vw,5rem)}

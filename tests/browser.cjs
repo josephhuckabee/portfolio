@@ -32,8 +32,12 @@ routes.push('/missing/path');
     const nav=rect('.mast nav'),toggle=rect('.theme');
     if(rect('main').top+1<rect('.mast').bottom||
        (nav.right>toggle.left+1&&nav.bottom>toggle.top+1&&toggle.bottom>nav.top+1))errors.push('header');
+    if($('.intro .portrait')&&innerWidth<768){
+      const width=rect('.intro .portrait img').width;
+      if(width<Math.min(rect('.intro').width*.65,250)||width>255)errors.push('mobile portrait width '+width);
+    }
     if($('#projects')){
-      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:innerWidth<1920?4:6;
+      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:4;
       const n=getComputedStyle($('#projects')).gridTemplateColumns.split(' ').length;
       if(n!==expected)errors.push('columns '+n);
       for(const el of document.querySelectorAll('.project:not([hidden]) .thumb')){

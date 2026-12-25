@@ -1,5 +1,8 @@
 'use strict';
 const siteOrigin=require('../scripts/site-origin');
+const recipient='info@josephhuckabee.com';
+// The published site redirects the apex domain to www.
+const contactOrigins=new Set([siteOrigin,'https://www.'+new URL(siteOrigin).hostname]);
 const {randomBytes,createHmac}=require('node:crypto');
 const {isIP}=require('node:net');
 const ttl=600000,limit=40000,events=new Map(),sent=new Map();
@@ -77,8 +80,9 @@ module.exports=async function contact(req,res){
  };
  if(req.method!=='POST')return respond(405);
  const local=req.localPreview===true;
- const origin=local?'http://'+req.headers.host:siteOrigin;
- if(req.headers.origin!==origin||req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return respond(403);
+ const origin=req.headers.origin;
+ const allowed=local?origin==='http://'+req.headers.host:contactOrigins.has(origin);
+ if(!allowed||req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return respond(403);
  if((req.headers['content-type']||'').split(';')[0].trim()!=='application/x-www-form-urlencoded')return respond(415);
  if(Number(req.headers['content-length'])>limit)return respond(413);
  const now=Date.now();
@@ -96,7 +100,7 @@ module.exports=async function contact(req,res){
  const key=hash(JSON.stringify([name,email.toLowerCase(),subject,message]),env.CONTACT_HASH_KEY||salt);
  if(sent.has(key))return respond(409);
  if(attempts(hash('mail:'+email.toLowerCase()),now)>6)return respond(429);
- if(local||env.CONTACT_ENABLED!=='true'||!env.RESEND_API_KEY||!env.CONTACT_TO_EMAIL||!env.CONTACT_FROM_EMAIL||!env.CONTACT_HASH_KEY||env.CONTACT_HASH_KEY.length<32)return respond(503);
+ if(local||env.CONTACT_ENABLED!=='true'||!env.RESEND_API_KEY||!env.CONTACT_FROM_EMAIL||!env.CONTACT_HASH_KEY||env.CONTACT_HASH_KEY.length<32)return respond(503);
  if(count>=4&&env.TURNSTILE_ENABLED==='true'){
    if(!env.TURNSTILE_SITE_KEY||!env.TURNSTILE_SECRET)return respond(503);
    const challenge=()=>respond(428,{siteKey:env.TURNSTILE_SITE_KEY});
@@ -116,7 +120,7 @@ module.exports=async function contact(req,res){
    const result=await fetch('https://api.resend.com/emails',{
      method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
      headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'contact-'+key},
-     body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[env.CONTACT_TO_EMAIL],reply_to:email,
+     body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[recipient],reply_to:email,
        subject:'Portfolio inquiry — '+subject,text:'From '+name+' <'+email+'>\n\n'+message})
    });
    if(!result.ok||!(await result.json()).id)throw Error();

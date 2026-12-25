@@ -11,7 +11,7 @@ const pageURL=id=>id==='index'?'/':'/'+id+'.html';
 const link=(label,url)=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank">${e(label)} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`:'';
 const linkedin=link('LinkedIn','https://www.linkedin.com/in/josephhuckabee');
 const github=link('GitHub','https://github.com/josephhuckabee');
-const cardSizes='(min-width:1920px) 16vw,(min-width:1280px) 24vw,(min-width:1024px) 32vw,(min-width:768px) 48vw,100vw';
+const cardSizes='(min-width:1280px) 24vw,(min-width:1024px) 32vw,(min-width:768px) 48vw,100vw';
 function image(id,alt,size,priority=false,cls=''){
  const {w,h,widths}=sizes[id];
  const source=ext=>`<source type="image/${ext}" srcset="${widths.map(n=>asset(id+'-'+n+'.'+ext)+' '+n+'w').join(', ')}" sizes="${size}">`;

@@ -14,6 +14,6 @@ Change shared tokens near the beginning of `style.css`. Update both the explicit
 
 The header takes space in normal flow. Without scripts, the full navigation and all projects remain visible. The theme button follows the system until the visitor chooses a mode. Native links open project pages. Native filter buttons expose pressed state and a live count. A card has one destination. No controls are nested in it.
 
-The Work gallery uses fixed column counts of 1, 2, 3, 4, and 6 at 0, 768, 1024, 1280, and 1920 CSS pixels. Incomplete rows stay left-aligned. Previews keep a 4 to 3 frame with whole website screenshots and transparent margins. Keep page text out of thumbnails. Test the smallest and largest cards with both themes.
+The Work gallery starts at one column and expands to two at 768 CSS pixels, three at 1024, and four at 1280. Four is the maximum at any width. Incomplete rows stay left-aligned. Previews keep a 4 to 3 frame with whole website screenshots and transparent margins. Keep page text out of thumbnails. Test the smallest and largest cards with both themes.
 
 Use the editorial layouts in `_includes/`. Pair art with plain-language captions. Prioritize the finished product in a study. Keep research reports in separate approved viewers. Print rules remove controls and preserve credits. Avoid writing essential information into hover states or motion.

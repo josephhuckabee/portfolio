@@ -35,6 +35,13 @@ for(const file of files){
  }
 }
 assert.deepEqual(sitemap.sort(),canonicals.sort());
+const about=read('about.html');
+assert(!about.includes('Selected Editorial Experience'));
+for(const html of [about,page('resume',['Résumé','Education'],projects)]){
+ const degrees=html.split('>Education</h2>')[1].split(/<\/section>|<h2>/)[0];
+ assert(degrees.includes('User Experience Design')&&degrees.includes('Multimedia Production and Design'));
+ assert(!/\b\d{4}\b/.test(degrees));
+}
 assert.equal(titles.size,8+projects.filter(deployable).length+Number(files.includes('resume.html')));
 for(const slug of ['devs','nyc-bike-riders','dusk-til-dawn','xplor']){
  const route='/art-direction/'+slug+'.html';
@@ -55,6 +62,7 @@ const mixed={...projects[0],categories:['product-design','art-direction']};
 validate([mixed]);assert.equal(page('work',['Work','All'],[mixed]).match(/class="project"/g).length,1);
 console.log('Static paths, metadata, visibility and validation checks passed');
 const headers={origin,'content-type':'application/x-www-form-urlencoded'};
+const publishedHeaders={...headers,host:'www.josephhuckabee.com',origin:'https://www.josephhuckabee.com','sec-fetch-site':'same-origin'};
 let ip=1;
 const valid={name:'Portfolio test',email:'unit@example.org',subject:'Inquiry',message:'Test only'};
 async function post(body={},changes={}){
@@ -71,18 +79,28 @@ async function post(body={},changes={}){
  global.fetch=async(url,options)=>{
   if(url.includes('siteverify'))return {ok:true,json:async()=>({success:verify,hostname:new URL(origin).hostname,action:'contact'})};
   outgoing++;
-  assert(options.headers['Idempotency-Key']);assert(!JSON.parse(options.body).html);
+  const payload=JSON.parse(options.body);
+  assert(options.headers['Idempotency-Key']);assert(!payload.html);
+  assert.deepEqual(payload.to,['info@josephhuckabee.com']);
   return {ok:true,json:async()=>({id:'simulated'})};
  };
  process.env.CONTACT_ENABLED='false';
  assert.equal((await post()).code,503);
- Object.assign(process.env,{RESEND_API_KEY:'mock',CONTACT_FROM_EMAIL:'sender@example.org',CONTACT_TO_EMAIL:'receiver@example.org',CONTACT_HASH_KEY:'x'.repeat(32),CONTACT_ENABLED:'true',TURNSTILE_ENABLED:'false'});
+ delete process.env.CONTACT_TO_EMAIL;
+ Object.assign(process.env,{RESEND_API_KEY:'mock',CONTACT_FROM_EMAIL:'sender@example.org',CONTACT_HASH_KEY:'x'.repeat(32),CONTACT_ENABLED:'true',TURNSTILE_ENABLED:'false'});
  for(const [change,code] of [[{method:'GET'},405],[{headers:{...headers,origin:'https://example.org'}},403],[{headers:{...headers,'content-length':'50001'}},413],[{headers:{...headers,'content-type':'text/plain'}},415]])assert.equal((await post({},change)).code,code);
  for(const obj of [{email:'no'},{name:' '},{message:'x'.repeat(3001)},{website:'filled'},{subject:'test\nbad'},{name:['bad']},{file:'x'}])assert.equal((await post(obj)).code,400);
  assert.equal(outgoing,0);
  assert.equal((await post()).code,200);
  assert.equal((await post()).code,409);
  assert.equal(outgoing,1);
+ process.env.CONTACT_TO_EMAIL='old-recipient@example.org';
+ const body=new URLSearchParams({...valid,email:'www@example.org',website:''}).toString();
+ for(const change of [{origin:'https://www.josephhuckabee.com.example.org'},{origin:'http://www.josephhuckabee.com'},{'sec-fetch-site':'cross-site'}]){
+   assert.equal((await post({},{body,headers:{...publishedHeaders,...change}})).code,403);
+ }
+ assert.equal((await post({},{body,headers:publishedHeaders})).code,200);
+ assert.equal(outgoing,2);
  const shared={socket:{remoteAddress:'192.0.2.160'}};
  for(let i=0;i<4;i++)assert.equal((await post({email:'case'+i+'@example.org'},shared)).code,i===3?429:200);
  Object.assign(process.env,{TURNSTILE_ENABLED:'true',TURNSTILE_SECRET:'mock',TURNSTILE_SITE_KEY:'public-test'});
