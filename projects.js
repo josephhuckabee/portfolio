@@ -1,5 +1,36 @@
 // Build input only. Never ship this file to browsers.
 module.exports = [
+{
+  "slug": "now-roaming",
+  "title": "Now Roaming",
+  "categories": [
+    "product-design"
+  ],
+  "type": "study",
+  "description": "An independent digital travel publication combining editorial storytelling, photography and interactive geographic exploration.",
+  "tags": [
+    "Product design",
+    "UX/UI",
+    "Art direction",
+    "Content management"
+  ],
+  "alt": "Now Roaming homepage featuring a mountainous Vietnamese landscape, editorial typography and gold navigation buttons.",
+  "live": "https://youarenowroaming.com/",
+  "id": "now-roaming",
+  "order": 5,
+  "featured": true,
+  "visibility": "public",
+  "status": "published",
+  "thumbnail": "now-roaming",
+  "hero": "now-roaming",
+  "year": "2026",
+  "role": "Product design, art direction and development",
+  "industry": "Travel and digital publishing",
+  "tools": "Eleventy, JavaScript, CSS, Supabase and Leaflet",
+  "problem": "Traditional travel blogs separate geographic context from personal storytelling and often require cumbersome publishing workflows.",
+  "approach": "I designed an editorial-first experience that connects travel narratives, photography and geographic exploration through a cohesive visual identity.",
+  "solution": "A responsive digital publication featuring a journal, interactive route maps, location-based check-ins, field notes and a custom content management system."
+},
   {
     "slug": "historical-glass-museum",
     "title": "Historical Glass Museum Foundation",

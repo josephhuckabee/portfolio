@@ -10,6 +10,7 @@ const marks = {
 };
 const marksOnly = process.argv.includes('--marks');
 const files = {
+  'now-roaming':['images/web-design/now-roaming.jpg',1600],
   ...marks,
   'joseph-huckabee': ['images/portrait.jpg',714],
   'historical-glass-museum':['images/web-design/historical-glass-museum.jpg',1600],
