@@ -12,7 +12,7 @@ Edit the tokens at the top of `style.css`. Keep both the explicit theme and syst
 
 | Tokens | Role |
 | --- | --- |
-| paper, surface, ink, muted, line | Warm stone backgrounds, primary copy, captions and dividers |
+| paper, surface, ink, muted, line | Neutral soft white in light mode, charcoal in dark mode, and matching text and divider colors |
 | accent, focus | Cobalt in light mode and pale blue on charcoal for navigation, links and focus |
 | error, success | Feedback paired with an explicit text message |
 | serif, sans | A local Times display face with italic emphasis, and a Helvetica stack for text, controls and project titles |

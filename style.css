@@ -1,11 +1,12 @@
 /* Type and paper. No remote fonts or preference requests. */
 :root {
   color-scheme: light;
-  --paper: #eae7df;
-  --surface: #dfdcd3;
-  --ink: #181816;
-  --muted: #595952;
-  --line: #bdb9af;
+  --paper: #f8f8f8;
+  --surface: #eeeeee;
+  --ink: #181818;
+  --muted: #595959;
+  --line: #c8c8c8;
+  background-color: var(--paper);
   --accent: #213fca;
   --error: #a82329;
   --success: #186035;
