@@ -141,7 +141,7 @@ routes.push('/missing/path');
    assert.equal(await n(),5);
  }
  await go('/contact.html');
- const load=page.locator('#verify'),send=page.locator('[type=submit]');
+ const send=page.locator('[type=submit]');
  await send.press('Enter');
  assert.equal(await page.locator('[aria-invalid=true]').count(),4);
  assert(await page.locator('#name').evaluate(el=>el===document.activeElement));
@@ -153,11 +153,9 @@ routes.push('/missing/path');
    await page.keyboard.insertText(value);
  }
  await send.press('Enter');
- assert(await load.evaluate(el=>el===document.activeElement));
- await load.press('Space');
  await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('unavailable'));
  assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
- assert(await load.evaluate(el=>el===document.activeElement));
+ assert(await page.locator('#contact-fallback a').isVisible());
  let attempts=0,loads=0,starts=0;
  await page.route('**/api/contact',r=>{
    const request=r.request();
@@ -185,20 +183,19 @@ routes.push('/missing/path');
      };`});
  });
  const startWidget=async()=>{
-   await load.press('Enter');
+   await send.press('Enter');
    await page.waitForFunction(()=>window.options?.action==='contact');
    assert.equal(await page.evaluate(()=>window.options.cData),'id_'+starts);
  };
  for(const event of ['error-callback','expired-callback','timeout-callback']){
    await startWidget();
    await page.evaluate(event=>{window.options.callback('old');window.options[event]()},event);
-   await send.press('Enter');
+   await page.waitForFunction(()=>!document.querySelector('[type=submit]').disabled);
    assert.equal(attempts,0);
    assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
  }
  await startWidget();
  await page.evaluate(()=>window.options.callback('fresh'));
- await send.press('Enter');
  assert(await send.isDisabled());
  await page.getByText('Use plain text.',{exact:true}).waitFor();
  assert(await page.locator('#message').evaluate(el=>el===document.activeElement));
@@ -206,22 +203,20 @@ routes.push('/missing/path');
  await page.locator('#message').fill('Updated message');
  await startWidget();
  await page.evaluate(()=>window.options.callback('fresh'));
- await send.press('Space');
  await page.evaluate(()=>document.getElementById('contact').requestSubmit());
  await page.getByText('Verified and accepted',{exact:true}).waitFor();
  assert.equal(attempts,2);assert.equal(loads,1);
  assert.equal(await page.locator('#message').inputValue(),'');
- assert(await load.isVisible());
+ assert(await page.locator('#contact-fallback').isHidden());
  await page.evaluate(()=>localStorage.clear());await page.emulateMedia({colorScheme:'dark',forcedColors:'active'});
  await go('/work.html');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await checkLayout('forced');
  await viewport(844,390);await checkLayout('rotated');
  const plain=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:640}});
  await plain.goto(host+'/contact.html');
  assert(await plain.locator('[type=submit]').isDisabled());
- assert(await plain.getByText('Verification requires JavaScript.',{exact:false}).isVisible());
- assert(await plain.locator('#contact').isHidden());
+ assert.equal(await plain.locator('#contact [required]:visible').count(),4);
  assert(await plain.locator('#contact-fallback').getByRole('link',{name:/LinkedIn/}).isVisible());
- assert((await plain.locator('main').ariaSnapshot()).includes('Verification requires JavaScript.'));
+ assert((await plain.locator('main').ariaSnapshot()).includes('Sending is unavailable'));
  await plain.goto(host+'/work.html');assert.equal(await plain.locator('.project:visible').count(),9);assert.equal(await plain.locator('#navigation a:visible').count(),4);
  await plain.goto(host+'/art-direction/dusk-til-dawn.html');assert.equal(await plain.locator('.cover img:visible').count(),1);
  for(const route of ['/README.md','/case-studies/content/sirius.json','/2027_HEADSHOT.png','/display/','/projects.js','/.env','/templates/case-study.md']){

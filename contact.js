@@ -1,14 +1,14 @@
 'use strict';
+(()=>{
 const form=document.getElementById('contact');
 const submit=form.querySelector('[type=submit]');
 const notice=document.getElementById('feedback');
-const verify=document.getElementById('verify');
-const container=document.getElementById('widget');
+const fallback=document.getElementById('contact-fallback');
+const container=document.getElementById('challenge');
 const inputs=[...form.querySelectorAll('[required]')];
-const unavailable='Verification unavailable. Try loading it again or use LinkedIn.';
-const expired='Verification expired. Please verify again before sending.';
-let ticket='',token='',widget,readyAt=0,generation=0;
-
+const sendLabel=submit.textContent;
+const unavailable='Verification is unavailable. Your message is still here. Please retry or use the link below.';
+const expired='Verification expired. Your message is still here. Please retry.';
 function error(input,problem){
  document.getElementById(input.id+'-error').textContent=problem;
  input.setAttribute('aria-invalid',String(Boolean(problem)));
@@ -28,14 +28,20 @@ inputs.forEach(input=>input.addEventListener('input',()=>{
 }));
 
 async function request(intent,body){
- const response=await fetch(form.action,{
-   method:'POST',headers:{Accept:'application/json','X-Contact-Intent':intent},
-   body,signal:AbortSignal.timeout(18000),redirect:'error',credentials:'omit'
- });
- return response.json();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),18000);
+ try{
+   const response=await fetch(form.action,{
+     method:'POST',headers:{Accept:'application/json','X-Contact-Intent':intent},
+     body,signal:controller.signal,redirect:'error',credentials:'omit'
+   });
+   const data=await response.json();
+   if(!response.ok&&data.ok!==false)throw Error();
+   return data;
+ }finally{clearTimeout(timeout)}
 }
 function loadScript(){
- if(window.turnstile)return Promise.resolve();
+ if(window.turnstile?.render)return Promise.resolve();
  return new Promise((resolve,reject)=>{
    const script=document.createElement('script');
    const timeout=setTimeout(fail,15000);
@@ -44,55 +50,57 @@ function loadScript(){
      script.remove();
      reject(Error());
    }
-   script.onload=()=>{clearTimeout(timeout);resolve()};
+   script.onload=()=>{
+     if(!window.turnstile?.render)return fail();
+     clearTimeout(timeout);
+     resolve();
+   };
    script.onerror=fail;
    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
    document.head.append(script);
  });
 }
-function resetVerification(){
- generation++;
- token=ticket='';
- if(widget!=null)window.turnstile.remove(widget);
- widget=undefined;
- container.replaceChildren();
- verify.hidden=false;
- verify.disabled=false;
-}
-verify.addEventListener('click',async()=>{
- verify.disabled=true;
- const current=++generation;
- notice.textContent='Loading verification…';
- const retry=message=>{
-   if(current!==generation)return;
-   resetVerification();
-   notice.textContent=message;
-   verify.textContent='Retry verification';
-   verify.focus();
- };
+
+// Render only for this submission. A blocked iframe may never invoke a callback.
+async function verification(start){
+ const readyAt=Date.now()+2000;
+ await loadScript();
+ let widget,timeout,delay,active=true;
  try{
-   // No form fields are sent when obtaining a short-lived verification ticket.
-   const start=await request('start',new URLSearchParams());
-   if(!start.ok||!start.ticket||!start.siteKey)return retry(start.message||unavailable);
-   ticket=start.ticket;
-   readyAt=Date.now()+2000;
-   await loadScript();
-   verify.hidden=true;
-   notice.textContent='Complete the verification before sending.';
-   widget=window.turnstile.render(container,{
-     sitekey:start.siteKey,cData:ticket,action:'contact',size:container.clientWidth<300?'compact':'flexible',
-     'response-field':false,retry:'never','refresh-expired':'never','refresh-timeout':'never',
-     callback:value=>{
-       if(current!==generation)return;
-       token=value;
-       notice.textContent='Verification complete. Send your message when ready.';
-     },
-     'error-callback':()=>{retry(unavailable);return true},
-     'unsupported-callback':()=>retry(unavailable),
-     'expired-callback':()=>retry(expired),'timeout-callback':()=>retry(expired)
+   const token=await new Promise((resolve,reject)=>{
+     const fail=()=>{reject(Error());return true};
+     const expire=()=>reject(Error('expired'));
+     timeout=setTimeout(fail,25000);
+     widget=window.turnstile.render(container,{
+       sitekey:start.siteKey,cData:start.ticket,action:'contact',appearance:'interaction-only',
+       size:container.clientWidth<300?'compact':'flexible','response-field':false,
+       retry:'never','refresh-expired':'never','refresh-timeout':'never',
+       'before-interactive-callback':()=>{
+         if(!active)return;
+         clearTimeout(timeout);
+         timeout=setTimeout(expire,240000);
+         notice.textContent='Complete the verification to send your message.';
+         container.querySelector('iframe')?.focus();
+       },
+       callback:value=>{
+         if(!active)return;
+         // Keep expiration callbacks active while waiting for the minimum ticket age.
+         delay=setTimeout(()=>resolve(value),Math.max(0,readyAt-Date.now()));
+       },
+       'error-callback':fail,'unsupported-callback':fail,
+       'expired-callback':expire,'timeout-callback':expire
+     });
    });
- }catch{retry(unavailable)}
-});
+   if(!token)throw Error();
+   return token;
+ }finally{
+   active=false;
+   clearTimeout(timeout);
+   clearTimeout(delay);
+   try{if(widget!=null)window.turnstile.remove(widget)}catch{}
+   container.replaceChildren();
+ }
+}
 form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(submit.disabled)return;
@@ -102,43 +110,48 @@ form.addEventListener('submit',async event=>{
    invalid[0].focus();
    return;
  }
- if(!token){
-   notice.textContent='Please complete Cloudflare verification before sending.';
-   if(verify.hidden||verify.disabled)notice.focus();
-   else verify.focus();
-   return;
- }
  submit.disabled=true;
- const body=new URLSearchParams(new FormData(form));
- body.set('ticket',ticket);
- body.set('cf-turnstile-response',token);
- resetVerification();
- verify.disabled=true;
- notice.textContent='Sending your message…';
- form.setAttribute('aria-busy','true');
+ submit.textContent='Verifying…';
+ fallback.hidden=true;
+ notice.textContent='Verifying your submission…';
  inputs.forEach(input=>input.readOnly=true);
- let focus=notice;
+ let focus=notice,sending=false,accepted=false;
  try{
-   if(Date.now()<readyAt)await new Promise(resolve=>setTimeout(resolve,readyAt-Date.now()));
+   // No fields leave the browser until the verification returns a token.
+   const start=await request('start',new URLSearchParams());
+   if(!start.ok||!start.ticket||!start.siteKey){
+     notice.textContent=start.message||unavailable;
+     return;
+   }
+   const token=await verification(start);
+   const body=new URLSearchParams(new FormData(form));
+   body.set('ticket',start.ticket);
+   body.set('cf-turnstile-response',token);
+   sending=true;
+   submit.textContent='Sending…';
+   notice.textContent='Sending your message…';
    const data=await request('send',body);
-   if(data.ok===true)form.reset();
+   accepted=data.ok===true;
+   if(accepted)form.reset();
    else if(data.errors){
      const invalid=inputs.filter(input=>data.errors[input.name]);
      for(const input of invalid)error(input,data.errors[input.name]);
      focus=invalid[0]||notice;
    }
-   notice.textContent=data.message||'Delivery could not be confirmed. Please try again.';
- }catch{
-   notice.textContent='Delivery could not be confirmed. Your message is still here. Try again or use LinkedIn.';
+   notice.textContent=data.message||(accepted?'Your message was accepted for delivery.':'Delivery could not be confirmed. Please try again.');
+ }catch(err){
+   notice.textContent=sending?'Delivery could not be confirmed. Your message is still here. Please try again.':
+     err.message==='expired'?expired:unavailable;
  }finally{
    inputs.forEach(input=>input.readOnly=false);
-   verify.disabled=submit.disabled=false;
-   verify.textContent='Load Cloudflare verification';
-   form.removeAttribute('aria-busy');
+   submit.disabled=false;
+   submit.textContent=accepted?sendLabel:'Retry sending →';
+   fallback.hidden=accepted;
    focus.focus();
  }
 });
 form.noValidate=true;
-verify.disabled=submit.disabled=false;
-document.getElementById('contact-fallback').hidden=true;
-form.hidden=false;
+fallback.hidden=true;
+fallback.querySelector('span').hidden=true;
+submit.disabled=false;
+})();

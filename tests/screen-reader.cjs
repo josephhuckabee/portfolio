@@ -21,8 +21,7 @@ document.querySelector('[type=submit]').click();
      assert(phrases.includes('textbox, '+label+', Enter your '+label.toLowerCase()+'., invalid, required'));
    }
    assert(!phrases.join(' ').includes('Leave this blank'));
-   assert(phrases.includes('button, Load Cloudflare verification'));
-   assert(phrases.includes('button, Send message →'));
+   assert(phrases.some(text=>text.startsWith('button, Send message →')));
    assert(phrases.includes('status')&&phrases.includes('Please correct the highlighted fields.'));
    console.log('Virtual screen reader announced field labels, errors, required state, controls and status. Honeypot skipped.');
  }finally{await virtual.stop()}

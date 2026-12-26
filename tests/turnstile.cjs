@@ -32,17 +32,15 @@ const {chromium}=require('playwright-core'), assert=require('node:assert/strict'
  const resp=await page.goto('http://127.0.0.1:3000/contact.html');
  assert(resp.headers()['content-security-policy'].includes('frame-src https://challenges.cloudflare.com'));
  for(const [id,val] of Object.entries({name:'Test',email:'test@example.org',subject:'Test',message:'Local only'}))await page.locator('#'+id).fill(val);
- await page.locator('[type=submit]').click();
  assert.equal(widgetRequests,0);assert.equal(posts,0);
- await page.locator('#challenge button').click();
- await page.waitForFunction(()=>/complete\.|unavailable|expired/.test(document.querySelector('#feedback').textContent));
- console.log(width,await page.locator('#feedback').textContent(),widgetRequests,errors);
- assert((await page.locator('#feedback').textContent()).includes('Verification complete.'));
+ await page.locator('[type=submit]').click();
+ await page.waitForFunction(()=>!document.querySelector('[type=submit]').disabled);
+ const message=await page.locator('#feedback').textContent();
+ console.log(width,message,widgetRequests,errors);
+ assert.equal(message,'Accepted');assert(widgetRequests>0);
  assert.deepEqual(errors,[]);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await page.locator('[type=submit]').click();
- await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Accepted');
- assert.equal(posts,1);assert.equal(await page.locator('#message').inputValue(),'');assert(await page.locator('#challenge button').isVisible());
+ assert.equal(posts,1);assert.equal(await page.locator('#message').inputValue(),'');
  await page.close();
  }
  }finally{await browser.close()}
