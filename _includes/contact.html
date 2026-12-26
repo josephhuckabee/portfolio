@@ -1,7 +1,7 @@
 <div class="contact-layout">
   <div><p class="eyebrow">Contact / New York City</p>
     <h1>Get in <em>touch</em></h1>
-    <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
+    <p>Tell me a little about your project and how you’d like to work together.</p>
   </div>
   <form id="contact" aria-label="Contact Joseph Huckabee" action="/api/contact" method="post">
     <p id="contact-fallback">Sending is unavailable until JavaScript loads. If this notice stays visible, copy your draft, enable JavaScript and reload the page.</p>
@@ -19,9 +19,9 @@
     <label for="message">Message <span aria-hidden="true" id="message-hint">8–3,000 characters</span></label>
     <textarea required id="message" name="message" rows="6" minlength="8" maxlength="3000" aria-describedby="message-error message-hint"></textarea>
     <p class="error" id="message-error"></p>
-    <p id="send-info">I’ll use your email to reply. Please leave out sensitive information. Sending starts a Cloudflare Turnstile check. <a href="/privacy.html">Privacy policy</a></p>
+    <p id="send-info">I’ll use your email to reply. Please leave out sensitive information. A quick spam check runs when you send your message. <a href="/privacy.html">Privacy policy</a></p>
     <div id="challenge"></div>
-    <button class="action" type="submit" disabled aria-describedby="send-info">Send message →</button>
+    <button class="action" type="submit" disabled aria-describedby="send-info">Send message</button>
     <p id="feedback" role="status" aria-atomic="true" tabindex="-1"></p>
   </form>
 </div>

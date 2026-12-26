@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const {origin,validate,deployable}=require('./catalog');
+const {origin,validate,deployable,compareWork}=require('./catalog');
 const {page,pageURL,pathFor}=require('./render');
 const pages=require('./pages');
 function build(){
@@ -9,7 +9,7 @@ function build(){
  const all=require('../projects');
  validate(all);
  const accepted=all.filter(deployable).sort((a,b)=>a.order-b.order);
- const items=accepted.filter(p=>p.visibility==='public').sort((a,b)=>Number(b.featured)-Number(a.featured)||a.order-b.order);
+ const items=accepted.filter(p=>p.visibility==='public').sort(compareWork);
  const files=new Map();
  const urls=[];
  const add=(route,html,indexable,date)=>{

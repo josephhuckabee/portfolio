@@ -43,7 +43,7 @@ document.addEventListener('focusin',event=>{
 document.addEventListener('click',event=>{
   if(!menuButton.parentElement.contains(event.target))menu(false);
 });
-// A direct visit or homepage selection has no Work scroll position to restore.
+// A direct visit has no Work scroll position to restore.
 if(document.querySelector('[data-back]')&&!document.referrer.startsWith(location.origin+'/work.html')&&
    !document.referrer.startsWith(location.origin+'/case-studies/')&&!document.referrer.startsWith(location.origin+'/art-direction/')){
   try {sessionStorage.removeItem('workPosition')} catch {}

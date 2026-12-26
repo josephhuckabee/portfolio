@@ -148,7 +148,7 @@ form.addEventListener('submit',async event=>{
    notice.dataset.state=accepted?'success':'error';
    inputs.forEach(input=>input.readOnly=false);
    submit.disabled=false;
-   submit.textContent=accepted?sendLabel:'Retry sending →';
+   submit.textContent=accepted?sendLabel:'Retry sending';
    focus.focus();
  }
 });

@@ -128,7 +128,9 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
 .text-link,.actions,.byline a,.back,.destinations,.enlarge,[data-motion] { font-size: var(--small); font-weight: 500 }
 .text-link,.destinations a,a[target="_blank"] { text-decoration: none }
 .text-link span:first-child,.destinations a span:first-child,a[target="_blank"] span:first-child { text-decoration: underline; text-underline-offset: .25em }
-.text-link span[aria-hidden],.destinations span[aria-hidden],.byline a span[aria-hidden] { display: inline-block; font-size: 1.22em; line-height: 1; color: var(--accent); text-decoration: none }
+.arrow { width: 1em; height: 1em; flex: none; color: var(--accent) }
+a[target="_blank"] .arrow { transform: rotate(-45deg) }
+.back .arrow,.pager a:first-child .arrow { transform: rotate(180deg) }
 @media (max-width: 47.99rem) {
   .mast { gap: 0 .6rem; container-type: inline-size }
   .mast .signature { font-size: clamp(1.1rem,5vw,1.35rem); max-width: 100% }
@@ -146,15 +148,15 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
 }
 
 /* Opening spread and index */
-.index main,.work main { margin-top: clamp(2.25rem,4.2vw,5.5rem) }
-.intro { align-items: center; row-gap: 1.45rem; margin-bottom: clamp(2.3rem,5.4vw,7rem) }
+.index main { display: grid; align-content: center; margin-top: 0; padding-block: clamp(2rem,6svh,6rem) }
+.index footer { margin-top: 0 }
+.work main { margin-top: clamp(2.25rem,4.2vw,5.5rem) }
+.intro { align-items: center; row-gap: 1.45rem }
 .intro h1 { font-size: clamp(2.6rem,14vw,5.75rem); line-height: .94 }
-.intro p { max-width: 36ch; font-size: clamp(1.12rem,.87rem + .7vw,1.65rem); line-height: 1.37; letter-spacing: -.025em }
-.intro a { margin-top: .55rem }
-.selection-bar,.filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem var(--gap) }
-.selection-bar { border-top: var(--rule); padding: .7rem 0 1rem }
-.selection-bar h2 { font-size: clamp(1.3rem,1.6vw,2rem) }
-.filter-row { align-items: flex-end; margin-bottom: clamp(1.4rem,3vw,3.5rem) }
+.intro p { max-width: 40ch; font-size: clamp(1.05rem,.83rem + .62vw,1.55rem); line-height: 1.37; letter-spacing: -.025em }
+.intro .actions { margin-top: 1.1rem; column-gap: 1.75em }
+.intro .text-link { font-size: inherit }
+.filter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem var(--gap); align-items: flex-end; margin-bottom: clamp(1.4rem,3vw,3.5rem) }
 .filter-row h1 { font-size: var(--display) }
 .filters,.filters[hidden] { display: flex !important; flex-wrap: wrap; gap: 0 clamp(.85rem,2.25vw,2.75rem); margin-bottom: .4vw }
 .filters[hidden] { visibility: hidden }
@@ -165,7 +167,7 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
 .project { position: relative; min-width: 0 }
 .thumb,.cover,.piece { position: relative }
 .thumb { overflow: hidden }
-.thumb picture { transition: transform 450ms cubic-bezier(.2,.65,.4,1) }
+
 .thumb.pos-top img { object-position: top }
 .thumb.pos-bottom img { object-position: bottom }
 .thumb.pos-left img { object-position: left }
@@ -180,7 +182,8 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
 .caption { padding-top: clamp(.9rem,1.4vw,1.65rem) }
 .metadata,.eyebrow,dt { color: var(--muted); font-size: var(--small); line-height: 1.38 }
 .metadata { display: flex; gap: 1em; align-items: baseline }
-.folio { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 500 }
+.metadata span:last-child { text-wrap: balance }
+.folio { flex: none; white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 500 }
 .folio::after { content: ""; display: inline-block; width: 2em; vertical-align: middle; border-top: 1px solid; margin-left: 1em }
 .caption :is(h2,h3) { margin: .28em 0 .24em; font-size: clamp(1.8rem,1.22rem + 1.4vw,3.1rem); letter-spacing: -.045em }
 .caption p:not(.metadata) { max-width: 52ch; color: var(--muted); font-size: clamp(1rem,.86rem + .42vw,1.25rem); line-height: 1.45 }
@@ -190,39 +193,85 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
 .primary:focus-visible::after { outline: var(--focus); outline-offset: 6px }
 .destinations a:not(.primary) { position: relative }
 .project:has(.primary:is(:hover,:focus-visible)) :is(h2,h3) { color: var(--accent) }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project:has(.primary:hover) .thumb picture { transform: scale(1.018) }
-}
 .mark { position: absolute; right: 0; bottom: 0; background: var(--paper); color: var(--ink); font-size: var(--small); padding: .3em }
 .unavailable { display: block; background: var(--surface); color: var(--ink); padding: 1rem }
+/* A feature uses the whole row. Only the smaller works share a spread. */
+#projects>*,.spread>.project { min-width: 0 }
+#projects>* { grid-column: 1/-1 }
+.spread { align-items: start; row-gap: inherit }
+:is(.spread,.archive):not(:has(.project:not([hidden]))) { display: none }
+[data-tier=flagship] .caption h2 {
+  font: 400 clamp(2.5rem,4.15vw,5.4rem)/1 var(--serif);
+  letter-spacing: -.05em;
+  margin-block: .27em;
+}
+[data-tier=flagship] .caption p:not(.metadata) { color: var(--ink); font-size: var(--base) }
+.archive>h2 {
+  border-top: var(--rule);
+  padding-block: .6em .8em;
+  font: 400 clamp(2.6rem,5vw,6rem)/1 var(--serif);
+  letter-spacing: -.05em;
+}
+.archive .project { display: grid; align-items: center; gap: var(--gap) }
+.archive .project:not([hidden])~.project { margin-top: var(--gap) }
+.archive .caption { padding: 0 }
+.archive .caption h3 { font-size: clamp(1.55rem,2.15vw,2.65rem) }
+.archive .thumb:is(.editorial,.study) { aspect-ratio: auto }
 @media (max-width: 767px) {
   .filter-row { gap: 1rem; margin-bottom: 1.1rem }
   .filter-row h1 { font-size: clamp(2.75rem,14.75vw,6rem) }
   .filters { width: 100%; justify-content: space-between; max-width: 23rem }
   .filters button { font-size: clamp(.94rem,4.2vw,1.125rem) }
   .work-grid { row-gap: 2.35rem }
-  .selection-bar { padding-block: .45rem }
+  .intro { row-gap: 1.4rem }
+  .intro p { max-width: 47ch }
+  [data-tier=flagship] .thumb { margin-inline: calc(-1 * var(--edge)) }
+  [data-tier=flagship] .primary:focus-visible::after { outline-offset: 2px }
+  .archive .project { gap: .9rem }
+  .archive .project:not([hidden])~.project { margin-top: 2.35rem }
+  .archive .thumb { width: min(76%,22rem) }
+  .archive .caption p:not(.metadata) { max-width: 42ch }
 }
 @media (min-width: 768px) {
-  .intro h1,.intro>div,.project { grid-column: span calc(var(--columns) / 2) }
+  .intro h1,.intro>div,.spread .project { grid-column: span calc(var(--columns) / 2) }
   .intro h1 { font-size: min(8.2vw,9rem); margin-right: -12% }
-  .intro>div { margin-left: 12% }
-  .work-grid { --offset: min(7.5vw,9rem); --step: min(5vw,6rem) }
-  /* Count the visible entries so filters recompose the spread in source order. */
-  .project:nth-child(4n+1 of :not([hidden])) { margin-right: calc(-1 * var(--offset)) }
-  .project:nth-child(4n+2 of :not([hidden])) { margin-left: var(--offset); margin-top: var(--step) }
-  .project:nth-child(4n+3 of :not([hidden])) { margin-right: var(--offset); margin-top: var(--step) }
-  .project:nth-child(4n of :not([hidden])) { margin-left: calc(-1 * var(--offset)) }
-  .project:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
-    grid-column: 1/-1; margin: 0;
-    display: grid; align-items: center; grid-template-columns: 1.55fr 1fr; gap: var(--gap);
+  .intro>div { margin-left: 8% }
+  [data-tier=flagship] {
+    display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: var(--gap); align-items: center;
   }
+  [data-tier=flagship] .caption { padding-top: 0 }
+  [data-tier=flagship]:nth-child(even of [data-tier=flagship]) { grid-template-columns: minmax(0,1fr) minmax(0,1.65fr) }
+  [data-tier=flagship]:nth-child(even of [data-tier=flagship]) .thumb { grid-column: 2; grid-row: 1 }
+  .spread .project:nth-child(even of :not([hidden])) { margin-left: var(--shift,0); margin-top: var(--step,min(4vw,5rem)) }
+  .spread .project:nth-child(odd of :not([hidden])) { margin-right: calc(-1 * var(--shift,0px)) }
+  .spread .project:only-child, .spread .project:nth-child(1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    display: grid; align-items: center; gap: var(--gap); margin: 0;
+    grid-column: 1/-1; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  .archive .project { grid-template-columns: minmax(0,1fr) minmax(0,2fr) }
 }
 @media (min-width: 1024px) {
-  .intro h1 { font-size: min(8.55vw,10.4rem); margin-right: -24% }
-  .intro>div { margin-left: 24% }
-  .work-grid { --offset: min(8.8vw,10rem); --step: min(6vw,7rem) }
-  .work-grid:has(> .project:nth-child(10)):not(:has([hidden])) .project:nth-child(n+9) { margin: 0 }
+  .intro h1 { font-size: min(8.55vw,10.4rem); margin-right: -22% }
+  .intro>div { margin-left: 18% }
+  [data-tier=flagship] { grid-template-columns: minmax(0,2fr) minmax(0,1fr) }
+  [data-tier=flagship]:nth-child(even of [data-tier=flagship]) { grid-template-columns: minmax(0,1fr) minmax(0,2fr) }
+  .spread { --shift: 12% }
+  .spread:first-of-type { --shift: -12%; --step: min(6vw,7rem) }
+  .archive .project { grid-template-columns: minmax(0,1fr) minmax(0,3.5fr) }
+  .archive .caption { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); column-gap: var(--gap); align-items: start }
+  .archive .caption p:not(.metadata) { grid-column: 2; grid-row: 1/3 }
+  .archive .caption h3 { grid-column: 1; grid-row: 2 }
+  .archive .destinations { grid-column: 2; margin-top: .25rem }
+}
+@media (max-width: 1100px) {
+  .metadata { gap: .65em }
+  .folio::after { width: 1.35em; margin-left: .65em }
+  .destinations { column-gap: 1em }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .filter-row h1 { font-size: 9vw }
+  .destinations { column-gap: .75em }
+  .destinations a { gap: .3em }
 }
 
 /* Profile, contact and reading pages */
@@ -232,18 +281,21 @@ footer a:hover,#navigation a:hover { text-decoration: underline }
   gap: var(--gap);
   align-items: start;
 }
+.about-title h1 { font-family: var(--sans); font-weight: 300; line-height: 1.05; letter-spacing: -.045em }
 .about-title p { color: var(--muted); margin-top: 1.5rem }
-.about-title strong { font-weight: 500; color: var(--ink) }
 .portrait { width: min(80vw,22rem); max-width: 100% }
 .about-bio,.about-section p,.about-section li,.policy p { max-width: 63ch }
 .about-bio p:first-child,.lead,.contact-layout>div>p:last-child,.about-section:has(#philosophy) p:first-child {
   font-size: clamp(1.35rem,1rem + 1.05vw,2.2rem); letter-spacing: -.03em; line-height: 1.3;
 }
 .about-section { border-top: var(--rule); margin-top: var(--section); padding-top: var(--gap) }
-.about-section ul { list-style: none; padding: 0 }
+.about-section ul { padding-left: 1em }
+.about-section li::marker { color: var(--accent); font-size: .75em }
 .about-section li+li { margin-top: .22em }
 .about-section h2,.policy h2,.project-copy h2,figcaption h2 { font: 400 clamp(2rem,1.4rem + 1.6vw,3.6rem)/1.02 var(--serif); letter-spacing: -.045em }
-.about h3 { margin-bottom: 1em }
+.about h3 { margin-bottom: .6em }
+.about-expertise p { font-size: max(1rem,var(--small)); line-height: 1.55 }
+.about-section:has(#connect) p { max-width: 46ch; font-size: 1.2em; line-height: 1.35 }
 .actions { margin-top: 1.25rem }
 .contact h1,.policy h1 { margin: .2em 0 .35em }
 .contact-layout>div>p:last-child { max-width: 27ch }
@@ -311,7 +363,7 @@ body:has(dialog[open]) { overflow: hidden }
 @media (min-width: 768px) {
   .about-intro { grid-template-columns: minmax(0,1fr) min(33vw,32rem); column-gap: var(--section) }
   .about-intro .portrait { grid-column: 2; grid-row: 1/3; width: 100% }
-  .about-title h1 { font-size: min(6.65vw,8rem) }
+  .about-title h1 { font-size: min(6.1vw,7.5rem) }
   .about-section { grid-template-columns: minmax(0,1fr) minmax(0,2fr) }
   .about-expertise { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .about-expertise h2 { grid-column: 1/-1 }

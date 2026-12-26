@@ -4,10 +4,13 @@ module.exports = [
   "slug": "now-roaming",
   "title": "Now Roaming",
   "categories": [
-    "product-design"
+    "product-design",
+    "art-direction"
   ],
   "type": "study",
-  "description": "An independent digital travel publication combining editorial storytelling, photography and interactive geographic exploration.",
+  "tier": "flagship",
+  "discipline": "Product Design / Art Direction",
+  "description": "A digital travel journal where readers can trace a route on a map, then explore each stop through photographs and field notes.",
   "tags": [
     "Product design",
     "UX/UI",
@@ -27,9 +30,9 @@ module.exports = [
   "role": "Product design, art direction and development",
   "industry": "Travel and digital publishing",
   "tools": "Eleventy, JavaScript, CSS, Supabase and Leaflet",
-  "problem": "Traditional travel blogs separate geographic context from personal storytelling and often require cumbersome publishing workflows.",
-  "approach": "I designed an editorial-first experience that connects travel narratives, photography and geographic exploration through a cohesive visual identity.",
-  "solution": "A responsive digital publication featuring a journal, interactive route maps, location-based check-ins, field notes and a custom content management system."
+  "problem": "How could a reader follow a journey on a map without losing the thread of a story? I also needed a way to publish short updates alongside longer journal entries.",
+  "approach": "I gave photographs and long-form writing the most space in the journal. For readers curious about a location, I designed a second way into the publication through routes and check-ins.",
+  "solution": "Readers can trace a route on an interactive map or browse the journal and field notes. I built a custom publishing system to manage the entries and location updates."
 },
   {
     "slug": "historical-glass-museum",
@@ -38,7 +41,9 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "A mobile-first redesign of the Historical Glass Museum website helps visitors plan a trip, explore the collection, join the museum or make a donation.",
+    "tier": "flagship",
+    "discipline": "Product Design / UX",
+    "description": "A mobile-first museum website that brings hours, directions and collection highlights together for visitors planning a trip to Redlands.",
     "tags": [
       "UX / UI",
       "Information architecture",
@@ -91,7 +96,9 @@ module.exports = [
       "Logo design"
     ],
     "role": "Logo design and art direction",
-    "description": "A technology wordmark built around the line “your future is in tech.”",
+    "tier": "selected",
+    "discipline": "Art Direction / Typography",
+    "description": "A technology identity that borrows the glow of a sign to draw attention to a simple invitation, “your future is in tech.”",
     "concept": "Wide black letters sit inside a yellow glow that warms to orange. The smaller tagline aligns with the right edge of the name, just below the period.",
     "thumbnail": "devs-mark",
     "hero": "devs-mark",
@@ -104,7 +111,9 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "A photography portfolio lets prospective clients compare hair color across textures and lighting, review service times and send an inquiry.",
+    "tier": "selected",
+    "discipline": "Web Design / Image Curation",
+    "description": "A photography-led portfolio for a hair colorist. Visitors can compare how color reads across textures and lighting, then find the service that fits.",
     "tags": [
       "Interaction design",
       "Responsive design",
@@ -147,7 +156,9 @@ module.exports = [
       "Typography",
       "Visual storytelling"
     ],
-    "description": "Pet Places is a pet-service pricing concept. Its identity pairs a warm portrait with a plain-language promise to make service costs easier to understand.",
+    "tier": "selected",
+    "discipline": "Art Direction / Visual Identity",
+    "description": "A visual identity for Pet Places, a pet care pricing concept. A close-up portrait draws owners in, while plain language puts the question of cost up front.",
     "alt": "Pet Places brand board with a close-up dog portrait and a promise of transparent pricing for pet services. The palette and type system are described below.",
     "pieces": [
       {
@@ -183,7 +194,9 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "Sirius pairs a topic guide to astronomy with a sortable news feed where readers can check dates, compare sources and visit the original publishers.",
+    "tier": "selected",
+    "discipline": "Product Design / Editorial Design",
+    "description": "An astronomy publication that pairs topic guides with news by date and source, so readers can move from a headline to the science behind it.",
     "tags": [
       "Information architecture",
       "Editorial design",
@@ -232,7 +245,9 @@ module.exports = [
       "Logo design"
     ],
     "role": "Logo design and art direction",
-    "description": "A cycling identity that pairs the NYC Bike Riders name with a wheel and a message about safety.",
+    "tier": "archive",
+    "discipline": "Art Direction / Logo Design",
+    "description": "A cycling identity for safer streets. A single green wedge draws the eye from the bicycle wheel to the riders’ message.",
     "concept": "The spokes divide the wheel into wedges. A single green section breaks up the black and white and draws the eye toward the words “For a better and safer tomorrow.”",
     "thumbnail": "nyc-bike-riders-mark",
     "hero": "nyc-bike-riders-mark",
@@ -245,7 +260,9 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "A New York City housing resource directory separates urgent help with shelter and eviction from campaign information and a City Council lookup.",
+    "tier": "archive",
+    "discipline": "Product Design / Civic Information",
+    "description": "A housing directory for New Yorkers. People facing eviction or looking for shelter can go straight to help without navigating campaign material.",
     "tags": [
       "Civic design",
       "Information architecture",
@@ -293,7 +310,9 @@ module.exports = [
       "Motion"
     ],
     "role": "Logo design and art direction",
-    "description": "An animated wordmark for nightlife, with a still version for static use.",
+    "tier": "archive",
+    "discipline": "Art Direction / Motion Design",
+    "description": "A nightlife identity that uses the shifting colors of a neon sign to carry a wordmark from dusk to dawn.",
     "concept": "Blue fades into pink across the lettering. The long horizontal shape and narrow gaps between strokes give the name the appearance of a neon sign.",
     "thumbnail": "dusk-til-dawn-mark",
     "hero": "dusk-til-dawn-mark",
@@ -318,7 +337,9 @@ module.exports = [
       "Logo design"
     ],
     "role": "Logo design and art direction",
-    "description": "A visual identity for Xplor, built around the phrase “making art more social.”",
+    "tier": "archive",
+    "discipline": "Art Direction / Visual Identity",
+    "description": "An identity for discovering art together. Rings radiating from the first letter give the wordmark a sense of connection.",
     "concept": "Concentric yellow circles radiate out from the first letter. The bold lowercase name sits above a lighter tagline that extends past the wordmark.",
     "thumbnail": "xplor-mark",
     "hero": "xplor-mark",

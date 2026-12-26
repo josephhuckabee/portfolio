@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const projects=require('../projects'),{validate,deployable}=require('../scripts/catalog'),{page,pathFor}=require('../scripts/render');
+const projects=require('../projects'),{validate,deployable,compareWork}=require('../scripts/catalog'),{page,pathFor}=require('../scripts/render');
 const origin=require('../scripts/site-origin');
 assert.equal(origin,'https://www.josephhuckabee.com');
 const read=file=>fs.readFileSync('_site/'+file,'utf8');
@@ -15,6 +15,8 @@ for(const file of files){
    assert(!/mailto:|@josephhuckabee[.]com|linkedin[.]com|github[.]com\/josephhuckabee/i.test(read(file)),file);
  if(!file.endsWith('.html'))continue;
  const src=read(file);
+ assert(!/[\p{Extended_Pictographic}\uFE0F\u2190\u2192]/u.test(src),file+' contains a pictograph or arrow character');
+ assert(!/cloudflare|turnstile/i.test(src),file+' exposes spam provider in the copy');
  if(src.includes('http-equiv="refresh"'))continue;
  const title=src.match(/<title>(.*?)<\/title>/)[1],desc=src.match(/name="description" content="(.*?)"/)[1];
  assert(title&&desc&&!titles.has(title)&&!descs.has(desc));
@@ -47,7 +49,14 @@ for(const file of files){
 }
 assert.deepEqual(sitemap.sort(),canonicals.sort());
 const publicWork=projects.filter(p=>deployable(p)&&p.visibility==='public')
- .sort((a,b)=>Number(b.featured)-Number(a.featured)||a.order-b.order);
+ .sort(compareWork);
+const work=read('work.html');
+assert.deepEqual([...work.matchAll(/<article class="project" id="([^"]+)"/g)].map(m=>m[1]),publicWork.map(p=>p.slug));
+assert.deepEqual([...work.matchAll(/class="folio" aria-hidden="true">(\d+)</g)].map(m=>Number(m[1])),publicWork.map((p,i)=>i+1));
+assert.equal(work.match(/id="archive-title"/g)?.length,1);
+assert(!read('index.html').includes('class="project"'));
+assert(!publicWork.some(project=>read('index.html').includes(pathFor(project))));
+assert(!read('index.html').includes('id="archive-title"'));
 for(const category of ['product-design','art-direction']){
  const group=publicWork.filter(p=>p.categories.includes(category));
  group.forEach((p,i)=>{
@@ -80,7 +89,7 @@ for(const visibility of ['draft','protected'])assert(!deployable({...projects[0]
 assert(!deployable({...projects[0],status:'draft'}));
 const unlisted=page('project',['Test','Nonpublic'],projects,{...projects[0],visibility:'unlisted'});
 assert(unlisted.includes('noindex')&&!unlisted.includes('og:image'));
-for(const change of [{visibility:'unknown'},{live:'http://example.org'},{alt:''},{title:'TBD'},{hero:'unknown'},{metrics:[{verified:false}]}])
+for(const change of [{tier:'other'},{visibility:'unknown'},{live:'http://example.org'},{alt:''},{title:'TBD'},{hero:'unknown'},{metrics:[{verified:false}]}])
  assert.throws(()=>validate([{...projects[0],...change}]));
 assert.throws(()=>validate([...projects,projects[0]]));
 const mixed={...projects[0],categories:['product-design','art-direction']};

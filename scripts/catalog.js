@@ -23,6 +23,8 @@ function validate(all){
     if(!deployable(p))continue;
     const check=(ok,msg)=>requireValue(ok,p.slug+' — '+msg);
     check(['study','gallery','editorial'].includes(p.type)&&Number.isFinite(p.order)&&typeof p.featured==='boolean','Check type, order and featured flag');
+    check(!p.tier||['flagship','selected','archive'].includes(p.tier),'Unknown editorial tier');
+    check(!p.discipline||filled(p.discipline),'Invalid discipline');
     check([p.title,p.description,p.role,p.alt,p.hero,p.thumbnail].every(filled),'Missing required project information');
     check(Array.isArray(p.categories)&&p.categories.length&&p.categories.every(c=>Object.hasOwn(labels,c))&&
       p.categories.includes(p.type==='study'?'product-design':'art-direction'),'Check categories');
@@ -50,9 +52,14 @@ function validate(all){
     for(const m of p.metrics||[])check(m.verified===true&&[m.label,m.value,m.source,m.method,m.period].every(filled)&&['Research scope','Measured outcome','Qualitative finding'].includes(m.kind),'Missing verified measurement evidence');
   }
 }
+// Archive entries stay together after the main exhibition, even after reordering.
+function compareWork(a,b){
+ const group=p=>p.tier==='archive'?2:p.featured?0:1;
+ return group(a)-group(b)||a.order-b.order;
+}
 function deployable(p){return p.status==='published'&&['public','unlisted'].includes(p.visibility)}
 function asset(file){
   requireValue(/^[a-z\d-]+\.(avif|webp|jpg|png|gif|vtt|mp4)$/.test(file)&&fs.lstatSync('display/'+file).isFile(),'Missing or invalid display asset '+file);
   return '/display/'+file;
 }
-module.exports={origin,labels,sizes,asset,external,validate,deployable};
+module.exports={origin,labels,sizes,asset,external,validate,deployable,compareWork};

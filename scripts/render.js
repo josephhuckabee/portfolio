@@ -8,7 +8,8 @@ const template=(name,fields)=>fs.readFileSync('_includes/'+name+'.html','utf8').
 });
 const pathFor=p=>'/'+(p.type==='study'?'case-studies':'art-direction')+'/'+p.slug+'.html';
 const pageURL=id=>id==='index'?'/':'/'+id+'.html';
-const link=(label,url,project='')=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank"><span>${e(label)}</span> <span aria-hidden="true">↗</span><span class="sr">${project?' for '+e(project):''} (opens in a new tab)</span></a>`:'';
+const arrow='<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13m-5-5 5 5-5 5"/></svg>';
+const link=(label,url,project='')=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank"><span>${e(label)}</span> ${arrow}<span class="sr">${project?' for '+e(project):''} (opens in a new tab)</span></a>`:'';
 // These AVIF exports decode but paint blank in Chrome at their largest size.
 const webpOnly=new Set(['pet-pricing','hair-gallery','sirius-identity']);
 function image(id,alt,size,priority=false,cls=''){
@@ -19,32 +20,44 @@ function image(id,alt,size,priority=false,cls=''){
 function portrait(){
  return image('joseph-huckabee','Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall','(min-width:768px) min(35vw,32rem), min(80vw,22rem)',true,'portrait');
 }
-function entries(items,level=2){
- return items.map((p,i)=>{
-   const study=p.type==='study';
-   const size=p.slug==='hair-color-portfolio'?'(min-width:768px) 67vw, 148vw':'(min-width:768px) min(60vw,70rem), 94vw';
-   const meta=[p.categories.map(c=>labels[c]).join(' / '),p.year,p.projectStatus].filter(Boolean);
-   const action=study?'Case study overview':'View project';
-   return `<article class="project" id="${p.slug}" data-categories="${p.categories.join(' ')}">
-    <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,size,i===0)}${p.watermark?'<span class="mark" aria-hidden="true">© Joseph Huckabee</span>':''}</div>
+const discipline=p=>p.discipline||p.categories.map(c=>labels[c]).join(' / ');
+function entry(p,index,tier){
+ const level=tier==='archive'?3:2;
+ const size=p.slug==='hair-color-portfolio'
+   ?'(min-width:768px) min(85vw,94rem), 144vw'
+   :{flagship:'(min-width:768px) min(64vw,74rem), 100vw',
+     archive:'(min-width:1024px) min(22vw,23rem), (min-width:768px) 33vw, 70vw',
+     selected:'(min-width:768px) min(54vw,62rem), 94vw'}[tier];
+ const meta=[discipline(p),p.year,p.projectStatus].filter(Boolean);
+ const action=p.type==='study'?'Case study overview':'View project';
+ return `<article class="project" id="${p.slug}" data-tier="${tier}" data-categories="${p.categories.join(' ')}">
+    <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,size,index===0)}${p.watermark?'<span class="mark" aria-hidden="true">Copyright Joseph Huckabee</span>':''}</div>
     <div class="caption">
-      <p class="metadata"><span class="folio" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${meta.map(e).join(' · ')}</p>
+      <p class="metadata"><span class="folio" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span>${meta.map(e).join(' · ')}</span></p>
       <h${level}>${e(p.title)}</h${level}>
       <p>${e(p.description)}</p>
       <div class="destinations">
-        <a class="primary" href="${pathFor(p)}"><span>${action}</span><span class="sr"> for ${e(p.title)}</span> <span aria-hidden="true">→</span></a>
+        <a class="primary" href="${pathFor(p)}"><span>${action}</span><span class="sr"> for ${e(p.title)}</span> ${arrow}</a>
         ${link('Full case study',p.study,p.title)}${link('Live site',p.live,p.title)}
       </div>
     </div>
   </article>`;
- }).join('\n');
 }
-function selection(items){
- const featured=items.filter(p=>p.featured).slice(0,2);
- return featured.length?`<section aria-labelledby="selected">
-   <div class="selection-bar"><h2 id="selected">Selected Work</h2><a class="text-link" href="/work.html"><span>View all work</span> <span aria-hidden="true">→</span></a></div>
-   <div class="work-grid composition">${entries(featured,3)}</div>
- </section>`:'';
+function entries(items){
+ // Keep the visible sequence, folios, project pager and structured data in sync.
+ const groups=[];
+ items.forEach((p,i)=>{
+   const tier=p.tier||'selected';
+   if(tier==='flagship'||groups.at(-1)?.tier!==tier)groups.push({tier,html:[]});
+   groups.at(-1).html.push(entry(p,i,tier));
+ });
+ return groups.map(({tier,html})=>{
+   if(tier==='flagship')return html[0];
+   if(tier==='archive')return `<section class="archive" aria-labelledby="archive-title">
+     <h2 id="archive-title">Project <em>Archive</em></h2>${html.join('\n')}
+   </section>`;
+   return `<div class="spread composition">${html.join('\n')}</div>`;
+ }).join('\n');
 }
 function narrative(p){
  const sections=[['problem','Problem'],['vision','Product vision'],['approach','Approach'],
@@ -67,7 +80,7 @@ function facts(p){
 }
 function metrics(p){
  if(!p.metrics?.length)return '';
- return '<section class="metrics" aria-label="Evidence">'+p.metrics.map(m=>`<div><h2>${e(m.kind)}</h2><strong>${m.baseline?e(m.baseline)+' → ':''}${e(m.value)}</strong><p>${e(m.label)}</p><small>${e(m.period)} · ${e(m.source)} · ${e(m.method)}</small></div>`).join('')+'</section>';
+ return '<section class="metrics" aria-label="Evidence">'+p.metrics.map(m=>`<div><h2>${e(m.kind)}</h2><strong>${m.baseline?e(m.baseline)+' to ':''}${e(m.value)}</strong><p>${e(m.label)}</p><small>${e(m.period)} · ${e(m.source)} · ${e(m.method)}</small></div>`).join('')+'</section>';
 }
 function motionButton(file){
  return file?'<button type="button" hidden data-motion="'+asset(file)+'">Play animation</button>':'';
@@ -99,22 +112,22 @@ function detail(p,items){
    });
    return `<a href="${neighbor(items)}" data-sibling ${alternatives.join(' ')}>${label}</a>`;
  }
- const back='<a class="back" href="/work.html" data-back>← Back to Work</a>';
+ const back='<a class="back" href="/work.html" data-back>'+arrow+'Back to Work</a>';
  const actions=link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
- const discipline=study?'Product design':'Art direction';
- const tags=p.tags.filter(tag=>tag.toLowerCase()!==discipline.toLowerCase());
+ const fields=discipline(p).toLowerCase().split(' / ');
+ const tags=p.tags.filter(tag=>!fields.includes(tag.toLowerCase()));
  const hero=image(p.hero,p.alt,'min(92vw,72rem)',true,'hero');
  const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
-   back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">© Joseph Huckabee</span>':'')+'</figure>',
+   back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">Copyright Joseph Huckabee</span>':'')+'</figure>',
    heading:`<header class="title">
-     <p class="eyebrow">${discipline} · By Joseph Huckabee</p>
+     <p class="eyebrow">${e(discipline(p))} · By Joseph Huckabee</p>
      <h1>${e(p.title)}</h1>
      <div class="byline"><p>${tags.map(e).join(' / ')}</p>${link('View live site',p.live)}</div>
    </header>`,
    story:study?`<p class="lead">${e(p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
    facts:facts(p),metrics:metrics(p),gallery:gallery(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
-   pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,'← Previous project')+back+to(1,'Next project →'):back)+'</nav>'
+   pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,arrow+'Previous project')+back+to(1,'Next project'+arrow):back)+'</nav>'
  });
 }
 function page(id,info,items,p){
@@ -152,7 +165,7 @@ function page(id,info,items,p){
  else if(id==='resume')main=template('resume',{});
  else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 26, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Open the contact form</a></p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
- else main=template(id==='index'?'home':id,{portrait:id==='about'?portrait():'',resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',entries:id==='work'?entries(items):'',selection:id==='index'?selection(items):'',empty:items.length?'hidden':''});
+ else main=template(id==='index'?'home':id,{portrait:id==='about'?portrait():'',resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',entries:id==='work'?entries(items):'',arrow,empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;
  return template('project-page',{nav,meta,main,kind:p?'detail '+p.type:id,scripts:script?'<script defer src="/'+script+'.js"></script>':'',year:new Date().getFullYear()});
 }

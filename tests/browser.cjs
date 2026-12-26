@@ -58,7 +58,10 @@ routes.push('/missing/path');
         if(n===1&&Math.abs(box.width-rect('.work-grid').width)>1)errors.push('width');
         if(!entry.querySelector('.primary')||entry.querySelector('a a'))errors.push('destination '+entry.id);
       });
-      if(n>1&&boxes.length>1&&Math.abs(boxes[0].width-boxes[1].width)<10)errors.push('missing hierarchy');
+      if(n>1&&$('.work-grid .project[data-tier=flagship]:not([hidden])')){
+        const width=tier=>document.querySelector('.project[data-tier='+tier+']:not([hidden]) .thumb')?.getBoundingClientRect().width;
+        if(width('flagship')<=width('selected')||width('selected')<=width('archive'))errors.push('missing hierarchy');
+      }
     }
     return errors;
   });
@@ -116,8 +119,8 @@ routes.push('/missing/path');
     for(const [w,h] of [[320,568],[360,640],[375,667],[390,720],[390,844],[430,785],[430,932],[607,900],[608,900],[667,375],[844,390],[1280,720]]){
      await viewport(w,h);
      await checkLayout([route,w,h]);
-     const lead=await page.locator(route==='/'?'.thumb':'picture.portrait img').first().boundingBox();
-     if(h>w&&(lead.y>h||lead.width<Math.min(w*.44,180)))problems.push([route,w,h,'lead image',lead]);
+     const lead=await page.locator(route==='/'?'.intro .actions':'picture.portrait img').first().boundingBox();
+     if(h>w&&(lead.y>h||lead.width<Math.min(w*.44,180)))problems.push([route,w,h,'intro content',lead]);
     }
    }
    await viewport(320,640);
@@ -133,6 +136,14 @@ routes.push('/missing/path');
  for(const r of require('../vercel.json').redirects){
    await go(r.source);await page.waitForURL(host+r.destination);
  }
+ await go('/');
+ assert.equal(await page.locator('.project').count(),0);
+ await page.locator('.intro a[href="/about.html"]').press('Enter');
+ await page.waitForURL(host+'/about.html');
+ assert.equal(await page.locator('[aria-labelledby="certifications"] li:visible').count(),4);
+ await go('/');
+ await page.locator('.intro a[href="/work.html"]').press('Enter');
+ await page.waitForURL(host+'/work.html');
  await viewport(390,844);await go('/work.html');
  const n=()=>page.locator('.project:visible').count();
  assert.equal(await n(),published.length);
@@ -160,7 +171,7 @@ routes.push('/missing/path');
  assert.equal(await n(),count('art-direction'));assert(await page.locator('#pet-pricing .primary').evaluate(el=>document.activeElement===el));
  for(const slug of ['devs','nyc-bike-riders','xplor','dusk-til-dawn']){
    const card=page.locator('#'+slug);
-   const title=await card.locator('h2').textContent();
+   const title=await card.locator('h2,h3').textContent();
    await card.click();
    assert.equal(await page.locator('h1').textContent(),title);
    assert.equal(new URL(page.url()).pathname,'/art-direction/'+slug+'.html');
