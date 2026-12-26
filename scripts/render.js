@@ -102,7 +102,8 @@ function page(id,info,items,p){
  let main;
  if(p)main=detail(p,items);
  else if(id==='resume')main=template('resume',{linkedin});
- else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>Updated December 24, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Contact Joseph Huckabee</a> or message me on ${linkedin}.</p></article>`;
+ else if(id==='contact')main=template('contact',{linkedin,sitekey:process.env.TURNSTILE_ENABLED==='true'?e(process.env.TURNSTILE_SITE_KEY||''):''});
+ else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>Updated December ${id==='privacy'?25:24}, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Contact Joseph Huckabee</a> or message me on ${linkedin}.</p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
  else main=template(id==='index'?'home':id,{portrait:portrait(id),linkedin,github,resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;

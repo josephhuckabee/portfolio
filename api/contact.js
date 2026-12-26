@@ -1,6 +1,20 @@
 'use strict';
 const siteOrigin=require('../scripts/site-origin');
 const recipient='info@josephhuckabee.com';
+// A visitor can enter someone else's address. Never forward form content to it.
+const confirmation={
+ subject:'Thanks for reaching out to Joseph Huckabee',
+ text:`Hi,
+
+Thanks for getting in touch through my portfolio. I’ve received your message. If you’d like to add anything, just reply to this email.
+
+Best,
+Joseph Huckabee
+
+If you didn’t submit a message at josephhuckabee.com, you can ignore this email.`,
+ headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},
+ reply_to:recipient
+};
 // The published site redirects the apex domain to www.
 const contactOrigins=new Set([siteOrigin,'https://www.'+new URL(siteOrigin).hostname]);
 const {randomBytes,createHmac}=require('node:crypto');
@@ -61,11 +75,21 @@ function attempts(key,now){
  if(entry.count===1)expire(events,key,entry);
  return entry.count;
 }
+async function sendEmail(env,key,mail,timeout){
+ const result=await fetch('https://api.resend.com/emails',{
+   method:'POST',redirect:'error',signal:AbortSignal.timeout(timeout),
+   headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
+   body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,...mail})
+ });
+ if(!result.ok||!(await result.json()).id)throw Error();
+}
 module.exports=async function contact(req,res){
  const env=process.env;
  const respond=(status,extra={})=>{
    const ok=status===200;
-   const message=ok?'Thank you. Your message was accepted for delivery.':errors[status];
+   const message=errors[status]||(extra.confirmationSent
+     ?'Thank you. Your message was sent. Check your email for a confirmation.'
+     :'Thank you. Your message was accepted for delivery.');
    res.statusCode=status;
    res.setHeader('Cache-Control','no-store');
    res.setHeader('X-Robots-Tag','noindex');
@@ -101,7 +125,7 @@ module.exports=async function contact(req,res){
  if(sent.has(key))return respond(409);
  if(attempts(hash('mail:'+email.toLowerCase()),now)>6)return respond(429);
  if(local||env.CONTACT_ENABLED!=='true'||!env.RESEND_API_KEY||!env.CONTACT_FROM_EMAIL||!env.CONTACT_HASH_KEY||env.CONTACT_HASH_KEY.length<32)return respond(503);
- if(count>=4&&env.TURNSTILE_ENABLED==='true'){
+ if(env.TURNSTILE_ENABLED==='true'){
    if(!env.TURNSTILE_SITE_KEY||!env.TURNSTILE_SECRET)return respond(503);
    const challenge=()=>respond(428,{siteKey:env.TURNSTILE_SITE_KEY});
    if(!token)return challenge();
@@ -111,22 +135,25 @@ module.exports=async function contact(req,res){
        body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token})
      });
      const result=await verify.json();
-     if(!verify.ok||result.success!==true||result.hostname!==new URL(origin).hostname||result.action!=='contact')return challenge();
+     if(!verify.ok||result['error-codes']?.some(code=>['missing-input-secret','invalid-input-secret','internal-error','bad-request'].includes(code)))return respond(503);
+     if(result.success!==true||result.hostname!==new URL(origin).hostname||result.action!=='contact')return challenge();
    }catch{return respond(503)}
- }else if(count>=4&&env.TURNSTILE_ENABLED!=='true')return respond(429);
+ }else if(count>=4)return respond(429);
  if(sent.has(key))return respond(409);
  expire(sent,key,{expires:now+ttl});
  try{
-   const result=await fetch('https://api.resend.com/emails',{
-     method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
-     headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'contact-'+key},
-     body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[recipient],reply_to:email,
-       subject:'Portfolio inquiry — '+subject,text:'From '+name+' <'+email+'>\n\n'+message})
-   });
-   if(!result.ok||!(await result.json()).id)throw Error();
-   return respond(200);
+   await sendEmail(env,'contact-'+key,{to:[recipient],reply_to:email,
+     subject:'Portfolio inquiry — '+subject,text:'From '+name+' <'+email+'>\n\n'+message},9000);
  }catch{
    sent.delete(key);
    return respond(502);
  }
+ // Keep the accepted inquiry marked as sent even if its receipt fails.
+ try{
+   await sendEmail(env,'confirmation-'+key,{...confirmation,to:[email]},4000);
+ }catch{
+   console.warn('Contact inquiry accepted, but the confirmation email may not have been sent.');
+   return respond(200,{confirmationSent:false});
+ }
+ return respond(200,{confirmationSent:true});
 };

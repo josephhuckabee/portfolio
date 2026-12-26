@@ -61,7 +61,15 @@ routes.push('/missing/path');
  };
  for(const route of ['/work.html',...routes.filter(r=>r!=='/work.html')]){
    const res=await go(route);assert.equal(res.status(),route.includes('missing')?404:200);
-   assert(res.headers()['content-security-policy'].includes("frame-ancestors 'none'"));
+   const policy=res.headers()['content-security-policy'];
+   assert(policy.includes("frame-ancestors 'none'"));
+   if(route==='/contact.html'){
+     assert(policy.includes("script-src 'self' https://challenges.cloudflare.com;"));
+     assert(policy.includes("frame-src https://challenges.cloudflare.com;"));
+   }else{
+     assert(!policy.includes('cloudflare.com'));
+     assert(policy.includes("frame-src 'none'"));
+   }
    assert.deepEqual(await page.locator('.mast a').allTextContents(),['Home','Work','About','Contact']);
    const broken=await page.evaluate(async()=>{
      const errors=[];
@@ -140,6 +148,42 @@ routes.push('/missing/path');
  await page.route('**/api/contact',r=>r.fulfill({json:{ok:true,message:'Accepted'}}));
  await page.locator('[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Accepted');
  assert.equal(await page.locator('#message').inputValue(),'');
+ // Simulate a stale page, a failed widget, expiration, and a fresh single-use token.
+ let attempts=0,loads=0;
+ await page.route('**/api/contact',r=>{
+   attempts++;
+   if(attempts===1)return r.fulfill({status:428,json:{ok:false,siteKey:'public-test',message:'Verify'}});
+   const fields=new URLSearchParams(r.request().postData());
+   assert.deepEqual(fields.getAll('cf-turnstile-response'),['fresh']);
+   return r.fulfill({json:{ok:true,message:'Verified and accepted'}});
+ });
+ await page.route('https://challenges.cloudflare.com/turnstile/**',r=>{
+   loads++;
+   return r.fulfill({contentType:'application/javascript',body:`
+     window.turnstile={
+       render(el,options){window.options=options;return 'test-widget'},
+       remove(){window.options=null}
+     };`});
+ });
+ for(const [id,val] of Object.entries({name:'Test',email:'test@example.org',subject:'Test',message:'Keep this draft'}))await page.locator('#'+id).fill(val);
+ const load=page.locator('#challenge button'),send=page.locator('[type=submit]');
+ await send.click();await load.waitFor();
+ assert.equal(loads,0);
+ for(const event of ['error-callback','expired-callback','timeout-callback']){
+   await load.click();
+   await page.waitForFunction(()=>window.options?.action==='contact');
+   await page.evaluate(event=>{window.options.callback('old');window.options[event]()},event);
+   await send.click();
+   assert.equal(attempts,1);
+   assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
+ }
+ await load.click();
+ await page.evaluate(()=>window.options.callback('fresh'));
+ await send.click();
+ await page.getByText('Verified and accepted',{exact:true}).waitFor();
+ assert.equal(attempts,2);assert.equal(loads,1);
+ assert.equal(await page.locator('#message').inputValue(),'');
+ assert(await load.isVisible());
  await page.evaluate(()=>localStorage.clear());await page.emulateMedia({colorScheme:'dark',forcedColors:'active'});
  await go('/work.html');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await checkLayout('forced');
  await viewport(844,390);await checkLayout('rotated');

@@ -19,8 +19,8 @@
     <label for="message">Message</label>
     <textarea required id="message" name="message" rows="6" maxlength="3000" aria-describedby="message-error"></textarea>
     <p class="error" id="message-error"></p>
-    <p>I’ll use these details to respond. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
-    <div id="challenge"></div>
+    <p>I’ll use your email to confirm receipt and reply to your inquiry. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
+    <div id="challenge" data-sitekey="{{sitekey}}"></div>
     <button class="action" type="submit">Send message →</button>
     <p id="feedback" role="status" tabindex="-1"></p>
   </form>

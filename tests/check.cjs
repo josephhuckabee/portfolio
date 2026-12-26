@@ -75,13 +75,16 @@ async function post(body={},changes={}){
 }
 (async()=>{
  // These values and fetch exist only inside this isolated test process.
- let outgoing=0,verify=false;
+ const outgoing=[];
+ const hostname='www.josephhuckabee.com';
+ let verification={success:false,'error-codes':['timeout-or-duplicate']};
+ const checks=[];
  global.fetch=async(url,options)=>{
-  if(url.includes('siteverify'))return {ok:true,json:async()=>({success:verify,hostname:new URL(origin).hostname,action:'contact'})};
-  outgoing++;
-  const payload=JSON.parse(options.body);
-  assert(options.headers['Idempotency-Key']);assert(!payload.html);
-  assert.deepEqual(payload.to,['info@josephhuckabee.com']);
+  if(url==='https://challenges.cloudflare.com/turnstile/v0/siteverify'){
+    checks.push(Object.fromEntries(options.body));
+    return {ok:true,json:async()=>verification};
+  }
+  outgoing.push({url,key:options.headers['Idempotency-Key'],mail:JSON.parse(options.body)});
   return {ok:true,json:async()=>({id:'simulated'})};
  };
  process.env.CONTACT_ENABLED='false';
@@ -90,26 +93,96 @@ async function post(body={},changes={}){
  Object.assign(process.env,{RESEND_API_KEY:'mock',CONTACT_FROM_EMAIL:'sender@example.org',CONTACT_HASH_KEY:'x'.repeat(32),CONTACT_ENABLED:'true',TURNSTILE_ENABLED:'false'});
  for(const [change,code] of [[{method:'GET'},405],[{headers:{...headers,origin:'https://example.org'}},403],[{headers:{...headers,'content-length':'50001'}},413],[{headers:{...headers,'content-type':'text/plain'}},415]])assert.equal((await post({},change)).code,code);
  for(const obj of [{email:'no'},{name:' '},{message:'x'.repeat(3001)},{website:'filled'},{subject:'test\nbad'},{name:['bad']},{file:'x'}])assert.equal((await post(obj)).code,400);
- assert.equal(outgoing,0);
- assert.equal((await post()).code,200);
+ assert.equal(outgoing.length,0);
+ const accepted=await post();
+ assert.equal(accepted.code,200);
+ assert.equal(accepted.confirmationSent,true);
+ assert.match(accepted.message,/check your email/i);
  assert.equal((await post()).code,409);
- assert.equal(outgoing,1);
+ assert.equal(outgoing.length,2);
+ const [inquiry,receipt]=outgoing;
+ const inbox='info@josephhuckabee.com';
+ for(const {url,key,mail} of outgoing){
+   assert.equal(url,'https://api.resend.com/emails');
+   assert(key);assert(!mail.html);
+   assert.equal(mail.from,process.env.CONTACT_FROM_EMAIL);
+ }
+ assert.notEqual(inquiry.key,receipt.key);
+ assert.deepEqual(inquiry.mail.to,[inbox]);
+ assert.equal(inquiry.mail.reply_to,valid.email);
+ assert(inquiry.mail.text.includes(valid.message));
+ assert.deepEqual(receipt.mail.to,[valid.email]);
+ assert.equal(receipt.mail.reply_to,inbox);
+ assert.match(receipt.mail.subject,/Thanks/);
+ assert.match(receipt.mail.text,/Joseph Huckabee/);
+ assert.equal(receipt.mail.headers['Auto-Submitted'],'auto-generated');
+ for(const field of [valid.name,valid.subject,valid.message])assert(!JSON.stringify(receipt.mail).includes(field));
  process.env.CONTACT_TO_EMAIL='old-recipient@example.org';
  const body=new URLSearchParams({...valid,email:'www@example.org',website:''}).toString();
  for(const change of [{origin:'https://www.josephhuckabee.com.example.org'},{origin:'http://www.josephhuckabee.com'},{'sec-fetch-site':'cross-site'}]){
    assert.equal((await post({},{body,headers:{...publishedHeaders,...change}})).code,403);
  }
  assert.equal((await post({},{body,headers:publishedHeaders})).code,200);
- assert.equal(outgoing,2);
+ assert.equal(outgoing.length,4);
+ assert.deepEqual(outgoing[2].mail.to,[inbox]);
+ assert.deepEqual(outgoing[3].mail.to,['www@example.org']);
+ assert.equal(outgoing[3].mail.text,receipt.mail.text);
  const shared={socket:{remoteAddress:'192.0.2.160'}};
  for(let i=0;i<4;i++)assert.equal((await post({email:'case'+i+'@example.org'},shared)).code,i===3?429:200);
  Object.assign(process.env,{TURNSTILE_ENABLED:'true',TURNSTILE_SECRET:'mock',TURNSTILE_SITE_KEY:'public-test'});
- const alt={email:'second@example.org'};
- assert.equal((await post(alt,shared)).code,428);
- alt['cf-turnstile-response']='mock';
- assert.equal((await post(alt,shared)).code,428);
- verify=true;assert.equal((await post(alt,shared)).code,200);
- global.fetch=async()=>{throw Error('private')};
+ const formHTML=page('contact',['Contact','Test'],projects);
+ assert(formHTML.includes('data-sitekey="public-test"'));
+ assert(!formHTML.includes(process.env.TURNSTILE_SECRET));
+ const alt={email:'second@example.org'},published={headers:publishedHeaders};
+ const challenge=await post(alt,published);
+ assert.equal(challenge.code,428);
+ assert.equal(challenge.siteKey,'public-test');
+ assert(!JSON.stringify(challenge).includes(process.env.TURNSTILE_SECRET));
+ assert.equal(checks.length,0);
+ alt['cf-turnstile-response']='test-token';
+ assert.equal((await post(alt,published)).code,428);
+ assert.deepEqual(checks,[{secret:'mock',response:'test-token'}]);
+ verification={success:true,hostname:'example.org',action:'contact'};
+ assert.equal((await post(alt,published)).code,428);
+ verification={success:true,hostname,action:'other'};
+ assert.equal((await post(alt,published)).code,428);
+ verification={success:false,'error-codes':['invalid-input-secret']};
+ assert.equal((await post(alt,published)).code,503);
+ assert.equal(outgoing.length,10);
+ verification={success:true,hostname,action:'contact'};
+ assert.equal((await post(alt,published)).code,200);
+ assert.equal(outgoing.length,12);
+ let calls=0;
+ global.fetch=async()=>{calls++;throw Error('private')};
+ assert.equal((await post({...alt,email:'offline@example.org'},published)).code,503);
+ assert.equal(calls,1);
+ delete process.env.TURNSTILE_SECRET;
+ assert.equal((await post({email:'missing@example.org'},published)).code,503);
+ assert.equal(calls,1);
+ process.env.TURNSTILE_ENABLED='false';
+ assert(!page('contact',['Contact','Test'],projects).includes('public-test'));
+ calls=0;
  const failure=await post({email:'failure@example.org'});assert.equal(failure.code,502);assert(!failure.message.includes('private'));
- console.log('Mocked contact, size, method, validation, origin, throttling, replay, challenge and provider failure checks passed');
+ assert.equal(calls,1);
+ const warnings=[],warn=console.warn;
+ console.warn=(...args)=>warnings.push(args);
+ try{
+   for(const mode of ['rejection','timeout','missing-id']){
+     const retry={email:mode+'@example.org'};
+     calls=0;
+     global.fetch=async()=>{
+       if(++calls===1)return {ok:true,json:async()=>({id:'accepted'})};
+       if(mode==='timeout')throw Error('private');
+       return {ok:mode==='missing-id',json:async()=>({})};
+     };
+     const partial=await post(retry);
+     assert.equal(partial.code,200);assert.equal(partial.confirmationSent,false);
+     assert(!partial.message.includes('Check your email'));
+     assert.equal((await post(retry)).code,409);
+     assert.equal(calls,2);
+   }
+ }finally{console.warn=warn}
+ assert.equal(warnings.length,3);
+ assert(!/private|example.org|Test only/.test(JSON.stringify(warnings)));
+ console.log('Mocked inquiry, confirmation, validation, origin, throttling, replay, challenge and provider failure checks passed');
 })();

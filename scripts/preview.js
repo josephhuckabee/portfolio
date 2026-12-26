@@ -4,10 +4,17 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const config=require('../vercel.json'),contact=require('../api/contact');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.xml':'application/xml','.txt':'text/plain','.gif':'image/gif','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.avif':'image/avif','.mp4':'video/mp4','.vtt':'text/vtt'};
 const port=Number(process.env.PORT||3000);
+const rules=config.headers.map(({source,headers})=>({
+  matches:source.includes('(')?new RegExp('^'+source+'$'):null,source,headers
+}));
 http.createServer(async(req,res)=>{
  try{
    const route=new URL(req.url,'http://localhost').pathname;
-   for(const {key,value} of config.headers[0].headers)res.setHeader(key,value);
+   for(const {source,matches,headers} of rules){
+     if(matches?matches.test(route):source===route){
+       for(const {key,value} of headers)res.setHeader(key,value);
+     }
+   }
    res.setHeader('X-Robots-Tag','noindex');
    res.setHeader('Cache-Control','no-store');
    if(!['localhost:'+port,'127.0.0.1:'+port].includes(req.headers.host)){res.writeHead(400);return res.end()}

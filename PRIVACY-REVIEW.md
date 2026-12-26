@@ -6,10 +6,10 @@
 |---|---|---|
 | Theme choice | Local browser preference | Until cleared or changed. No server profile. |
 | Gallery category, project ID, viewport width and scroll offset | Tab session for Back to Work | Cleared when the session ends or overwritten. No visitor ID. |
-| Name, email, subject, message | Voluntary inquiry, sent only when authorized delivery is enabled | No application database. Confirm email provider and mailbox retention, access and deletion before release. |
+| Name, email, subject, message | The portfolio inbox receives the inquiry. The submitted address receives a separate confirmation without the form content. | No application database. Confirm email provider and mailbox retention, access and deletion before release. |
 | Abuse counters and payload digests | Worker memory, keyed identifiers | Ten-minute expiry while active. Provider retry identifiers have separate provider retention. |
 | Request metadata | Host logs and security controls | Verify Vercel plan, log access, retention, region, deletion, backup windows and processor terms. |
-| Challenge token and browser signals | Optional Cloudflare check | Off by default. Check the provider's terms and update the notice before enabling it. |
+| Challenge token and browser signals | Cloudflare Turnstile on visitor request when enabled | Verify provider terms and retention before activation. The server validates each token without storing it. |
 
 The default site has no ads, profiling, analytics, optional embeds, remote fonts or application cookies. No sale, targeted advertising or behavioral processing is enabled, including for Global Privacy Control requests. Reassess signals, tracking and consent before any such change. No cookie banner is currently implemented. Images are re-encoded from local sources and published without original EXIF and GPS tags. Check creator attributions when replacing artwork. Never use contact submissions as research data without a separate basis.
 

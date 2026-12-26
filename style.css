@@ -211,6 +211,7 @@ p+p{margin-top:1em}
 #contact [aria-invalid=true]{border:2px solid var(--error)}
 #contact .error{color:var(--error);font-weight:600}
 #contact :is(button,#feedback){margin-top:1rem}
+#challenge:not(:empty),#challenge>div{margin-top:1rem}
 .policy{max-width:64ch;margin:auto}
 .policy h1{font-size:clamp(2.5rem,5.5vw,5rem)}
 .policy h2,.project-copy h2{margin:1.6em 0 .5em}
