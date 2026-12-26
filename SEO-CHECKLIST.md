@@ -1,6 +1,6 @@
 # Search and sharing
 
-- The owner confirmed https://josephhuckabee.com. Keep the site origin, contact origin, robots sitemap, HTTPS redirects and sharing URLs aligned. Primary URLs are slash for Home and the existing explicit HTML routes for the rest. Filter queries canonicalize to Work. The local preview sends a noindex header.
+- The canonical origin is https://www.josephhuckabee.com. The apex redirects to www. Keep the site origin, contact origin, robots sitemap, HTTPS redirects and sharing URLs aligned. Primary URLs are slash for Home and the existing explicit HTML routes for the rest. Filter queries canonicalize to Work. The local preview sends a noindex header.
 - Public pages have distinct titles and descriptions, plain HTML links, stable headings, local 1200 × 630 social images, alternative text, and icons. Project screenshots and approved identity artwork supply previews. Verify crop and caching in actual sharing services after authorization.
 - Check JSON-LD against visible content. Person, WebSite, profile, collection, list, image, creative work and breadcrumb data are generated from shared fields. Supply dates only when documented. No third-party endorsements, metrics, or employer claims are inferred.
 - The sitemap contains 16 public canonical pages. Error pages, redirects, filters, drafts, unlisted entries, protected work and the optional résumé stay out. Unlisted HTML is noindex and accessible by URL. Do not block its crawl when a crawler needs to see noindex. Site membership in an index is outside the application’s control.

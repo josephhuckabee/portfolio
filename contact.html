@@ -36,9 +36,9 @@
   <div><p class="eyebrow">Contact / New York City</p>
     <h1>Get in touch</h1>
     <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
-    <p>You can also reach me by <a href="mailto:info@josephhuckabee.com">email</a> or on <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>.</p>
   </div>
   <form id="contact" aria-label="Contact Joseph Huckabee" action="/api/contact" method="post">
+    <p id="contact-fallback">Sending is unavailable until JavaScript loads. If this notice stays visible, copy your draft, enable JavaScript and reload the page.</p>
     <p>All fields are required. Use plain text. Enter 2–150 characters for the subject and 8–3,000 for the message.</p>
     <div hidden><label>Leave this blank<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
     <label for="name">Name</label>
@@ -57,7 +57,6 @@
     <div id="challenge"></div>
     <button class="action" type="submit" disabled aria-describedby="send-info">Send message →</button>
     <p id="feedback" role="status" aria-atomic="true" tabindex="-1"></p>
-    <p id="contact-fallback"><span>Sending is unavailable until JavaScript loads. </span>Contact me on <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>.</p>
   </form>
 </div>
 </main>

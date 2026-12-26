@@ -9,9 +9,7 @@ const template=(name,fields)=>fs.readFileSync('_includes/'+name+'.html','utf8').
 const pathFor=p=>'/'+(p.type==='study'?'case-studies':'art-direction')+'/'+p.slug+'.html';
 const pageURL=id=>id==='index'?'/':'/'+id+'.html';
 const link=(label,url)=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank">${e(label)} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`:'';
-const linkedin=link('LinkedIn','https://www.linkedin.com/in/josephhuckabee');
-const github=link('GitHub','https://github.com/josephhuckabee');
-const cardSizes='(min-width:1280px) 24vw,(min-width:1024px) 32vw,(min-width:768px) 48vw,100vw';
+const cardSizes='(min-width:1920px) 15vw,(min-width:1280px) 24vw,(min-width:1024px) 32vw,(min-width:768px) 48vw,100vw';
 function image(id,alt,size,priority=false,cls=''){
  const {w,h,widths}=sizes[id];
  const source=ext=>`<source type="image/${ext}" srcset="${widths.map(n=>asset(id+'-'+n+'.'+ext)+' '+n+'w').join(', ')}" sizes="${size}">`;
@@ -30,7 +28,12 @@ function cards(items){
   </a>`).join('\n');
 }
 function facts(p){
- const fields={role:'Role',year:'Year',timeline:'Timeline',industry:'Industry',team:'Team',collaborators:'Collaborators',responsibilities:'Responsibilities',tools:'Tools',credits:'Credits',projectStatus:'Status'};
+ const fields={
+   role:'Role',year:'Year',timeline:'Timeline',industry:'Industry',
+   projectType:'Project type',designStrategy:'Design strategy',team:'Team',
+   collaborators:'Collaborators',responsibilities:'Responsibilities',
+   deliverable:'Deliverable',tools:'Tools',credits:'Credits',projectStatus:'Status'
+ };
  return '<dl>'+Object.entries(fields).filter(([k])=>p[k]).map(([k,l])=>`<div><dt>${l}</dt><dd>${e(p[k])}</dd></div>`).join('')+'</dl>';
 }
 function metrics(p){
@@ -56,7 +59,16 @@ function gallery(p){
 function detail(p,items){
  const study=p.type==='study';
  const i=items.indexOf(p);
- const to=(n,label)=>`<a href="${pathFor(items[(n+items.length)%items.length])}" data-sibling>${label}</a>`;
+ // Keep the complete sequence as the no-script default. A filtered visit
+ // uses the matching sequence in the same order as the Work gallery.
+ function to(step,label){
+   const neighbor=list=>pathFor(list[(list.indexOf(p)+step+list.length)%list.length]);
+   const alternatives=p.categories.map(category=>{
+     const group=items.filter(item=>item.categories.includes(category));
+     return `data-${category}="${group.length>1?neighbor(group):''}"`;
+   });
+   return `<a href="${neighbor(items)}" data-sibling ${alternatives.join(' ')}>${label}</a>`;
+ }
  const back='<a class="back" href="/work.html" data-back>← Back to Work</a>';
  const actions=link('View Live Site',p.live)+link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
  const hero=image(p.hero,p.alt,'(min-width:1650px) 1500px, 94vw',true,'hero');
@@ -66,7 +78,7 @@ function detail(p,items){
    heading:`<header class="title"><p class="eyebrow">${p.tags.map(e).join(' / ')}</p><h1>${e(p.title)}</h1><p>By Joseph Huckabee</p></header>`,
    story:study?['problem','approach','solution'].map(key=>`<h2>${key[0].toUpperCase()+key.slice(1)}</h2><p>${e(p[key])}</p>`).join(''):`<p>${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
    facts:facts(p),metrics:metrics(p),gallery:gallery(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
-   pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(i-1,'← Previous project')+back+to(i+1,'Next project →'):back)+'</nav>'
+   pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,'← Previous project')+back+to(1,'Next project →'):back)+'</nav>'
  });
 }
 function page(id,info,items,p){
@@ -101,10 +113,10 @@ function page(id,info,items,p){
   <script type="application/ld+json">${json}</script>`}`;
  let main;
  if(p)main=detail(p,items);
- else if(id==='resume')main=template('resume',{linkedin});
- else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 25, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p>Email <a href="mailto:info@josephhuckabee.com">info@josephhuckabee.com</a>, use the <a href="/contact.html">contact form</a> or message me on ${linkedin}.</p></article>`;
+ else if(id==='resume')main=template('resume',{});
+ else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 26, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Open the contact form</a></p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
- else main=template(id==='index'?'home':id,{portrait:portrait(id),linkedin,github,resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
+ else main=template(id==='index'?'home':id,{portrait:portrait(id),resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;
  return template('project-page',{nav,meta,main,kind:p?'detail '+p.type:id,scripts:script?'<script defer src="/'+script+'.js"></script>':'',year:new Date().getFullYear()});
 }

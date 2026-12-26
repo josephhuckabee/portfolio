@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const projects=require('../projects'),{validate,deployable}=require('../scripts/catalog'),{page}=require('../scripts/render');
+const projects=require('../projects'),{validate,deployable}=require('../scripts/catalog'),{page,pathFor}=require('../scripts/render');
 const origin=require('../scripts/site-origin');
 assert.equal(origin,'https://www.josephhuckabee.com');
 const read=file=>fs.readFileSync('_site/'+file,'utf8');
@@ -11,6 +11,8 @@ const files=fs.readdirSync('_site',{recursive:true});
 const titles=new Set(),descs=new Set();
 for(const file of files){
  assert(!/(\.map|\.md|\.json|\.env|\.git|_includes|internal|projects\.js|content\/|assets\/|2027_HEADSHOT|\.private)/i.test(file),file);
+ if(/\.(?:html|js|xml|txt|css)$/.test(file))
+   assert(!/mailto:|@josephhuckabee[.]com|linkedin[.]com|github[.]com\/josephhuckabee/i.test(read(file)),file);
  if(!file.endsWith('.html'))continue;
  const src=read(file);
  if(src.includes('http-equiv="refresh"'))continue;
@@ -21,6 +23,15 @@ for(const file of files){
    const doc=JSON.parse(src.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
    const url=origin+(file==='index.html'?'/':'/'+file);
    assert.equal(doc['@graph'][2].url,url);
+   const entity=doc['@graph'][2].mainEntity;
+   if(entity?.['@type']==='CreativeWork'){
+     const project=projects.find(p=>pathFor(p)==='/'+file);
+     assert.equal(entity.name,project.title,file);
+     assert.equal(entity.description,project.description,file);
+     assert.equal(doc['@graph'][2].description,project.metaDescription||project.description,file);
+     assert(src.includes('property="og:description" content="'+desc+'"'),file);
+     assert(src.includes('name="twitter:description" content="'+desc+'"'),file);
+   }
    assert(src.includes('rel="canonical" href="'+url+'"'));
    assert(src.includes('property="og:url" content="'+url+'"'));
    assert(src.includes('property="og:image" content="'+origin+'/display/'));
@@ -28,13 +39,27 @@ for(const file of files){
  }
  assert(!/ download[ =>]|<iframe|authorNotes|apiKey|https:\/\/fonts\.|To complete —/.test(src));
  for(const [,url] of src.matchAll(/(?:href|src)="([^"]+)"/g)){
-   if(url.startsWith('https://')||url==='mailto:info@josephhuckabee.com')continue;
+   if(url.startsWith('https://'))continue;
    const target=url.split(/[?#]/)[0];
    if(!target)continue;
    assert(files.includes(target==='/'?'index.html':target.slice(1)),file+' '+target);
  }
 }
 assert.deepEqual(sitemap.sort(),canonicals.sort());
+const publicWork=projects.filter(p=>deployable(p)&&p.visibility==='public')
+ .sort((a,b)=>Number(b.featured)-Number(a.featured)||a.order-b.order);
+for(const category of ['product-design','art-direction']){
+ const group=publicWork.filter(p=>p.categories.includes(category));
+ group.forEach((p,i)=>{
+   const html=read(pathFor(p).slice(1));
+   const targets=[...html.matchAll(new RegExp('data-'+category+'="([^"]*)"','g'))].map(m=>m[1]);
+   const expected=group.length===1?['','']:[-1,1].map(step=>pathFor(group[(i+step+group.length)%group.length]));
+   assert.deepEqual(targets,expected,p.slug);
+ });
+}
+const museum=read('case-studies/historical-glass-museum.html');
+assert(museum.includes('late 1990s')&&museum.includes('Legacy website modernization'));
+assert(museum.includes('href="https://historicalglassmuseum.com/"'));
 const about=read('about.html');
 assert(!about.includes('Selected Editorial Experience'));
 for(const html of [about,page('resume',['Résumé','Education'],projects)]){

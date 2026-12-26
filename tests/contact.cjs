@@ -5,7 +5,7 @@ const hostname='www.josephhuckabee.com';
 const headers={origin:'https://'+hostname,host:hostname,'sec-fetch-site':'same-origin',
  'x-contact-intent':'send','content-type':'application/x-www-form-urlencoded;charset=UTF-8'};
 const valid={name:'María 李',email:'test+design@example.org',subject:'Web design',message:'Please share your availability.'};
-const env={RESEND_API_KEY:'mock',CONTACT_FROM_EMAIL:'Portfolio <contact@josephhuckabee.com>',CONTACT_HASH_KEY:'x'.repeat(32),
+const env={RESEND_API_KEY:'mock',CONTACT_FROM_EMAIL:'Portfolio <contact@'+hostname+'>',CONTACT_HASH_KEY:'x'.repeat(32),
  CONTACT_ENABLED:'true',TURNSTILE_ENABLED:'true',TURNSTILE_SECRET:'mock-secret',TURNSTILE_SITE_KEY:'public-test',VERCEL:'0'};
 const token='cf-turnstile-response';
 let counter=0,clock=Date.now(),ticket;
@@ -18,6 +18,7 @@ async function post(body,changes={},ip){
  const res={setHeader(k,v){responseHeaders[k]=v},end(v){raw=v}};
  await contact(req,res);
  assert.equal(responseHeaders['Cache-Control'],'no-store');
+ assert(!/mailto:|@josephhuckabee[.]com|linkedin/i.test(raw));
  assert(!raw.includes(env.TURNSTILE_SECRET)&&!raw.includes('provider detail'));
  if(req.headers.accept==='text/html')return {code:res.statusCode,raw};
  const data=JSON.parse(raw);
@@ -46,7 +47,7 @@ async function test(){
    }
    assert.equal(url,'https://api.resend.com/emails');
    const mail=JSON.parse(options.body);
-   assert.deepEqual(mail.to,['info@josephhuckabee.com']);
+   assert.deepEqual(mail.to,['info@'+hostname.slice(4)]);
    assert.equal(mail.from,env.CONTACT_FROM_EMAIL);
    assert.equal(mail.subject,'Portfolio inquiry');
    for(const k of ['html','bcc','cc','attachments','headers'])assert(!(k in mail));

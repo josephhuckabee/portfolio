@@ -7,7 +7,7 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "Visitors need hours and directions. Supporters need to compare membership levels and make donations. A volunteer-led museum also needs a site it can maintain. I worked with museum leadership to organize the collection, visitor information, and ways to give. I used the museum’s Victorian home as a visual landmark and kept type spacious and navigation direct. The homepage separates planning a visit from supporting the museum. A persistent membership link opens the application details, while donations follow a separate path to Donorbox.",
+    "description": "A mobile-first redesign of the Historical Glass Museum website helps visitors plan a trip, explore the collection, join the museum or make a donation.",
     "tags": [
       "UX / UI",
       "Information architecture",
@@ -24,20 +24,23 @@ module.exports = [
     "thumbnail": "historical-glass-museum",
     "hero": "historical-glass-museum",
     "year": 2026,
-    "industry": "Arts and culture",
-    "role": "Product design, accessibility and implementation",
+    "industry": "Arts and culture · Nonprofit",
+    "role": "Product designer",
     "collaborators": "Historical Glass Museum Foundation leadership",
     "tools": "HTML, CSS, JavaScript, GitHub Pages and Codex",
-    "problem": "Visitors need hours and directions. Supporters need to compare membership levels and make donations. A volunteer-led museum also needs a site it can maintain.",
-    "approach": "I worked with museum leadership to organize the collection, visitor information, and ways to give. I used the museum’s Victorian home as a visual landmark and kept type spacious and navigation direct.",
-    "solution": "The homepage separates planning a visit from supporting the museum. A persistent membership link opens the application details, while donations follow a separate path to Donorbox.",
+    "problem": "The Historical Glass Museum’s website dated back to the late 1990s. After years of updates, the volunteer team needed a site they could maintain and visitors could use on a phone. Someone planning a trip needed hours and directions. A prospective member needed to compare benefits and find the application.",
+    "approach": "I worked with museum leadership to organize the site around visiting, exploring the collection and supporting the museum. I started with the smallest screen, giving the navigation short labels and the text room to breathe. I included a skip link and visible focus indicators for people navigating by keyboard.",
+    "solution": "The museum’s Victorian home anchors the responsive homepage. Beside the photograph, “Plan Your Visit” and “Support the Museum” give visitors two clear starting points. A persistent membership link leads to benefits, an application and mailing instructions. Donations follow a separate route to Donorbox.",
     "gallery": [
       {
         "image": "museum-building",
         "alt": "Blue Victorian museum building with white trim, front steps and a museum sign.",
-        "caption": "The museum’s contact page shows the building visitors will see on arrival. Source — Historical Glass Museum Foundation website."
+        "caption": "The blue siding and white trim of the museum’s Victorian home informed my visual direction. The contact page shows visitors the building to look for in Redlands. Photograph from the Historical Glass Museum Foundation website."
       }
-    ]
+    ],
+    "projectType": "Legacy website modernization",
+    "designStrategy": "Mobile-first design and digital accessibility",
+    "deliverable": "Live, responsive website"
   },
   {
     "id": "devs",
@@ -70,7 +73,7 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "Before making contact, a prospective client needs to see how color looks across different textures and lighting conditions and understand which service to ask about. I started with full-width photography, adjusted the framing at smaller sizes, and gave each portrait a larger, captioned view. I changed the navigation label from “Appointments” to “Contact” to describe the actual next step. Visitors can move between portraits, return to the same place in the gallery, compare treatment durations on the service menu, and send an inquiry.",
+    "description": "A photography portfolio lets prospective clients compare hair color across textures and lighting, review service times and send an inquiry.",
     "tags": [
       "Interaction design",
       "Responsive design",
@@ -123,7 +126,7 @@ module.exports = [
       },
       {
         "title": "Color palette",
-        "caption": "The four swatches show peach, charcoal, pale cream and green. A pale ground separates the type samples from the dog portrait."
+        "caption": "Peach, charcoal, deep green and a pale background make up the palette. The dark panel sets the pricing promise apart from the type samples and portrait."
       },
       {
         "title": "Typography",
@@ -148,7 +151,7 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "A reader exploring astronomy may want a lasting explanation of a topic or a recent story from a particular publisher. The two reading tasks call for different ways to navigate. I kept topics in the same order on desktop and mobile, paired Fraunces headlines with Space Grotesk text, and gave news its own sortable view. Each story shows a source and date beside its title. Readers can sort the list and follow the original publisher. An archive provides older stories when the live feed is unavailable.",
+    "description": "Sirius pairs a topic guide to astronomy with a sortable news feed where readers can check dates, compare sources and visit the original publishers.",
     "tags": [
       "Information architecture",
       "Editorial design",
@@ -201,7 +204,7 @@ module.exports = [
     "concept": "The spokes divide the wheel into wedges. A single green section breaks up the black and white and draws the eye toward the words “For a better and safer tomorrow.”",
     "thumbnail": "nyc-bike-riders-mark",
     "hero": "nyc-bike-riders-mark",
-    "alt": "NYC Bike Riders logo with green spokes and the line “For a better and safer tomorrow”."
+    "alt": "NYC Bike Riders logo with a green segment in a black bicycle wheel and the line “For a better and safer tomorrow”."
   },
   {
     "slug": "anthropos",
@@ -210,7 +213,7 @@ module.exports = [
       "product-design"
     ],
     "type": "study",
-    "description": "A New Yorker looking for help with an eviction needs a direct route to support. Someone reading about housing policy may want to reach an elected official instead. I separated urgent resources from the campaign narrative. I organized the directory by need, adjusted the menu for narrow screens, and included a direct link alongside the district map. Visitors can choose a housing topic, find legal aid or shelter resources, or use the City Council lookup to identify their representative.",
+    "description": "A New York City housing resource directory separates urgent help with shelter and eviction from campaign information and a City Council lookup.",
     "tags": [
       "Civic design",
       "Information architecture",

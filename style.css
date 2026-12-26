@@ -126,6 +126,7 @@ picture.portrait{justify-self:center;box-shadow:6px 6px 0 var(--light-blue)}
 @media(min-width:768px){.work-grid,.visuals,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1280px){.work-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1920px){.work-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* The card catches light at the edges. The artwork and type sit above it. */
 .work-grid{row-gap:var(--gap)}
 .project{

@@ -3,11 +3,10 @@
 const form=document.getElementById('contact');
 const submit=form.querySelector('[type=submit]');
 const notice=document.getElementById('feedback');
-const fallback=document.getElementById('contact-fallback');
 const container=document.getElementById('challenge');
 const inputs=[...form.querySelectorAll('[required]')];
 const sendLabel=submit.textContent;
-const unavailable='Verification is unavailable. Your message is still here. Please retry or use the link below.';
+const unavailable='Verification is unavailable. Your message is still here. Please try again later.';
 const expired='Verification expired. Your message is still here. Please retry.';
 function error(input,problem){
  document.getElementById(input.id+'-error').textContent=problem;
@@ -36,7 +35,7 @@ async function request(intent,body){
      body,signal:controller.signal,redirect:'error',credentials:'omit'
    });
    // The edge may return an HTML rate limit response before the handler runs.
-   if(response.status===429)return {ok:false,message:'Too many attempts. Please wait ten minutes or use the alternative contact options.'};
+   if(response.status===429)return {ok:false,message:'Too many attempts. Please wait ten minutes before trying again.'};
    const data=await response.json();
    if(!response.ok&&data.ok!==false)throw Error();
    return data;
@@ -114,7 +113,6 @@ form.addEventListener('submit',async event=>{
  }
  submit.disabled=true;
  submit.textContent='Verifying…';
- fallback.hidden=true;
  notice.textContent='Verifying your submission…';
  inputs.forEach(input=>input.readOnly=true);
  let focus=notice,sending=false,accepted=false;
@@ -148,12 +146,10 @@ form.addEventListener('submit',async event=>{
    inputs.forEach(input=>input.readOnly=false);
    submit.disabled=false;
    submit.textContent=accepted?sendLabel:'Retry sending →';
-   fallback.hidden=accepted;
    focus.focus();
  }
 });
 form.noValidate=true;
-fallback.hidden=true;
-fallback.querySelector('span').hidden=true;
+document.getElementById('contact-fallback').hidden=true;
 submit.disabled=false;
 })();

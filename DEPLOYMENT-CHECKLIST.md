@@ -1,3 +1,10 @@
+# Open release decisions · 26 December 2026
+
+- [ ] Resolve public source access and rights to tracked originals and authoring material. Review historical copies separately. Correct the Pet Places board using an approved source.
+- [ ] Complete physical device and native assistive technology checks. Confirm provider retention and applicable legal requirements.
+- [ ] Confirm distributed enforcement and complete an authorized live Turnstile and delivery test with received mail headers. The empty verification start succeeded. The local preview cannot deliver.
+- [ ] Obtain release approval. Recheck the revised pages, redirects, headers, indexing directives and sharing previews on the approved host. See [current evidence](TESTING-REPORT.md). The prior checklist follows for reference.
+
 # Release checklist
 
 **Current state — local review only. No public deployment has been authorized.**

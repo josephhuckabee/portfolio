@@ -1,6 +1,6 @@
 # Historical Glass Museum case study: evidence and completion notes
 
-This is an authoring note, not a public case study page. The existing Eleventy configuration excludes authoring files in this directory from the published output. Edit `historical-glass-museum.json` and regenerate the HTML with `node scripts/build-case-studies.js`.
+This is an authoring note, not a public case study page. The existing Eleventy configuration excludes authoring files in this directory from the published output. The JSON is an extended study archive. Edit the museum entry in `projects.js` and run `node scripts/build-case-studies.js --refresh` for the public overview and its editor copy.
 
 ## Evidence reviewed
 

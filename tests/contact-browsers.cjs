@@ -58,16 +58,16 @@ async function run([name,engine,options,device]){
        await page.locator('#'+id).fill(value);
      }
      assert.equal(calls+widgets,0);
-     const alternative=page.locator('#contact-fallback a');
+     const scriptNotice=page.locator('#contact-fallback');
      if(mode!=='retry'){
        assert(await submit.isDisabled());
-       assert(await alternative.isVisible());
+       assert(await scriptNotice.isVisible());
      }else{
        for(const expected of ['Verification is unavailable','Verify again','Accepted']){
          await submit.click();
          await page.locator('#feedback').filter({hasText:expected}).waitFor();
          assert.equal(await message.inputValue(),expected==='Accepted'?'':'Keep my inquiry');
-         assert.equal(await alternative.isVisible(),expected!=='Accepted');
+         assert(await scriptNotice.isHidden());
          assert(await message.isEditable());
          assert(await submit.isEnabled());
        }

@@ -45,7 +45,12 @@ document.addEventListener('click',event=>{
 });
 const category=new URLSearchParams(location.search).get('category');
 if(['art-direction','product-design'].includes(category)){
-  for(const a of document.querySelectorAll('[data-sibling],[data-back]'))a.search='?category='+category;
+  for(const a of document.querySelectorAll('[data-sibling],[data-back]')){
+    const neighbor=a.getAttribute('data-'+category);
+    if(neighbor==='')a.hidden=true;
+    if(neighbor)a.href=neighbor;
+    if(neighbor||a.hasAttribute('data-back'))a.search='?category='+category;
+  }
 }
 for(const a of document.querySelectorAll('[data-back]')){
   a.addEventListener('click',()=>{

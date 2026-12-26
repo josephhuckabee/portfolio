@@ -1,3 +1,11 @@
+# Follow-up · 26 December 2026
+
+[Regression results](TESTING-REPORT.md) cover the 16 published pages and the error page. The revised museum page exposes the project title, Problem, Approach and Solution headings, a definition list of facts, descriptive images and an announced new-tab link. Filtered paging follows the selected discipline. The complete project sequence remains available without JavaScript.
+
+Contact fields render before scripts load. The form is the sole contact route, including for accessibility reports. Sending requires JavaScript and Turnstile. If either is blocked, visitors can copy their draft and retry later, but cannot submit a report while the block persists. Verification expiry and retry preserve the draft in simulated checks. Test the live interactive challenge, timing, error recovery, focus and status announcements with native assistive technology. The test widget and virtual reader cannot establish that experience.
+
+The [WCAG 2.2 AA target](https://www.w3.org/TR/WCAG22/) and open manual checks below still apply. Verify native 400% zoom, screen readers, touch, large text and forced colors on physical devices. Confirm legal scope separately using the [DOJ guidance](https://www.ada.gov/resources/web-guidance/) and advice specific to the practice. No certification or legal conclusion is implied.
+
 # Accessibility review · 24 December 2026
 
 Scope covers Home, Work, About, Contact, three policy pages, nine project overviews and the error page. The target is [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). Each row records the available evidence or a remaining check. “Reviewed” means an implementation or sampled test was examined. “Open” requires further evaluation. “N/A” refers to the current content only. No conformance determination is made.
@@ -67,7 +75,7 @@ The previous theme depended on remote fonts. A redundant modal contained a secon
 | 3.2.6 Consistent help | A | Reviewed. Contact is consistently fourth in the primary navigation. |
 | 3.3.1 Error identification | A | Reviewed. Visible field messages, invalid state, first invalid field focused. |
 | 3.3.2 Labels or instructions | A | Reviewed. Persistent labels, required instructions and privacy note. |
-| 3.3.3 Error suggestion | AA | Reviewed. Email example, required-field prompts, retained input after failed requests and LinkedIn fallback. |
+| 3.3.3 Error suggestion | AA | Reviewed. Email example, required-field prompts, retained input after failed requests and retry guidance. |
 | 3.3.4 Error prevention | AA | N/A. No legal commitments, financial transactions, exam responses or user-controlled records edited. |
 | 3.3.7 Redundant entry | A | Reviewed. One form, no re-entry step. |
 | 3.3.8 Accessible authentication | AA | N/A. No accounts or protected pages deployed. Review any future login and optional verification independently. |

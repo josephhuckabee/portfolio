@@ -1,3 +1,37 @@
+# Portfolio regression review · 26 December 2026
+
+Based on `ce2ca6a` and the local revision. The uncommitted museum draft was saved before regenerating the editor copies. Only `projects.js` supplies the published narrative. The new gallery test restores six columns at 1920px and checks that the project pager respects the active filter. The older four-column maximum conflicted with the design brief.
+
+## Form-only contact revision
+
+The follow-up removes public email and profile links from the local build, including error responses, policies and the optional résumé. Static checks reject direct contact links and the portfolio email domain in public text. Browser tests check the script-loading notice, retained drafts, recovery and required fields. Earlier public observations and Lighthouse measurements below predate this change.
+
+## Results
+
+- The generator built nine public projects and 16 sitemap entries. HTML validation, internal links, canonical and sharing metadata, structured data, filtered project order, publication boundaries, API regression tests and the firewall policy contract passed. The 108 published derivatives had no EXIF, GPS, IPTC or XMP fields reported by ExifTool. Original files and reports are outside the static output. Git access is a separate issue.
+- Chrome 159 tested all 16 pages and a missing route at 20 widths from 320 to 3440px in both themes. No layout failures or axe violations in 76 sampled states. Tests covered reflow, 200% root text with custom spacing, menus, keyboard focus, history, filters, dialog dismissal, motion controls, image decoding and failures, no-script alternatives, validation, rate-limit feedback, retained drafts and simulated acceptance. Chrome, Firefox 162 and WebKit 27.2 also checked 17 routes at 390, 768, 1440 and 1920px in both themes and followed a filtered project link. No console errors or HTTP failures in that sweep.
+- Pa11y reported zero issues across 17 pages. A separate 768px keyboard and accessibility tree review recorded 99 local responses with no failures or console issues. Guidepup with jsdom announced validation states and skipped the honeypot. The native macOS Safari walkthrough covered Home, Work, About, Contact and all nine projects, both filters, both theme settings, pager navigation, dialog focus return, animation controls and empty-form errors. Native screen reader and physical device evaluation remains open.
+- Contact blocking and recovery passed in Chrome, Firefox strict mode, WebKit, and Android and iPhone emulation. Firefox initially failed before startup. An isolated temporary home with the macOS Firefox application support and cache directories resolved it. The Cloudflare **test** widget completed at 320, 390 and 1440px. Both form requests were intercepted in that test. Siteverify and mail responses in the API suite were simulated.
+- The production check sent one empty initialization request. The response indicated readiness and provided a site key and ticket. No inquiry or email was sent. See [security review](SECURITY-REVIEW.md) for outstanding verification.
+
+## Lighthouse mobile lab results
+
+One successful run per route after retrying a failed trace. The preview deliberately returns `X-Robots-Tag: noindex`. Leave this protection in place. The public samples measure the version already deployed, including the earlier museum narrative.
+
+| Version | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Local | Home | 100 | 100 | 100 | 69 | 1.3 s | 0 |
+| Local | Work | 99 | 100 | 100 | 69 | 2.0 s | 0 |
+| Local | About | 100 | 100 | 100 | 69 | 1.3 s | 0 |
+| Local | Contact | 100 | 100 | 100 | 66 | 0.8 s | 0 |
+| Local | Museum | 100 | 100 | 100 | 69 | 1.4 s | 0 |
+| Public | Home | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| Public | Work | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| Public | Contact | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| Public | Museum | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+
+Unthrottled `tests/performance.cjs` samples on Home, Work and Museum at 390 and 1440px recorded 36–56 ms LCP, zero CLS and 45–260 KiB transferred. These are different conditions from Lighthouse. Neither test establishes real-user Core Web Vitals, INP, search inclusion or accessibility conformance. Retest the revised pages on the public host after an approved release.
+
 # Security regression results · 25 December 2026
 
 See the [audit, release steps and reproduction commands](SECURITY-REVIEW.md). All checks below passed on the final local build. The historical results below refer to earlier versions.

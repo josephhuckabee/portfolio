@@ -1,3 +1,9 @@
+# Follow-up · 26 December 2026
+
+The revised local policies direct inquiries and rights requests to the contact form. Every submission requires a name, email address, subject and message. The site no longer presents a direct address or profile link for contact. Verification starts on Send after local validation. Contact fields go to the server only after a token is available. No external requests appeared in the sampled local page loads. No new services or tracking were added.
+
+The application excludes originals and notes from its build. The Git repository has separate access controls and was public at review. Review existing tracked files and rights before sharing further. Confirm actual provider retention, deletion, inbox access, logging, Cloudflare settings, image permissions and the jurisdiction-specific questions below with the owner and appropriate advisers.
+
 # Privacy review · 25 December 2026
 
 ## Data inventory

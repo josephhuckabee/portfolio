@@ -42,7 +42,7 @@ routes.push('/missing/path');
       if(innerWidth>=768&&(r.width<intro.width*.25||r.width>intro.width*.36))errors.push('portrait scale '+r.width);
     }
     if($('#projects')){
-      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:4;
+      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:innerWidth<1920?4:6;
       const n=getComputedStyle($('#projects')).gridTemplateColumns.split(' ').length;
       if(n!==expected)errors.push('columns '+n);
       for(const el of document.querySelectorAll('.project:not([hidden]) .thumb')){
@@ -73,14 +73,15 @@ routes.push('/missing/path');
    assert.deepEqual(await page.locator('.mast a').allTextContents(),['Home','Work','About','Contact']);
    const broken=await page.evaluate(async()=>{
      const errors=[];
-     for(const a of document.links)if(a.href!=='mailto:info@josephhuckabee.com'&&a.origin!==location.origin&&(!a.rel.includes('noopener')||!a.rel.includes('noreferrer')||a.target!=='_blank'))errors.push(a.href);
+     for(const a of document.links)if(a.origin!==location.origin&&(!a.rel.includes('noopener')||!a.rel.includes('noreferrer')||a.target!=='_blank'))errors.push(a.href);
      await Promise.all(Array.from(document.images).filter(im=>im.src).map(async im=>{im.loading='eager';try{await im.decode()}catch{errors.push(im.src)}}));
      if(document.querySelector('.unavailable'))errors.push('image fallback');
      return errors;
    });
    if(broken.length)problems.push([route,broken]);
-   if(['/contact.html','/accessibility.html','/privacy.html'].includes(route))
-     assert(await page.locator('a[href="mailto:info@josephhuckabee.com"]').isVisible());
+   assert.equal(await page.locator('a[href^="mailto:"], a[href*="linkedin.com"]').count(),0);
+   if(['/about.html','/accessibility.html','/privacy.html','/copyright.html'].includes(route))
+     assert(await page.locator('main a[href="/contact.html"]').isVisible());
    if(!await page.evaluate(()=>!!window.axe))await page.evaluate(fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'));
    for(const width of widths){
     await viewport(width,width===320?568:900);
@@ -124,6 +125,19 @@ routes.push('/missing/path');
  await page.locator('[data-filter=art-direction]').press('Space');assert.equal(await n(),5);
  assert.equal(await page.evaluate(()=>window.identityTest),1);
  await page.goBack();assert.equal(await n(),4);await page.goForward();assert.equal(await n(),5);
+ for(const filter of ['product-design','art-direction']){
+   await page.locator('[data-filter='+filter+']').click();
+   const links=await page.locator('.project:visible').evaluateAll(cards=>cards.map(a=>a.href));
+   await page.locator('.project:visible').first().click();
+   await page.waitForURL(links[0]);
+   assert.equal(await page.locator('[data-sibling]').first().evaluate(a=>a.href),links.at(-1));
+   await page.locator('[data-sibling]').last().press('Enter');
+   await page.waitForURL(links[1]);
+   await page.locator('[data-back]').first().click();
+   await page.waitForURL(host+'/work.html?category='+filter);
+   await page.locator('[data-filter='+filter+'][aria-pressed=true]').waitFor();
+   assert.equal(await n(),links.length);
+ }
  await page.locator('#pet-pricing').click();
  await page.locator('[data-back]').first().click();await settle();
  assert.equal(await n(),5);assert(await page.locator('#pet-pricing').evaluate(el=>document.activeElement===el));
@@ -158,7 +172,8 @@ routes.push('/missing/path');
  await send.press('Enter');
  await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('unavailable'));
  assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
- assert(await page.locator('#contact-fallback a').isVisible());
+ assert(await send.isEnabled());
+ assert.match(await send.innerText(),/retry sending/i);
  await page.route('**/api/contact',r=>r.fulfill({status:429,contentType:'text/html',body:'Rate limited'}),{times:1});
  await send.press('Enter');
  await page.getByText(/Too many attempts/).waitFor();
@@ -222,7 +237,7 @@ routes.push('/missing/path');
  await plain.goto(host+'/contact.html');
  assert(await plain.locator('[type=submit]').isDisabled());
  assert.equal(await plain.locator('#contact [required]:visible').count(),4);
- assert(await plain.locator('#contact-fallback').getByRole('link',{name:/LinkedIn/}).isVisible());
+ assert(await plain.locator('#contact-fallback').isVisible());
  assert((await plain.locator('main').ariaSnapshot()).includes('Sending is unavailable'));
  await plain.goto(host+'/work.html');assert.equal(await plain.locator('.project:visible').count(),9);assert.equal(await plain.locator('#navigation a:visible').count(),4);
  await plain.goto(host+'/art-direction/dusk-til-dawn.html');assert.equal(await plain.locator('.cover img:visible').count(),1);

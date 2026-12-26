@@ -49,10 +49,10 @@ const messages={
  409:'This message is being processed or was recently accepted. Please wait before trying again.',
  413:'This message is too large. Use at most 3,000 characters.',
  415:'Use the contact form to send a message.',
- 428:'Please verify again before sending, or contact me on LinkedIn.',
- 429:'Too many attempts. Please try again in ten minutes or use LinkedIn.',
- 502:'Delivery could not be confirmed. Try again later or use LinkedIn.',
- 503:'The contact form is temporarily unavailable. Please try again later or use LinkedIn.'
+ 428:'Please verify again before sending.',
+ 429:'Too many attempts. Please try again in ten minutes.',
+ 502:'Delivery could not be confirmed. Try again later.',
+ 503:'The contact form is temporarily unavailable. Please try again later.'
 };
 async function verify(secret,token,ticket){
  const response=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
@@ -90,7 +90,7 @@ module.exports=async function contact(req,res){
    if(status===405)res.setHeader('Allow','POST');
    if((req.headers.accept||'').includes('text/html')){
      res.setHeader('Content-Type','text/html; charset=utf-8');
-     return res.end(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Joseph Huckabee</title><link rel="stylesheet" href="/style.css"></head><body><main class="policy"><h1>Contact</h1><p>${messages[status]}</p><p><a href="/contact.html">Back to Contact</a> · <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer">LinkedIn</a></p></main></body></html>`);
+     return res.end(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Joseph Huckabee</title><link rel="stylesheet" href="/style.css"></head><body><main class="policy"><h1>Contact</h1><p>${messages[status]}</p><p><a href="/contact.html">Back to Contact</a></p></main></body></html>`);
    }
    res.setHeader('Content-Type','application/json; charset=utf-8');
    return res.end(JSON.stringify({ok:status===200,message:messages[status],...extra}));
