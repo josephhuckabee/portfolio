@@ -1,6 +1,9 @@
 'use strict';
 const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require('node:assert/strict');
 const dir=process.env.REPORT_DIR||'/private/tmp/jh-portfolio-review';
+fs.mkdirSync(dir,{recursive:true});
+const published=require('../projects').filter(p=>p.visibility==='public'&&p.status==='published');
+const count=category=>published.filter(p=>p.categories.includes(category)).length;
 const host='http://localhost:3000';
 const widths=[320,375,390,430,767,768,769,1023,1024,1025,1279,1280,1281,1440,1512,1919,1920,1921,2560,3440];
 const origin=require('../scripts/site-origin');
@@ -29,9 +32,10 @@ routes.push('/missing/path');
     const $=s=>document.querySelector(s),rect=s=>$(s).getBoundingClientRect();
     const errors=[];
     if(document.documentElement.scrollWidth>innerWidth+1)errors.push('overflow '+document.documentElement.scrollWidth);
-    const nav=rect('.mast nav'),toggle=rect('.theme');
+    const nav=rect($('.menu').hidden?'#navigation':'.menu'),toggle=rect('.theme');
     if(rect('main').top+1<rect('.mast').bottom||
-       (nav.right>toggle.left+1&&nav.bottom>toggle.top+1&&toggle.bottom>nav.top+1))errors.push('header');
+       (nav.right>toggle.left+1&&nav.left<toggle.right-1&&nav.bottom>toggle.top+1&&toggle.bottom>nav.top+1))errors.push('header');
+    if(rect('.signature').height>parseFloat(getComputedStyle($('.signature')).fontSize)*4.8)errors.push('wordmark wrapping');
     if($('picture.portrait')){
       const photo=$('picture.portrait img'),r=photo.getBoundingClientRect();
       const intro=rect('.intro,.about-intro'),copy=rect('.intro>div,.about-title');
@@ -41,15 +45,20 @@ routes.push('/missing/path');
          (r.left<copy.right&&r.top<copy.bottom))errors.push('portrait placement');
       if(innerWidth>=768&&(r.width<intro.width*.25||r.width>intro.width*.36))errors.push('portrait scale '+r.width);
     }
-    if($('#projects')){
-      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1280?3:innerWidth<1920?4:6;
-      const n=getComputedStyle($('#projects')).gridTemplateColumns.split(' ').length;
+    if($('.work-grid')){
+      const expected=innerWidth<768?1:innerWidth<1024?2:innerWidth<1440?4:6;
+      const n=getComputedStyle($('.work-grid')).gridTemplateColumns.split(' ').length;
       if(n!==expected)errors.push('columns '+n);
-      for(const el of document.querySelectorAll('.project:not([hidden]) .thumb')){
-        const r=el.getBoundingClientRect();
-        if(Math.abs(r.width/r.height-4/3)>.02)errors.push('ratio');
-        if(n===1&&Math.abs(el.parentElement.getBoundingClientRect().width-rect('#projects').width)>1)errors.push('width');
-      }
+      const entries=[...document.querySelectorAll('.project:not([hidden])')];
+      const boxes=entries.map(entry=>entry.getBoundingClientRect());
+      entries.forEach((entry,i)=>{
+        const box=boxes[i],img=entry.querySelector('img'),r=img.getBoundingClientRect();
+        if(boxes.slice(i+1).some(other=>box.right>other.left+1&&box.left<other.right-1&&box.bottom>other.top+1&&box.top<other.bottom-1))errors.push('overlap '+entry.id);
+        if(Math.abs(r.height-r.width*Number(img.getAttribute("height"))/Number(img.getAttribute("width")))>2||!r.height)errors.push('ratio '+entry.id);
+        if(n===1&&Math.abs(box.width-rect('.work-grid').width)>1)errors.push('width');
+        if(!entry.querySelector('.primary')||entry.querySelector('a a'))errors.push('destination '+entry.id);
+      });
+      if(n>1&&boxes.length>1&&Math.abs(boxes[0].width-boxes[1].width)<10)errors.push('missing hierarchy');
     }
     return errors;
   });
@@ -70,7 +79,14 @@ routes.push('/missing/path');
      assert(!policy.includes('cloudflare.com'));
      assert(policy.includes("frame-src 'none'"));
    }
-   assert.deepEqual(await page.locator('.mast a').allTextContents(),['Home','Work','About','Contact']);
+   assert.deepEqual(await page.locator('#navigation a').allTextContents(),['Home','Work','About','Contact']);
+   if(route==='/work.html'){
+     for(const project of published){
+       const entry=page.locator('#'+project.slug);
+       assert.equal(await entry.locator('.primary').evaluate(a=>a.href),host+require('../scripts/render').pathFor(project));
+       if(project.live)assert.equal(await entry.locator('[target=_blank]').last().getAttribute('href'),new URL(project.live).href);
+     }
+   }
    const broken=await page.evaluate(async()=>{
      const errors=[];
      for(const a of document.links)if(a.origin!==location.origin&&(!a.rel.includes('noopener')||!a.rel.includes('noreferrer')||a.target!=='_blank'))errors.push(a.href);
@@ -100,8 +116,8 @@ routes.push('/missing/path');
     for(const [w,h] of [[320,568],[360,640],[375,667],[390,720],[390,844],[430,785],[430,932],[607,900],[608,900],[667,375],[844,390],[1280,720]]){
      await viewport(w,h);
      await checkLayout([route,w,h]);
-     const photo=await page.locator('picture.portrait img').boundingBox();
-     if((route==='/'||h>w)&&(photo.y+photo.height>h+1||photo.width<Math.min(w*.44,180)))problems.push([route,w,h,'portrait fit',photo]);
+     const lead=await page.locator(route==='/'?'.thumb':'picture.portrait img').first().boundingBox();
+     if(h>w&&(lead.y>h||lead.width<Math.min(w*.44,180)))problems.push([route,w,h,'lead image',lead]);
     }
    }
    await viewport(320,640);
@@ -119,16 +135,17 @@ routes.push('/missing/path');
  }
  await viewport(390,844);await go('/work.html');
  const n=()=>page.locator('.project:visible').count();
- assert.equal(await n(),9);
+ assert.equal(await n(),published.length);
  await page.evaluate(()=>window.identityTest=1);
- await page.locator('[data-filter=product-design]').press('Enter');assert.equal(await n(),4);
- await page.locator('[data-filter=art-direction]').press('Space');assert.equal(await n(),5);
+ await page.locator('[data-filter=product-design]').press('Enter');assert.equal(await n(),count('product-design'));
+ await page.locator('[data-filter=art-direction]').press('Space');assert.equal(await n(),count('art-direction'));
  assert.equal(await page.evaluate(()=>window.identityTest),1);
- await page.goBack();assert.equal(await n(),4);await page.goForward();assert.equal(await n(),5);
+ await page.goBack();assert.equal(await n(),count('product-design'));await page.goForward();assert.equal(await n(),count('art-direction'));
  for(const filter of ['product-design','art-direction']){
    await page.locator('[data-filter='+filter+']').click();
-   const links=await page.locator('.project:visible').evaluateAll(cards=>cards.map(a=>a.href));
-   await page.locator('.project:visible').first().click();
+   for(const width of [320,768,1024,1440,1920,390]){await viewport(width);await checkLayout([filter,width])}
+   const links=await page.locator('.project:visible .primary').evaluateAll(links=>links.map(a=>a.href));
+   await page.locator('.project:visible .primary').first().press('Enter');
    await page.waitForURL(links[0]);
    assert.equal(await page.locator('[data-sibling]').first().evaluate(a=>a.href),links.at(-1));
    await page.locator('[data-sibling]').last().press('Enter');
@@ -140,7 +157,7 @@ routes.push('/missing/path');
  }
  await page.locator('#pet-pricing').click();
  await page.locator('[data-back]').first().click();await settle();
- assert.equal(await n(),5);assert(await page.locator('#pet-pricing').evaluate(el=>document.activeElement===el));
+ assert.equal(await n(),count('art-direction'));assert(await page.locator('#pet-pricing .primary').evaluate(el=>document.activeElement===el));
  for(const slug of ['devs','nyc-bike-riders','xplor','dusk-til-dawn']){
    const card=page.locator('#'+slug);
    const title=await card.locator('h2').textContent();
@@ -155,7 +172,7 @@ routes.push('/missing/path');
      await page.locator('[data-motion]').click();assert(await page.locator('.hero').isVisible());
    }
    await page.locator('[data-back]').first().click();await settle();
-   assert.equal(await n(),5);
+   assert.equal(await n(),count('art-direction'));
  }
  await go('/contact.html');
  const send=page.locator('[type=submit]');
@@ -239,7 +256,7 @@ routes.push('/missing/path');
  assert.equal(await plain.locator('#contact [required]:visible').count(),4);
  assert(await plain.locator('#contact-fallback').isVisible());
  assert((await plain.locator('main').ariaSnapshot()).includes('Sending is unavailable'));
- await plain.goto(host+'/work.html');assert.equal(await plain.locator('.project:visible').count(),9);assert.equal(await plain.locator('#navigation a:visible').count(),4);
+ await plain.goto(host+'/work.html');assert.equal(await plain.locator('.project:visible').count(),published.length);assert.equal(await plain.locator('#navigation a:visible').count(),4);
  await plain.goto(host+'/art-direction/dusk-til-dawn.html');assert.equal(await plain.locator('.cover img:visible').count(),1);
  for(const route of ['/README.md','/case-studies/content/sirius.json','/2027_HEADSHOT.png','/display/','/projects.js','/.env','/templates/case-study.md']){
    const r=await page.request.get(host+route);assert.equal(r.status(),404,route);

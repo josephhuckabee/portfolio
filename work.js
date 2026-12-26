@@ -1,7 +1,7 @@
 'use strict';
 const filters=document.querySelector('.filters');
 const buttons=Array.from(filters.querySelectorAll('button'));
-const cards=document.querySelectorAll('#projects .project');
+const entries=document.querySelectorAll('#projects .project');
 const counter=document.querySelector('#count');
 const empty=document.querySelector('#empty');
 const activeFilter=()=>buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter;
@@ -11,17 +11,16 @@ function selectCategory(){
  const key=chosen.dataset.filter;
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===chosen)));
  let total=0;
- for(const card of cards){
-   card.hidden=key!=='all'&&!card.dataset.categories.split(' ').includes(key);
-   card.search=key==='all'?'':'?category='+key;
-   if(!card.hidden)total++;
+ for(const entry of entries){
+   entry.hidden=key!=='all'&&!entry.dataset.categories.split(' ').includes(key);
+   entry.querySelector('.primary').search=key==='all'?'':'?category='+key;
+   if(!entry.hidden)total++;
  }
  counter.textContent=total+(total===1?' project':' projects');
  empty.hidden=total!==0;
 }
 filters.hidden=false;
 for(const button of buttons)button.addEventListener('click',()=>{
- document.querySelector('#projects').classList.add('filters-active');
  const url=new URL(location.href);
  const key=button.dataset.filter;
  if(key==='all')url.searchParams.delete('category');
@@ -33,7 +32,7 @@ for(const button of buttons)button.addEventListener('click',()=>{
 selectCategory();
 window.addEventListener('popstate',selectCategory);
 document.querySelector('#projects').addEventListener('click',event=>{
- const item=event.target.closest('.project');
+ const item=event.target.closest('.primary')?.closest('.project');
  if(!item)return;
  try{sessionStorage.setItem('workPosition',JSON.stringify({key:activeFilter(),id:item.id,y:scrollY,w:innerWidth}))}catch{}
 });
@@ -47,28 +46,8 @@ window.addEventListener('pageshow',()=>{
    if(last?.key!==activeFilter())return;
    const item=document.getElementById(last.id);
    if(!item||item.hidden)return;
-   item.focus({preventScroll:true});
+   item.querySelector('.primary').focus({preventScroll:true});
    if(last.w===innerWidth)window.scrollTo(0,last.y);
    else item.scrollIntoView({block:'center'});
  }catch{}
 });
-
-// Move the reflection only. Touch and reduced-motion users get the static rim.
-const reflect = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-for (const card of cards) {
-  let frame;
-  card.addEventListener('pointermove', event => {
-    if (!reflect.matches || event.pointerType === 'touch') return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--light-x', (event.clientX - rect.left) + 'px');
-      card.style.setProperty('--light-y', (event.clientY - rect.top) + 'px');
-    });
-  });
-  card.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
-    card.style.removeProperty('--light-x');
-    card.style.removeProperty('--light-y');
-  });
-}

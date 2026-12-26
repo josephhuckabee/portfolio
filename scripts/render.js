@@ -8,24 +8,53 @@ const template=(name,fields)=>fs.readFileSync('_includes/'+name+'.html','utf8').
 });
 const pathFor=p=>'/'+(p.type==='study'?'case-studies':'art-direction')+'/'+p.slug+'.html';
 const pageURL=id=>id==='index'?'/':'/'+id+'.html';
-const link=(label,url)=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank">${e(label)} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`:'';
-const cardSizes='(min-width:1920px) 15vw,(min-width:1280px) 24vw,(min-width:1024px) 32vw,(min-width:768px) 48vw,100vw';
+const link=(label,url,project='')=>url?`<a href="${e(external(url))}" rel="noopener noreferrer" target="_blank"><span>${e(label)}</span> <span aria-hidden="true">↗</span><span class="sr">${project?' for '+e(project):''} (opens in a new tab)</span></a>`:'';
+// These AVIF exports decode but paint blank in Chrome at their largest size.
+const webpOnly=new Set(['pet-pricing','hair-gallery','sirius-identity']);
 function image(id,alt,size,priority=false,cls=''){
  const {w,h,widths}=sizes[id];
  const source=ext=>`<source type="image/${ext}" srcset="${widths.map(n=>asset(id+'-'+n+'.'+ext)+' '+n+'w').join(', ')}" sizes="${size}">`;
- return `<picture class="${cls}">${source('avif')}${source('webp')}<img src="${asset(id+'-display.jpg')}" alt="${e(alt)}" width="${w}" height="${h}" draggable="false" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
+ return `<picture class="${cls}">${webpOnly.has(id)?'':source('avif')}${source('webp')}<img src="${asset(id+'-display.jpg')}" alt="${e(alt)}" width="${w}" height="${h}" draggable="false" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
 }
-function portrait(id){
- const stacked=id==='index'?'37.99rem':'47.99rem';
- const desktop=id==='about'?'(min-width:64rem) min(33vw,29rem), ':'';
- return image('joseph-huckabee','Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall',`${desktop}(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
+function portrait(){
+ return image('joseph-huckabee','Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall','(min-width:768px) min(35vw,32rem), min(80vw,22rem)',true,'portrait');
 }
-function cards(items){
- return items.map((p,i)=>`<a class="project" id="${p.slug}" href="${pathFor(p)}" data-categories="${p.categories.join(' ')}">
-    <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,cardSizes,i===0)}${p.watermark?'<span class="mark" aria-hidden="true">© Joseph Huckabee</span>':''}</div>
-    <h2>${e(p.title)}</h2>
-    <p>${p.categories.map(c=>labels[c]).join(' / ')}${p.year?' <span>'+e(p.year)+'</span>':''}</p>
-  </a>`).join('\n');
+function entries(items,level=2){
+ return items.map((p,i)=>{
+   const study=p.type==='study';
+   const size=p.slug==='hair-color-portfolio'?'(min-width:768px) 67vw, 148vw':'(min-width:768px) min(60vw,70rem), 94vw';
+   const meta=[p.categories.map(c=>labels[c]).join(' / '),p.year,p.projectStatus].filter(Boolean);
+   const action=study?'Case study overview':'View project';
+   return `<article class="project" id="${p.slug}" data-categories="${p.categories.join(' ')}">
+    <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,size,i===0)}${p.watermark?'<span class="mark" aria-hidden="true">© Joseph Huckabee</span>':''}</div>
+    <div class="caption">
+      <p class="metadata"><span class="folio" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${meta.map(e).join(' · ')}</p>
+      <h${level}>${e(p.title)}</h${level}>
+      <p>${e(p.description)}</p>
+      <div class="destinations">
+        <a class="primary" href="${pathFor(p)}"><span>${action}</span><span class="sr"> for ${e(p.title)}</span> <span aria-hidden="true">→</span></a>
+        ${link('Full case study',p.study,p.title)}${link('Live site',p.live,p.title)}
+      </div>
+    </div>
+  </article>`;
+ }).join('\n');
+}
+function selection(items){
+ const featured=items.filter(p=>p.featured).slice(0,2);
+ return featured.length?`<section aria-labelledby="selected">
+   <div class="selection-bar"><h2 id="selected">Selected Work</h2><a class="text-link" href="/work.html"><span>View all work</span> <span aria-hidden="true">→</span></a></div>
+   <div class="work-grid composition">${entries(featured,3)}</div>
+ </section>`:'';
+}
+function narrative(p){
+ const sections=[['problem','Problem'],['vision','Product vision'],['approach','Approach'],
+   ['objectives','Research objectives'],['findings','Research findings'],['competition','Competitive analysis'],
+   ['needs','User needs'],['painPoints','Pain points'],['flows','User flows'],['journey','Journey map'],
+   ['architecture','Information architecture'],['wireframes','Wireframes'],['exploration','Visual exploration'],
+   ['system','Design system'],['prototyping','Prototypes'],['testing','Usability testing'],
+   ['accessibility','Accessibility'],['iterations','Iterations'],['solution','Solution'],
+   ['outcomes','Outcomes'],['limitations','Limitations'],['reflection','Reflection']];
+ return sections.filter(([key])=>p[key]).map(([key,title])=>`<section><h2>${title}</h2><p>${e(p[key])}</p></section>`).join('');
 }
 function facts(p){
  const fields={
@@ -48,7 +77,8 @@ function gallery(p){
  const pieces=[...(p.pieces||[]),...(p.gallery||[])].filter(q=>picker||q.image!==p.hero);
  const tabs=picker?`<div role="group" aria-label="Choose a logo" class="chooser" hidden>${pieces.map((q,i)=>`<button type="button" aria-controls="piece-${i}" aria-pressed="${!i}">${e(q.title)}</button>`).join('')}</div>`:'';
  const art=pieces.map((q,i)=>{
-   const picture=q.image?image(q.image,q.alt,'(min-width:1440px) 1200px, 94vw'):'';
+   const size=['full','spread'].includes(q.layout)?'min(92vw,80rem)':'(min-width:768px) min(58vw,48rem), 92vw';
+   const picture=q.image?image(q.image,q.alt,size):'';
    const zoom=picture&&p.type!=='study'?`<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge <span class="sr">${e(q.title||q.alt)}</span> +</button>`:'';
    const motion=motionButton(q.motion);
    return `<figure id="piece-${i}" class="piece ${q.layout||'landscape'}">${picture}<figcaption>${q.title?'<h2>'+e(q.title)+'</h2>':''}${q.caption?'<p>'+e(q.caption)+'</p>':''}${zoom}${motion}</figcaption></figure>`;
@@ -70,13 +100,19 @@ function detail(p,items){
    return `<a href="${neighbor(items)}" data-sibling ${alternatives.join(' ')}>${label}</a>`;
  }
  const back='<a class="back" href="/work.html" data-back>← Back to Work</a>';
- const actions=link('View Live Site',p.live)+link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
- const hero=image(p.hero,p.alt,'(min-width:1650px) 1500px, 94vw',true,'hero');
+ const actions=link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
+ const discipline=study?'Product design':'Art direction';
+ const tags=p.tags.filter(tag=>tag.toLowerCase()!==discipline.toLowerCase());
+ const hero=image(p.hero,p.alt,'min(92vw,72rem)',true,'hero');
  const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
    back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">© Joseph Huckabee</span>':'')+'</figure>',
-   heading:`<header class="title"><p class="eyebrow">${p.tags.map(e).join(' / ')}</p><h1>${e(p.title)}</h1><p>By Joseph Huckabee</p></header>`,
-   story:study?['problem','approach','solution'].map(key=>`<h2>${key[0].toUpperCase()+key.slice(1)}</h2><p>${e(p[key])}</p>`).join(''):`<p>${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
+   heading:`<header class="title">
+     <p class="eyebrow">${discipline} · By Joseph Huckabee</p>
+     <h1>${e(p.title)}</h1>
+     <div class="byline"><p>${tags.map(e).join(' / ')}</p>${link('View live site',p.live)}</div>
+   </header>`,
+   story:study?`<p class="lead">${e(p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
    facts:facts(p),metrics:metrics(p),gallery:gallery(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
    pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,'← Previous project')+back+to(1,'Next project →'):back)+'</nav>'
  });
@@ -96,7 +132,7 @@ function page(id,info,items,p){
  if(id==='about')doc.mainEntity={'@id':person['@id']};
  if(id==='work')doc.mainEntity={'@type':'ItemList',itemListElement:items.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.title,url:origin+pathFor(q)}))};
  if(p){
-  doc.mainEntity={'@type':'CreativeWork',name:p.title,description:p.description,creator:{'@id':person['@id']},image:photo,url,datePublished:p.published,dateModified:p.updated};
+  doc.mainEntity={'@type':'CreativeWork',name:p.title,description:p.description,creator:{'@id':person['@id']},image:photo,url,genre:p.tags, workExample:p.live?{'@type':'WebSite',url:external(p.live)}:undefined,datePublished:p.published,dateModified:p.updated};
   doc.breadcrumb={'@type':'BreadcrumbList',itemListElement:['Home','Work',p.title].map((name,i)=>({'@type':'ListItem',name,position:i+1,item:[origin+'/',origin+'/work.html',url][i]}))};
  }
  const json=JSON.stringify({'@context':'https://schema.org','@graph':[site,person,doc]}).replaceAll('<','\\u003c');
@@ -116,7 +152,7 @@ function page(id,info,items,p){
  else if(id==='resume')main=template('resume',{});
  else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 26, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Open the contact form</a></p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
- else main=template(id==='index'?'home':id,{portrait:portrait(id),resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
+ else main=template(id==='index'?'home':id,{portrait:id==='about'?portrait():'',resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',entries:id==='work'?entries(items):'',selection:id==='index'?selection(items):'',empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;
  return template('project-page',{nav,meta,main,kind:p?'detail '+p.type:id,scripts:script?'<script defer src="/'+script+'.js"></script>':'',year:new Date().getFullYear()});
 }

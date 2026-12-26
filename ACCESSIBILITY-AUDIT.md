@@ -1,3 +1,9 @@
+# Editorial redesign · 26 December 2026
+
+The [current test results](TESTING-REPORT.md) cover 17 public pages and the missing-page response. Work has a visible heading, an announced filtered count and distinct native links for overviews and live sites. The thumbnail crop has a separate description. The contact form associates character limits with each relevant input and identifies errors and success in text. The revised header wraps at enlarged text sizes. Test with native screen readers, physical keyboards, touch and browser zoom before making any conformance assessment.
+
+The following sections document previous versions.
+
 # Follow-up · 26 December 2026
 
 [Regression results](TESTING-REPORT.md) cover the 16 published pages and the error page. The revised museum page exposes the project title, Problem, Approach and Solution headings, a definition list of facts, descriptive images and an announced new-tab link. Filtered paging follows the selected discipline. The complete project sequence remains available without JavaScript.

@@ -1,19 +1,33 @@
-# Design system
+# Portfolio design system
 
-Change shared tokens near the beginning of `style.css`. Update both the explicit dark selector and the dark system preference fallback. Test high contrast, large text and reduced motion before accepting a token change.
+## Audit and direction
 
-| Token group | Application |
-|---|---|
-| paper, ink, muted, grid, line | Cream or charcoal paper with a 42px grid and contrasting text |
-| peach, blue, error | Current navigation and actions, focus and underlines, validation feedback |
-| heading, body, small, base, sub, display | Space Grotesk and Plus Jakarta Sans when installed, then local system fonts. No font requests. |
-| leading, tight, caps, tracking | Reading rhythm and display spacing |
-| edge, gap, section, unit, measure | Fluid margins and gutters, project page measure |
-| glass, rim, glint, sheen, glass-shadow | All Work cards share the same neutral glass surface. Pointer movement shifts the edge highlight behind opaque artwork. Reduced motion keeps the highlight still. Increased contrast and reduced transparency use a solid surface. |
-| move, focus, border, shadow | Short interactions, contrasting outlines and navigation depth |
+The previous cream graph paper, peach buttons, blue rules and dark offset shadows competed with the artwork. On Work, the heading was visually hidden. Equal glass panels made a wide logo and a full website compete at thumbnail size. Projects offered little context beyond title, category and the occasional date. At phone widths the count crowded the filters. On detail pages, visitors sometimes had to scroll past the cover to identify the project.
 
-The header takes space in normal flow. Without scripts, the full navigation and all projects remain visible. The theme button follows the system until the visitor chooses a mode. Native links open project pages. Native filter buttons expose pressed state and a live count. A card has one destination. No controls are nested in it.
+The name and navigation links sit directly on the page without a symbol or divider. Home introduces the disciplines alongside the biography and leads directly into two projects. Work starts with a title, keeps filter choices together and uses a travel landscape and fashion diptych as its opening pair. The complete triptych appears in the Hair Color Portfolio overview. The portrait anchors About. Contact puts character limits beside the relevant fields.
 
-The Work gallery starts at one column and expands to two at 768 CSS pixels, three at 1024, four at 1280 and six at 1920. Keep the card image sizes in `scripts/render.js` and the layout checks in `tests/browser.cjs` aligned with these breakpoints. Incomplete rows stay left-aligned. Previews keep a 4 to 3 frame with whole website screenshots and transparent margins. Keep page text out of thumbnails. Test the smallest and largest cards with both themes.
+## Shared choices
 
-Use the editorial layouts in `_includes/`. Pair art with plain-language captions. Prioritize the finished product in a study. Keep research reports in separate approved viewers. Print rules remove controls and preserve credits. Avoid writing essential information into hover states or motion.
+Edit the tokens at the top of `style.css`. Keep both the explicit theme and system preference fallback in sync.
+
+| Tokens | Role |
+| --- | --- |
+| paper, surface, ink, muted, line | Warm stone backgrounds, primary copy, captions and dividers |
+| accent, focus | Cobalt in light mode and pale blue on charcoal for navigation, links and focus |
+| error, success | Feedback paired with an explicit text message |
+| serif, sans | A local Times display face with italic emphasis, and a Helvetica stack for text, controls and project titles |
+| small, base, sub, title, display | Metadata, body, headings, page titles and the Work title |
+| edge, gap, section, measure | Outer margins, gutters, separation between sections and maximum content width |
+| columns | One below 768px, two from 768px, four from 1024px and six from 1440px |
+
+## Work
+
+The index uses native articles. A primary link covers each entry and a separate link above it opens the live site when supplied. Overviews and full external studies have distinct labels. Each number follows the public sequence, so the same project keeps its number after filtering. A visually hidden status announces matching results to screen readers.
+
+On larger screens, each pair shares the grid. The shared edge shifts between rows while the outer edges and gutter stay fixed. An unpaired final project places its caption alongside the artwork. On phones, read each project in a single column. Keep image proportions and the responsive sizes in `scripts/render.js` aligned. If the hair portfolio screenshot changes, review its crop and thumbnail description together.
+
+With scripts disabled, all work, navigation and the static artwork remain visible. JavaScript adds the filters, theme control, menu, focus restoration and artwork viewer. Motion is optional. Print excludes controls and retains project credits.
+
+## Review
+
+Run the checks in [README](README.md) and see the [current test notes](TESTING-REPORT.md). Check both themes and both filters whenever the sequence changes. Verify the rendered pixels of new image exports. Some AVIFs decode successfully but paint blank in Chrome. The three affected sets use WebP and JPEG until their AVIF exports are replaced and retested.

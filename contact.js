@@ -105,12 +105,14 @@ async function verification(start){
 form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(submit.disabled)return;
+ notice.dataset.state='error';
  const invalid=inputs.filter(input=>!validateField(input));
  if(invalid.length){
    notice.textContent='Please correct the highlighted fields.';
    invalid[0].focus();
    return;
  }
+ notice.dataset.state='pending';
  submit.disabled=true;
  submit.textContent='Verifying…';
  notice.textContent='Verifying your submission…';
@@ -143,6 +145,7 @@ form.addEventListener('submit',async event=>{
    notice.textContent=sending?'Delivery could not be confirmed. Your message is still here. Please try again.':
      err.message==='expired'?expired:unavailable;
  }finally{
+   notice.dataset.state=accepted?'success':'error';
    inputs.forEach(input=>input.readOnly=false);
    submit.disabled=false;
    submit.textContent=accepted?sendLabel:'Retry sending →';

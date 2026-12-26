@@ -18,7 +18,8 @@ document.querySelector('[type=submit]').click();
    for(let i=0;i<80&&!(await virtual.lastSpokenPhrase()).startsWith('end of form');i++)await virtual.next();
    const phrases=await virtual.spokenPhraseLog();
    for(const label of ['Name','Email','Subject','Message']){
-     assert(phrases.includes('textbox, '+label+', Enter your '+label.toLowerCase()+'., invalid, required'));
+     const hint={Subject:' 2–150 characters',Message:' 8–3,000 characters'}[label]||'';
+     assert(phrases.includes('textbox, '+label+', Enter your '+label.toLowerCase()+'.'+hint+', invalid, required'));
    }
    assert(!phrases.join(' ').includes('Leave this blank'));
    assert(phrases.some(text=>text.startsWith('button, Send message →')));

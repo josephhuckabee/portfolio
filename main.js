@@ -7,8 +7,8 @@ try { theme=localStorage.getItem('theme') } catch {}
 function applyTheme(){
   const dark=theme?theme==='dark':system.matches;
   root.dataset.theme=dark?'dark':'light';
-  toggle.textContent=dark?'Light':'Dark';
-  toggle.setAttribute('aria-label','Switch to '+toggle.textContent.toLowerCase()+' mode');
+  toggle.title=dark?'Switch to light mode':'Switch to dark mode';
+  toggle.setAttribute('aria-label',toggle.title);
 }
 applyTheme();
 toggle.hidden=false;
@@ -43,6 +43,11 @@ document.addEventListener('focusin',event=>{
 document.addEventListener('click',event=>{
   if(!menuButton.parentElement.contains(event.target))menu(false);
 });
+// A direct visit or homepage selection has no Work scroll position to restore.
+if(document.querySelector('[data-back]')&&!document.referrer.startsWith(location.origin+'/work.html')&&
+   !document.referrer.startsWith(location.origin+'/case-studies/')&&!document.referrer.startsWith(location.origin+'/art-direction/')){
+  try {sessionStorage.removeItem('workPosition')} catch {}
+}
 const category=new URLSearchParams(location.search).get('category');
 if(['art-direction','product-design'].includes(category)){
   for(const a of document.querySelectorAll('[data-sibling],[data-back]')){

@@ -1,3 +1,16 @@
+# Editorial redesign review · 26 December 2026
+
+The current local build contains ten projects, 17 sitemap URLs and a 404 page. Earlier measurements below apply to previous versions.
+
+- The build, markup validation, JavaScript syntax checks, internal links, metadata, visibility, contact API simulations and firewall contract passed.
+- Chrome tested all 18 routes at 20 widths from 320 to 3440px in both themes. The suite reported no layout issues or axe violations in the sampled states. It covered keyboard focus, filters, history, project links, dialog dismissal, motion controls, no-script alternatives, image failure, forced colors, print and enlarged text with extra spacing. Visual review caught wrapping in the enlarged header and three blank AVIF renders that image decoding alone missed. All three now use WebP with JPEG fallback.
+- WebKit checked all 18 routes at 320, 375, 390, 768, 1024, 1440 and 1920px. A filtered project, artwork viewer and return navigation also passed. Firefox was unable to start a local test profile.
+- Guidepup simulated the form announcements. Contact blocking and recovery passed in Chrome, WebKit and Android and iPhone emulation. The public Turnstile test widget completed at 320, 390 and 1440px with the API intercepted. No mail was sent.
+- All five supplied live destinations responded. The museum returned HTTP 406 to curl but opened from the Work link in Chrome.
+- A local unthrottled Chrome run measured Work at 366 KiB transferred on the 390px profile and 402 KiB at 1440px, including a theme change and filter selection. Cumulative layout shift was below 0.001 in both samples. These are local measurements. Field Core Web Vitals, real delivery, native screen readers, physical devices and production behavior still require verification.
+
+---
+
 # Portfolio regression review · 26 December 2026
 
 Based on `ce2ca6a` and the local revision. The uncommitted museum draft was saved before regenerating the editor copies. Only `projects.js` supplies the published narrative. The new gallery test restores six columns at 1920px and checks that the project pager respects the active filter. The older four-column maximum conflicted with the design brief.
