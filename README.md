@@ -10,7 +10,7 @@ node tests/check.cjs
 node scripts/preview.js
 ```
 
-Open [Home](http://localhost:3000/) or [Work](http://localhost:3000/work.html). If the preview is already running, rebuild and refresh the browser. The preview disables delivery and returns a real 404 for unknown routes. Local contact submissions return an unavailable message. Automated tests simulate the other responses.
+Open [Home](http://localhost:3000/) or [Work](http://localhost:3000/work.html). If the preview is already running, rebuild and refresh the browser. The preview disables delivery and returns a real 404 for unknown routes. Local verification returns an unavailable message. The live form requires the [Turnstile and mail configuration](SECURITY-REVIEW.md) even on the first inquiry. Automated tests simulate the other responses.
 
 ## Sources
 

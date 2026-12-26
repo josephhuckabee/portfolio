@@ -1,4 +1,21 @@
-# Test report · 24 December 2026
+# Security regression results · 25 December 2026
+
+See the [audit, release steps and reproduction commands](SECURITY-REVIEW.md). All checks below passed on the final local build. The historical results below refer to earlier versions.
+
+| Check | Result |
+|---|---|
+| Build and static output | 9 public projects and 16 sitemap entries. Checked links, visibility, data exclusions, metadata and Vercel route compilation. |
+| Request boundaries | Rejected unexpected methods, origin/host mismatches, missing request intent, cross-site metadata, unsupported content types, multipart uploads, duplicate or extra fields, honeypot entries and oversized declared, buffered and streamed requests. |
+| Verification | Rejected missing settings, dummy secrets, early and stale tickets, invalid signatures, missing or oversized tokens, expiry, concurrent replay, wrong action, host or ticket, rejected tokens and simulated provider failures. Tested per-IP, per-address and repeated-content limits. |
+| Validation and mail | Passed legitimate multilingual inquiries, IDN domains, international local parts, fixed-envelope checks and retry idempotency. Rejected invalid addresses, extra headers, injected line breaks, markup, repeated links, repeated words, machine-like fixture text and invalid lengths. One simulated inbox delivery per accepted inquiry. No automatic receipt. |
+| Chrome 159 | All 17 page views at 20 widths from 320 through 3440 px. No reported layout or sampled axe violations. Passed keyboard form validation, failure recovery, retained drafts, duplicate click protection, status, JavaScript-disabled accessible alternative and existing site interactions. |
+| Virtual screen reader | Guidepup announced field names, required and invalid states, errors, buttons and the status text. The honeypot was absent. The initial no-script notice was visible but missing from the form accessibility snapshot. The revised default fallback passed the browser accessibility-tree assertion. |
+| Widget smoke test | Cloudflare's live public test widget completed at 320, 390 and 1440 px. No widget requests before opt-in, one token per intercepted submission and no page errors. |
+| Package review | npm audit reported zero known advisories in the two isolated test installations for Playwright/axe and Guidepup/jsdom. No npm runtime or build dependencies were added. |
+
+Limits include simulated Siteverify and Resend results, local Chrome viewport emulation, and a virtual screen reader. Production deployment, native assistive technology, real mobile devices, mail headers, inbox placement and cross-worker firewall enforcement remain unverified. These checks do not establish WCAG certification or immunity to spam.
+
+# Earlier test report · 24 December 2026
 
 ## Reproduction
 

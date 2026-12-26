@@ -140,21 +140,40 @@ routes.push('/missing/path');
    await page.locator('[data-back]').first().click();await settle();
    assert.equal(await n(),5);
  }
- await go('/contact.html');await page.locator('[type=submit]').click();
+ await go('/contact.html');
+ const load=page.locator('#verify'),send=page.locator('[type=submit]');
+ await send.press('Enter');
  assert.equal(await page.locator('[aria-invalid=true]').count(),4);
- for(const [id,val] of Object.entries({name:'Test',email:'test@example.org',subject:'Test',message:'Local only'}))await page.locator('#'+id).fill(val);
- await page.locator('[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('unavailable'));
- assert.equal(await page.locator('#message').inputValue(),'Local only');
- await page.route('**/api/contact',r=>r.fulfill({json:{ok:true,message:'Accepted'}}));
- await page.locator('[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Accepted');
- assert.equal(await page.locator('#message').inputValue(),'');
- // Simulate a stale page, a failed widget, expiration, and a fresh single-use token.
- let attempts=0,loads=0;
+ assert(await page.locator('#name').evaluate(el=>el===document.activeElement));
+ assert.equal(await page.locator('[name=website]').isVisible(),false);
+ assert.equal(await page.getByRole('status').count(),1);
+ await page.locator('#name').fill('María 李');
+ for(const value of ['name@bücher.de','デザイン','Keep this draft']){
+   await page.keyboard.press('Tab');
+   await page.keyboard.insertText(value);
+ }
+ await send.press('Enter');
+ assert(await load.evaluate(el=>el===document.activeElement));
+ await load.press('Space');
+ await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('unavailable'));
+ assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
+ assert(await load.evaluate(el=>el===document.activeElement));
+ let attempts=0,loads=0,starts=0;
  await page.route('**/api/contact',r=>{
+   const request=r.request();
+   if(request.headers()['x-contact-intent']==='start'){
+     assert(!request.postData());
+     starts++;
+     return r.fulfill({json:{ok:true,siteKey:'public-test',ticket:'id_'+starts}});
+   }
+   assert.equal(request.headers()['x-contact-intent'],'send');
    attempts++;
-   if(attempts===1)return r.fulfill({status:428,json:{ok:false,siteKey:'public-test',message:'Verify'}});
-   const fields=new URLSearchParams(r.request().postData());
+   const fields=new URLSearchParams(request.postData());
    assert.deepEqual(fields.getAll('cf-turnstile-response'),['fresh']);
+   assert.equal(fields.get('ticket'),'id_'+starts);
+   assert.equal(fields.get('email'),'name@bücher.de');
+   assert.equal(fields.get('subject'),'デザイン');
+   if(attempts===1)return r.fulfill({status:400,json:{ok:false,errors:{message:'Use plain text.'},message:'Check your fields.'}});
    return r.fulfill({json:{ok:true,message:'Verified and accepted'}});
  });
  await page.route('https://challenges.cloudflare.com/turnstile/**',r=>{
@@ -165,21 +184,30 @@ routes.push('/missing/path');
        remove(){window.options=null}
      };`});
  });
- for(const [id,val] of Object.entries({name:'Test',email:'test@example.org',subject:'Test',message:'Keep this draft'}))await page.locator('#'+id).fill(val);
- const load=page.locator('#challenge button'),send=page.locator('[type=submit]');
- await send.click();await load.waitFor();
- assert.equal(loads,0);
- for(const event of ['error-callback','expired-callback','timeout-callback']){
-   await load.click();
+ const startWidget=async()=>{
+   await load.press('Enter');
    await page.waitForFunction(()=>window.options?.action==='contact');
+   assert.equal(await page.evaluate(()=>window.options.cData),'id_'+starts);
+ };
+ for(const event of ['error-callback','expired-callback','timeout-callback']){
+   await startWidget();
    await page.evaluate(event=>{window.options.callback('old');window.options[event]()},event);
-   await send.click();
-   assert.equal(attempts,1);
+   await send.press('Enter');
+   assert.equal(attempts,0);
    assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
  }
- await load.click();
+ await startWidget();
  await page.evaluate(()=>window.options.callback('fresh'));
- await send.click();
+ await send.press('Enter');
+ assert(await send.isDisabled());
+ await page.getByText('Use plain text.',{exact:true}).waitFor();
+ assert(await page.locator('#message').evaluate(el=>el===document.activeElement));
+ assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
+ await page.locator('#message').fill('Updated message');
+ await startWidget();
+ await page.evaluate(()=>window.options.callback('fresh'));
+ await send.press('Space');
+ await page.evaluate(()=>document.getElementById('contact').requestSubmit());
  await page.getByText('Verified and accepted',{exact:true}).waitFor();
  assert.equal(attempts,2);assert.equal(loads,1);
  assert.equal(await page.locator('#message').inputValue(),'');
@@ -188,6 +216,12 @@ routes.push('/missing/path');
  await go('/work.html');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await checkLayout('forced');
  await viewport(844,390);await checkLayout('rotated');
  const plain=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:640}});
+ await plain.goto(host+'/contact.html');
+ assert(await plain.locator('[type=submit]').isDisabled());
+ assert(await plain.getByText('Verification requires JavaScript.',{exact:false}).isVisible());
+ assert(await plain.locator('#contact').isHidden());
+ assert(await plain.locator('#contact-fallback').getByRole('link',{name:/LinkedIn/}).isVisible());
+ assert((await plain.locator('main').ariaSnapshot()).includes('Verification requires JavaScript.'));
  await plain.goto(host+'/work.html');assert.equal(await plain.locator('.project:visible').count(),9);assert.equal(await plain.locator('#navigation a:visible').count(),4);
  await plain.goto(host+'/art-direction/dusk-til-dawn.html');assert.equal(await plain.locator('.cover img:visible').count(),1);
  for(const route of ['/README.md','/case-studies/content/sirius.json','/2027_HEADSHOT.png','/display/','/projects.js','/.env','/templates/case-study.md']){

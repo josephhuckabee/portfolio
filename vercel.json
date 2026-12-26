@@ -154,6 +154,19 @@
       ]
     },
     {
+      "source": "/api/contact",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://www.josephhuckabee.com"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/display/(.*)",
       "headers": [
         {

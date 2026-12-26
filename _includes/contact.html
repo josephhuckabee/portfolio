@@ -4,24 +4,29 @@
     <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
     <p>You can also reach me on {{linkedin}}.</p>
   </div>
-  <form id="contact" action="/api/contact" method="post">
+  <p id="contact-fallback">Verification requires JavaScript. You can contact me on {{linkedin}} instead.</p>
+  <form id="contact" aria-label="Contact Joseph Huckabee" action="/api/contact" method="post" hidden>
     <p>All fields are required.</p>
     <div hidden><label>Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
     <label for="name">Name</label>
     <input required id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
     <p class="error" id="name-error"></p>
     <label for="email">Email</label>
-    <input required id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+    <input required id="email" name="email" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" aria-describedby="email-error">
     <p class="error" id="email-error"></p>
     <label for="subject">Subject</label>
-    <input required id="subject" name="subject" maxlength="150" aria-describedby="subject-error">
+    <input required id="subject" name="subject" minlength="2" maxlength="150" aria-describedby="subject-error">
     <p class="error" id="subject-error"></p>
     <label for="message">Message</label>
-    <textarea required id="message" name="message" rows="6" maxlength="3000" aria-describedby="message-error"></textarea>
+    <textarea required id="message" name="message" rows="6" minlength="8" maxlength="3000" aria-describedby="message-error"></textarea>
     <p class="error" id="message-error"></p>
-    <p>I’ll use your email to confirm receipt and reply to your inquiry. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
-    <div id="challenge" data-sitekey="{{sitekey}}"></div>
-    <button class="action" type="submit">Send message →</button>
-    <p id="feedback" role="status" tabindex="-1"></p>
+    <p>I’ll use your email to reply to your inquiry. Please leave out sensitive information. <a href="/privacy.html">Privacy policy</a></p>
+    <div id="challenge">
+      <p>Verification shares browser and network information with Cloudflare Turnstile.</p>
+      <button type="button" id="verify" disabled>Load Cloudflare verification</button>
+      <div id="widget"></div>
+    </div>
+    <button class="action" type="submit" disabled>Send message →</button>
+    <p id="feedback" role="status" aria-atomic="true" tabindex="-1"></p>
   </form>
 </div>

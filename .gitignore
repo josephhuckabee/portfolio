@@ -5,3 +5,8 @@ _site/
 .env.*
 .DS_Store
 node_modules/
+.vercel/
+*.pem
+*.key
+.dev.vars
+.dev.vars.*

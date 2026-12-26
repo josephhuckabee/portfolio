@@ -14,3 +14,6 @@ tests/
 /case-studies/
 /art-direction/
 /*.html
+.dev.vars*
+*.pem
+*.key
