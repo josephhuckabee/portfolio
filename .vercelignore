@@ -17,3 +17,7 @@ tests/
 .dev.vars*
 *.pem
 *.key
+.github/
+ops/
+*.har
+*.log

@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const projects=require('../projects'),{validate,deployable}=require('../scripts/catalog'),{page}=require('../scripts/render');
 const origin=require('../scripts/site-origin');
+assert.equal(origin,'https://www.josephhuckabee.com');
 const read=file=>fs.readFileSync('_site/'+file,'utf8');
 assert(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -27,7 +28,7 @@ for(const file of files){
  }
  assert(!/ download[ =>]|<iframe|authorNotes|apiKey|https:\/\/fonts\.|To complete —/.test(src));
  for(const [,url] of src.matchAll(/(?:href|src)="([^"]+)"/g)){
-   if(url.startsWith('https://'))continue;
+   if(url.startsWith('https://')||url==='mailto:info@josephhuckabee.com')continue;
    const target=url.split(/[?#]/)[0];
    if(!target)continue;
    assert(files.includes(target==='/'?'index.html':target.slice(1)),file+' '+target);

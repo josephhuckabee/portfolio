@@ -34,7 +34,7 @@ function build(){
    if(!redirect.source.endsWith('.html')||redirect.source.endsWith('index.html'))continue;
    const dest=redirect.destination;
    if(!/^\/(work\.html\?category=(product-design|art-direction)|privacy\.html|)$/.test(dest))throw Error('Unexpected redirect');
-   files.set(redirect.source.slice(1),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${dest}"><title>Page moved | Joseph Huckabee</title><a href="${dest}">Continue to Joseph Huckabee’s portfolio</a></html>`);
+   files.set(redirect.source.slice(1),`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${dest}"><title>Page moved | Joseph Huckabee</title></head><body><main><a href="${dest}">Continue to Joseph Huckabee’s portfolio</a></main></body></html>`);
  }
  files.set('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join('\n')+'\n</urlset>\n');
  // Start empty so a change of visibility also withdraws stale routes and assets.

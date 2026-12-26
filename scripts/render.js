@@ -20,7 +20,7 @@ function image(id,alt,size,priority=false,cls=''){
 function portrait(id){
  const stacked=id==='index'?'37.99rem':'47.99rem';
  const desktop=id==='about'?'(min-width:64rem) min(33vw,29rem), ':'';
- return image('joseph-huckabee','Portrait of Joseph Huckabee',`${desktop}(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
+ return image('joseph-huckabee','Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall',`${desktop}(max-width:${stacked}) min(68vw,19rem), min(30vw,26rem)`,true,'portrait');
 }
 function cards(items){
  return items.map((p,i)=>`<a class="project" id="${p.slug}" href="${pathFor(p)}" data-categories="${p.categories.join(' ')}">
@@ -38,15 +38,15 @@ function metrics(p){
  return '<section class="metrics" aria-label="Evidence">'+p.metrics.map(m=>`<div><h2>${e(m.kind)}</h2><strong>${m.baseline?e(m.baseline)+' → ':''}${e(m.value)}</strong><p>${e(m.label)}</p><small>${e(m.period)} · ${e(m.source)} · ${e(m.method)}</small></div>`).join('')+'</section>';
 }
 function motionButton(file){
- return file?'<button hidden data-motion="'+asset(file)+'">Play animation</button>':'';
+ return file?'<button type="button" hidden data-motion="'+asset(file)+'">Play animation</button>':'';
 }
 function gallery(p){
  const picker=p.type==='gallery';
  const pieces=[...(p.pieces||[]),...(p.gallery||[])].filter(q=>picker||q.image!==p.hero);
- const tabs=picker?`<div role="group" aria-label="Choose a logo" class="chooser" hidden>${pieces.map((q,i)=>`<button aria-controls="piece-${i}" aria-pressed="${!i}">${e(q.title)}</button>`).join('')}</div>`:'';
+ const tabs=picker?`<div role="group" aria-label="Choose a logo" class="chooser" hidden>${pieces.map((q,i)=>`<button type="button" aria-controls="piece-${i}" aria-pressed="${!i}">${e(q.title)}</button>`).join('')}</div>`:'';
  const art=pieces.map((q,i)=>{
    const picture=q.image?image(q.image,q.alt,'(min-width:1440px) 1200px, 94vw'):'';
-   const zoom=picture&&p.type!=='study'?`<button class="enlarge" hidden aria-haspopup="dialog">Enlarge <span class="sr">${e(q.title||q.alt)}</span> +</button>`:'';
+   const zoom=picture&&p.type!=='study'?`<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge <span class="sr">${e(q.title||q.alt)}</span> +</button>`:'';
    const motion=motionButton(q.motion);
    return `<figure id="piece-${i}" class="piece ${q.layout||'landscape'}">${picture}<figcaption>${q.title?'<h2>'+e(q.title)+'</h2>':''}${q.caption?'<p>'+e(q.caption)+'</p>':''}${zoom}${motion}</figcaption></figure>`;
  }).join('\n');
@@ -60,7 +60,7 @@ function detail(p,items){
  const back='<a class="back" href="/work.html" data-back>← Back to Work</a>';
  const actions=link('View Live Site',p.live)+link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
  const hero=image(p.hero,p.alt,'(min-width:1650px) 1500px, 94vw',true,'hero');
- const zoom=!study?'<button class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
+ const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
    back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">© Joseph Huckabee</span>':'')+'</figure>',
    heading:`<header class="title"><p class="eyebrow">${p.tags.map(e).join(' / ')}</p><h1>${e(p.title)}</h1><p>By Joseph Huckabee</p></header>`,
@@ -75,7 +75,7 @@ function page(id,info,items,p){
  const active=p?'work':id;
  const nav=['index','work','about','contact'].map(k=>`<li><a href="${pageURL(k)}"${active===k?' aria-current="'+(p?'location':'page')+'"':''}>${k==='index'?'Home':k[0].toUpperCase()+k.slice(1)}</a></li>`).join('');
  const share=p?.social||p?.hero||(id==='work'?items[0]?.hero:null)||'joseph-huckabee';
- const alt=p?.socialAlt||p?.alt||(id==='work'?items[0]?.alt:null)||'Portrait of Joseph Huckabee';
+ const alt=p?.socialAlt||p?.alt||(id==='work'?items[0]?.alt:null)||'Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall';
  const photo=origin+asset(share+'-share.jpg');
  const privatePage=id==='404'||id==='resume'||p?.visibility==='unlisted';
  const person={'@type':'Person','@id':origin+'/#joseph',name:'Joseph Huckabee',jobTitle:'Multidisciplinary Designer',homeLocation:{'@type':'City',name:'New York City'},url:origin+'/about.html',knowsAbout:['Product Design','User Experience','Art Direction','Human-Computer Interaction']};
@@ -102,7 +102,7 @@ function page(id,info,items,p){
  let main;
  if(p)main=detail(p,items);
  else if(id==='resume')main=template('resume',{linkedin});
- else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>Updated December ${id==='privacy'?25:24}, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Contact Joseph Huckabee</a> or message me on ${linkedin}.</p></article>`;
+ else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 25, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p>Email <a href="mailto:info@josephhuckabee.com">info@josephhuckabee.com</a>, use the <a href="/contact.html">contact form</a> or message me on ${linkedin}.</p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
  else main=template(id==='index'?'home':id,{portrait:portrait(id),linkedin,github,resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',cards:id==='work'?cards(items):'',count:items.length+(items.length===1?' project':' projects'),empty:items.length?'hidden':''});
  const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;

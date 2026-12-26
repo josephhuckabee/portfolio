@@ -1,2 +1,2 @@
 'use strict';
-module.exports = 'https://josephhuckabee.com';
+module.exports = 'https://www.josephhuckabee.com';

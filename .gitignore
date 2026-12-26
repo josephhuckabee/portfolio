@@ -10,3 +10,21 @@ node_modules/
 *.key
 .dev.vars
 .dev.vars.*
+
+# New source artwork, research and local review notes stay out of public Git.
+/images/
+/internal/
+/case-studies/content/
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+*.psd
+*.ai
+*.fig
+*.sketch
+*.heic
+*.tiff
+*.har
+*.log
+*.env

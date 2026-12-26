@@ -73,12 +73,14 @@ routes.push('/missing/path');
    assert.deepEqual(await page.locator('.mast a').allTextContents(),['Home','Work','About','Contact']);
    const broken=await page.evaluate(async()=>{
      const errors=[];
-     for(const a of document.links)if(a.origin!==location.origin&&(!a.rel.includes('noopener')||!a.rel.includes('noreferrer')||a.target!=='_blank'))errors.push(a.href);
+     for(const a of document.links)if(a.href!=='mailto:info@josephhuckabee.com'&&a.origin!==location.origin&&(!a.rel.includes('noopener')||!a.rel.includes('noreferrer')||a.target!=='_blank'))errors.push(a.href);
      await Promise.all(Array.from(document.images).filter(im=>im.src).map(async im=>{im.loading='eager';try{await im.decode()}catch{errors.push(im.src)}}));
      if(document.querySelector('.unavailable'))errors.push('image fallback');
      return errors;
    });
    if(broken.length)problems.push([route,broken]);
+   if(['/contact.html','/accessibility.html','/privacy.html'].includes(route))
+     assert(await page.locator('a[href="mailto:info@josephhuckabee.com"]').isVisible());
    if(!await page.evaluate(()=>!!window.axe))await page.evaluate(fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'));
    for(const width of widths){
     await viewport(width,width===320?568:900);
@@ -133,6 +135,7 @@ routes.push('/missing/path');
    assert.equal(new URL(page.url()).pathname,'/art-direction/'+slug+'.html');
    await page.locator('.cover .enlarge').click();assert(await page.locator('dialog').isVisible());
    await page.keyboard.press('Escape');assert(!await page.locator('dialog').isVisible());
+   await page.waitForFunction(()=>document.activeElement.matches('.cover .enlarge'));
    if(slug==='dusk-til-dawn'){
      await page.locator('[data-motion]').click();await page.locator('.animation').evaluate(el=>el.decode());
      await page.locator('[data-motion]').click();assert(await page.locator('.hero').isVisible());
@@ -156,6 +159,10 @@ routes.push('/missing/path');
  await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('unavailable'));
  assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
  assert(await page.locator('#contact-fallback a').isVisible());
+ await page.route('**/api/contact',r=>r.fulfill({status:429,contentType:'text/html',body:'Rate limited'}),{times:1});
+ await send.press('Enter');
+ await page.getByText(/Too many attempts/).waitFor();
+ assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
  let attempts=0,loads=0,starts=0;
  await page.route('**/api/contact',r=>{
    const request=r.request();

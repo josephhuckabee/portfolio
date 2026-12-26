@@ -1,0 +1,36 @@
+name: Portfolio checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and verify routes, metadata, policy and contact handler
+        run: |
+          node scripts/build-case-studies.js
+          node tests/check.cjs
+          node tests/firewall.cjs
+          node tests/contact.cjs
+      - name: Install isolated QA tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-fund --no-audit playwright-core@1.66.1 axe-core@4.14.1 html-validate@11.30.0 jsdom@31.3.0 @guidepup/virtual-screen-reader@0.33.0
+          echo "NODE_PATH=$RUNNER_TEMP/qa/node_modules" >> "$GITHUB_ENV"
+      - name: Validate markup and test accessibility and interactions in Chrome
+        env:
+          REPORT_DIR: ${{ runner.temp }}
+        run: |
+          "$NODE_PATH/.bin/html-validate" "_site/**/*.html"
+          node tests/screen-reader.cjs
+          node scripts/preview.js &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://localhost:3000/ -o /dev/null
+          node tests/browser.cjs

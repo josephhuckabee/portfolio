@@ -4,6 +4,7 @@ const buttons=Array.from(filters.querySelectorAll('button'));
 const cards=document.querySelectorAll('#projects .project');
 const counter=document.querySelector('#count');
 const empty=document.querySelector('#empty');
+const activeFilter=()=>buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter;
 function selectCategory(){
  const requested=new URLSearchParams(location.search).get('category');
  const chosen=buttons.find(b=>b.dataset.filter===requested)||buttons[0];
@@ -34,7 +35,7 @@ window.addEventListener('popstate',selectCategory);
 document.querySelector('#projects').addEventListener('click',event=>{
  const item=event.target.closest('.project');
  if(!item)return;
- try{sessionStorage.setItem('workPosition',JSON.stringify({key:location.search,id:item.id,y:scrollY,w:innerWidth}))}catch{}
+ try{sessionStorage.setItem('workPosition',JSON.stringify({key:activeFilter(),id:item.id,y:scrollY,w:innerWidth}))}catch{}
 });
 window.addEventListener('pageshow',()=>{
  selectCategory();
@@ -43,7 +44,7 @@ window.addEventListener('pageshow',()=>{
    sessionStorage.removeItem('returnWork');
    if(!back)return;
    const last=JSON.parse(sessionStorage.getItem('workPosition'));
-   if(last?.key!==location.search)return;
+   if(last?.key!==activeFilter())return;
    const item=document.getElementById(last.id);
    if(!item||item.hidden)return;
    item.focus({preventScroll:true});

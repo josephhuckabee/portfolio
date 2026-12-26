@@ -13,7 +13,7 @@ module.exports = [
       "Information architecture",
       "Accessibility"
     ],
-    "alt": "The museum’s blue Victorian home beside visitor and support links on the homepage.",
+    "alt": "Blue Victorian house on the left. On the right, Historical Glass Museum, Redlands, California, with “Plan your visit” and “Support the Museum”.",
     "live": "https://historicalglassmuseum.com/",
     "github": "https://github.com/josephhuckabee/historic_glass_museum_foundation",
     "id": "historical-glass-museum",
@@ -76,7 +76,7 @@ module.exports = [
       "Responsive design",
       "Photography"
     ],
-    "alt": "A full-width gallery of three hair color portraits with links to the portfolio and contact page.",
+    "alt": "Three portraits show blonde curls, short pink hair with bows and yellow hair. The homepage offers “Contact” and “View Portfolio”.",
     "live": "https://josephhuckabee.github.io/josephhuckabeehair/",
     "github": "https://github.com/josephhuckabee/josephhuckabeehair",
     "id": "hair-color-portfolio",
@@ -113,7 +113,7 @@ module.exports = [
       "Visual storytelling"
     ],
     "description": "Pet Places is a pet-service pricing concept. Its identity pairs a warm portrait with a plain-language promise to make service costs easier to understand.",
-    "alt": "Pet Places identity board with a dog portrait, color palette, and typography samples.",
+    "alt": "Pet Places brand board with a close-up dog portrait and a promise of transparent pricing for pet services. The palette and type system are described below.",
     "pieces": [
       {
         "title": "Pet Places",
@@ -123,7 +123,7 @@ module.exports = [
       },
       {
         "title": "Color palette",
-        "caption": "Peach lettering stands out against charcoal. A pale background gives the type samples and photography room."
+        "caption": "The four swatches show peach, charcoal, pale cream and green. A pale ground separates the type samples from the dog portrait."
       },
       {
         "title": "Typography",
@@ -154,7 +154,7 @@ module.exports = [
       "Editorial design",
       "Interaction design"
     ],
-    "alt": "The Sirius homepage with a star field, astronomy navigation, and a central introduction.",
+    "alt": "Sirius homepage with astronomy navigation above “Look up, think bigger” against a star field.",
     "live": "https://sirius2-0.vercel.app",
     "github": "https://github.com/josephhuckabee/sirius2.0",
     "id": "sirius",
@@ -174,7 +174,7 @@ module.exports = [
     "gallery": [
       {
         "image": "sirius-identity",
-        "alt": "Sirius wordmark against a dark background.",
+        "alt": "Sirius wordmark with “Exploration into space history” on a dark background.",
         "caption": "The Sirius identity carries the night sky theme into the reading experience."
       }
     ]
@@ -216,7 +216,7 @@ module.exports = [
       "Information architecture",
       "Responsive design"
     ],
-    "alt": "The Anthropos housing advocacy homepage with a yellow headline and black-and-white photography.",
+    "alt": "“Anthropos means human.” Yellow text states that tens of thousands of New Yorkers are without stable housing. A black-and-white street portrait shows a handwritten sign.",
     "live": "https://splendid-seahorse-722b05.netlify.app",
     "github": "https://github.com/josephhuckabee/HousingIsARight",
     "id": "anthropos",
@@ -235,7 +235,7 @@ module.exports = [
     "gallery": [
       {
         "image": "anthropos-identity",
-        "alt": "Anthropos logo on a charcoal field.",
+        "alt": "Anthropos wordmark on black with a face in profile in place of the first o.",
         "caption": "The campaign identity uses strong contrast alongside documentary photography."
       }
     ]
@@ -287,6 +287,6 @@ module.exports = [
     "concept": "Concentric yellow circles radiate out from the first letter. The bold lowercase name sits above a lighter tagline that extends past the wordmark.",
     "thumbnail": "xplor-mark",
     "hero": "xplor-mark",
-    "alt": "Xplor wordmark with concentric yellow circles around the X and the line “making art more social”."
+    "alt": "Lowercase “xplor.” wordmark with concentric yellow circles around the x and the line “making art more social”."
   }
 ];

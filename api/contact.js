@@ -2,8 +2,8 @@
 const {randomBytes,createHmac,timingSafeEqual}=require('node:crypto');
 const {isIP}=require('node:net');
 const {limit,readFields,validate,mailbox}=require('../scripts/contact-validation');
-const apex=new URL(require('../scripts/site-origin')).hostname;
-const hostname='www.'+apex;
+const hostname=new URL(require('../scripts/site-origin')).hostname;
+const apex=hostname.replace(/^www\./,'');
 const recipient='info@'+apex;
 const ttl=600000;
 const entries=new Map();
@@ -90,7 +90,7 @@ module.exports=async function contact(req,res){
    if(status===405)res.setHeader('Allow','POST');
    if((req.headers.accept||'').includes('text/html')){
      res.setHeader('Content-Type','text/html; charset=utf-8');
-     return res.end(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Joseph Huckabee</title><link rel="stylesheet" href="/style.css"><main class="policy"><h1>Contact</h1><p>${messages[status]}</p><p><a href="/contact.html">Back to Contact</a> · <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer">LinkedIn</a></p></main></html>`);
+     return res.end(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Joseph Huckabee</title><link rel="stylesheet" href="/style.css"></head><body><main class="policy"><h1>Contact</h1><p>${messages[status]}</p><p><a href="/contact.html">Back to Contact</a> · <a href="https://www.linkedin.com/in/josephhuckabee" rel="noopener noreferrer">LinkedIn</a></p></main></body></html>`);
    }
    res.setHeader('Content-Type','application/json; charset=utf-8');
    return res.end(JSON.stringify({ok:status===200,message:messages[status],...extra}));

@@ -48,7 +48,14 @@ if(logoButtons.length){
    });
  });
 }
-if(typeof viewer.showModal==='function'){
+if(typeof viewer?.showModal==='function'){
+ let opener;
+ const status=viewer.querySelector('[role=status]');
+ viewer.addEventListener('close',()=>{
+   viewer.querySelector('img')?.remove();
+   status.textContent='';
+   opener?.focus();
+ });
  for(const btn of document.querySelectorAll('.enlarge')){
    btn.hidden=false;
    const pic=btn.closest('figure').querySelector('picture');
@@ -58,9 +65,16 @@ if(typeof viewer.showModal==='function'){
      stopMotion();
      const img=pic.querySelector('img');
      if(!img)return;
-     const large=viewer.querySelector('img');
-     large.src=img.src;
+     opener=btn;
+     const large=new Image();
      large.alt=img.alt;
+     large.onerror=()=>{
+       if(!large.isConnected)return;
+       large.remove();
+       status.textContent='Enlarged image unavailable. '+img.alt;
+     };
+     viewer.append(large);
+     large.src=img.src;
      viewer.showModal();
    });
  }

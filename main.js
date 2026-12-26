@@ -37,6 +37,9 @@ document.addEventListener('keydown',event=>{
     menuButton.focus();
   }
 });
+document.addEventListener('focusin',event=>{
+  if(small.matches&&!navigation.hidden&&!menuButton.parentElement.contains(event.target))menu(false);
+});
 document.addEventListener('click',event=>{
   if(!menuButton.parentElement.contains(event.target))menu(false);
 });
@@ -61,6 +64,8 @@ for(const img of document.querySelectorAll('picture img')){
       message.className='unavailable';
       message.textContent='Image unavailable. '+img.alt;
       pic.replaceChildren(message);
+      pic.classList.remove('zoom');
+      for(const control of pic.closest('figure')?.querySelectorAll('.enlarge,[data-motion]')||[])control.hidden=true;
     }
   }
   img.addEventListener('error',failed);

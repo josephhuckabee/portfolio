@@ -5,6 +5,7 @@ User-agent: bingbot
 Allow: /
 Disallow: /api/
 
+User-agent: CCBot
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
@@ -14,4 +15,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://josephhuckabee.com/sitemap.xml
+Sitemap: https://www.josephhuckabee.com/sitemap.xml

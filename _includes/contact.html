@@ -2,19 +2,19 @@
   <div><p class="eyebrow">Contact / New York City</p>
     <h1>Get in touch</h1>
     <p>For product design, research, art direction, or editorial collaborations, tell me a little about your project.</p>
-    <p>You can also reach me on {{linkedin}}.</p>
+    <p>You can also reach me by <a href="mailto:info@josephhuckabee.com">email</a> or on {{linkedin}}.</p>
   </div>
   <form id="contact" aria-label="Contact Joseph Huckabee" action="/api/contact" method="post">
-    <p>All fields are required.</p>
-    <div hidden><label>Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <p>All fields are required. Use plain text. Enter 2–150 characters for the subject and 8–3,000 for the message.</p>
+    <div hidden><label>Leave this blank<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
     <label for="name">Name</label>
-    <input required id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
+    <input type="text" required id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
     <p class="error" id="name-error"></p>
     <label for="email">Email</label>
     <input required id="email" name="email" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" aria-describedby="email-error">
     <p class="error" id="email-error"></p>
     <label for="subject">Subject</label>
-    <input required id="subject" name="subject" minlength="2" maxlength="150" aria-describedby="subject-error">
+    <input type="text" required id="subject" name="subject" minlength="2" maxlength="150" aria-describedby="subject-error">
     <p class="error" id="subject-error"></p>
     <label for="message">Message</label>
     <textarea required id="message" name="message" rows="6" minlength="8" maxlength="3000" aria-describedby="message-error"></textarea>

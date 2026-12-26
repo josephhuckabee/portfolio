@@ -35,6 +35,8 @@ async function request(intent,body){
      method:'POST',headers:{Accept:'application/json','X-Contact-Intent':intent},
      body,signal:controller.signal,redirect:'error',credentials:'omit'
    });
+   // The edge may return an HTML rate limit response before the handler runs.
+   if(response.status===429)return {ok:false,message:'Too many attempts. Please wait ten minutes or use the alternative contact options.'};
    const data=await response.json();
    if(!response.ok&&data.ok!==false)throw Error();
    return data;
