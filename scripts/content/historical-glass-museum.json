@@ -18,16 +18,28 @@
     },
     {
       "title": "Design strategy",
-      "description": "The blue siding and white trim of the Victorian house in Redlands inspired the palette. I paired Libre Baskerville headings with 18px system text and kept the same spacing and button positions in both modes.",
+      "description": "Seniors make up most of the museum’s audience. I chose 18px sans serif text to make details like opening hours easier to read at the default zoom level. In the homepage introduction, I used a line height of 1.6 to help readers keep their place.\nI made the “Plan Your Visit” and “Support the Museum” buttons at least 48px tall so they’re easy to tap. A 12px gap helps prevent accidental taps on the neighboring button.\nThe house’s blue siding and white trim inspired the palette. I kept the blue visit button and Libre Baskerville headings consistent across both modes.",
       "screens": [
         {
           "image": "museum-type-light",
           "title": "Light mode",
+          "palette": {
+            "Header": "#527A96",
+            "Page": "#F8F7F4",
+            "Body text": "#092B42",
+            "Visit button": "#8DCBEA"
+          },
           "alt": "Dark serif heading and sans serif introduction on warm ivory, with separate buttons for visiting and supporting the museum."
         },
         {
           "image": "museum-type-dark",
           "title": "Dark mode",
+          "palette": {
+            "Header": "#527A96",
+            "Page": "#18191B",
+            "Body text": "#D5D5D5",
+            "Visit button": "#8DCBEA"
+          },
           "alt": "The same introduction in ivory on graphite, with a blue Plan Your Visit button and an outlined Support the Museum button."
         }
       ]

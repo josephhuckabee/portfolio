@@ -451,18 +451,21 @@ body:has(dialog[open]) { overflow: hidden }
 .museum .screens { gap: calc(var(--gap) * .65) }
 .museum .phone { max-width: 65rem; width: 100%; justify-self: center; justify-content: space-between }
 .museum .phone figure { width: min(100%,19rem); justify-self: center }
-.museum .specimen figure { width: min(100%,32rem); justify-self: center }
+.museum .specimen { grid-template-columns: repeat(2,minmax(0,32rem)); justify-content: center }
 .museum-palette {
   display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .75rem;
+  margin-top: .75rem;
   list-style: none;
   padding: 0;
   font-size: var(--small);
-  border: var(--rule);
 }
-.museum-palette li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25em .75em; padding: 1.2em }
-.museum-palette li:first-child { background: #527a96; color: white }
-.museum-palette li:nth-child(2) { background: #f8f7f4; color: #18191b }
-.museum-palette li:last-child { background: #18191b; color: #f8f7f4 }
+.museum-palette svg { display: block; outline: var(--rule); outline-offset: -1px; margin-bottom: .5rem }
+.museum-palette span { display: block; color: var(--muted) }
+@media (max-width: 420px), (min-width: 768px) and (max-width: 940px) {
+  .museum-palette { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
 .museum-history { grid-column: 1/-1; max-width: 60ch; margin-top: 1.5rem }
 .museum-results {
   grid-column: 1/-1;
@@ -484,9 +487,6 @@ body:has(dialog[open]) { overflow: hidden }
 @media (min-width: 768px) {
   .museum .title h1 { font-size: min(8.3vw,7.25rem) }
   .museum .byline .lead { font-size: min(2.45vw,2rem) }
-  .museum .specimen { grid-template-columns: repeat(3,minmax(0,1fr)) }
-  .museum-palette { aspect-ratio: 510/372; width: 100% }
-  .museum-palette li { padding: .75em 1em }
   .museum-history { grid-column: 2 }
   .museum-results { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: calc(var(--gap) * .65) }
   .museum-results dd { font-size: min(5.9cqi,5rem) }
@@ -495,8 +495,8 @@ body:has(dialog[open]) { overflow: hidden }
   .museum .byline { margin-top: .9rem }
   .museum .project-copy dl { margin-top: .5rem }
   .museum .project-copy dl>div:first-child { padding-top: .85em; border-top: var(--rule) }
-  .museum .screens,.museum .specimen { grid-template-columns: minmax(0,1fr) }
-  .museum-palette { width: min(100%,32rem); justify-self: center }
+  .museum .screens { grid-template-columns: minmax(0,1fr) }
+  .museum .specimen { grid-template-columns: minmax(0,32rem); row-gap: 2.5rem }
 }
 
 /* A narrow reading measure can also result from increased default text size. */

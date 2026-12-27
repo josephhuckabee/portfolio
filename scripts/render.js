@@ -143,28 +143,28 @@ function screenshots(p){
 }
 function museumStudy(p,back,pager){
  const [challenge,strategy,access,archive,history]=p.screenGroups;
- const row=(group,layout='tablet',extra='')=>{
+ const specimen=(screen,size)=>{
+   const swatches=Object.entries(screen.palette).map(([role,hex])=>
+     `<li><svg aria-hidden="true" width="100%" height="48"><rect width="100%" height="100%" fill="${e(hex)}"/></svg>${e(role)}<span>${e(hex)}</span></li>`);
+   return `<div>${screenFigure(screen,size)}<ul class="museum-palette" aria-label="${e(screen.title)} colors">${swatches.join('')}</ul></div>`;
+ };
+ const row=(group,layout='tablet')=>{
    const size=layout==='phone'?'(min-width:768px) min(27vw,19rem), min(85vw,19rem)':
-     layout==='specimen'?'(min-width:768px) min(29vw,26rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
-   return `<div class="screens ${layout}">${group.screens.map(s=>screenFigure(s,size)).join('\n')}${extra}</div>`;
+     layout==='specimen'?'(min-width:768px) min(45vw,32rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
+   return `<div class="screens ${layout}">${group.screens.map(s=>s.palette?specimen(s,size):screenFigure(s,size)).join('\n')}</div>`;
  };
  const chapter=(n,group,visuals,more='')=>`<section class="screen-group">
     <h2><span class="folio">0${n}</span>${e(group.title)}</h2>
-    <div class="screen-copy"><p>${e(group.description)}</p>${more}</div>
+    <div class="screen-copy">${paragraphs(group.description)}${more}</div>
     ${visuals}
   </section>`;
- const palette=`<ul class="museum-palette" aria-label="Museum colors">
-   <li>Denim blue <span>#527A96</span></li>
-   <li>Warm ivory <span>#F8F7F4</span></li>
-   <li>Graphite <span>#18191B</span></li>
- </ul>`;
  return template('museum',{
    back,pager,title:e(p.title),discipline:e(discipline(p)),year:e(p.year),
    introduction:e(p.introduction),preview:link('View live preview',p.live),
    hero:image(p.hero,p.alt,'min(92vw,80rem)',true,'hero'),zoom:enlarge('Redesigned desktop homepage'),
    problem:e(p.problem),approach:e(p.approach),facts:facts({...p,year:null}),
    challenge:chapter(2,challenge,row(challenge)),
-   strategy:chapter(3,strategy,row(strategy,'specimen',palette)),
+   strategy:chapter(3,strategy,row(strategy,'specimen')),
    access:chapter(4,access,row(access,'phone'),paragraphs(p.solution)),
    preservation:chapter(5,archive,row(archive)+`<p class="museum-history">${e(history.description)}</p>`+row(history)),
    results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
