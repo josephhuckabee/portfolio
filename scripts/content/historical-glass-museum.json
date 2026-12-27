@@ -6,35 +6,35 @@
       "blocks": [
         {
           "type": "text",
-          "text": "01 — Overview"
+          "text": "01 — Background"
         },
         {
           "type": "text",
-          "text": "The Historical Glass Museum is a nonprofit cultural institution in Redlands, California, dedicated to preserving and exhibiting American glass."
+          "text": "The Historical Glass Museum is a nonprofit institution in Redlands, California, dedicated to preserving American glass."
         },
         {
           "type": "text",
-          "text": "After encountering usability barriers while attempting to donate through its website on my phone, I independently proposed a redesign. I subsequently joined the museum's board of directors and assumed ongoing responsibility for its digital experience."
+          "text": "After experiencing difficulty making a donation through its mobile website, I proposed a redesign and subsequently joined the museum's board of directors."
         },
         {
           "type": "text",
-          "text": "Beginning in March 2026, I led the redesign, development, and deployment of a responsive website with a zero-dollar development budget. The initial release launched in October 2026."
+          "text": "I led the redesign, development, and deployment between March and October 2026 with no development budget."
         },
         {
           "type": "text",
-          "text": "02 — The Challenge"
+          "text": "02 — Problem"
         },
         {
           "type": "text",
-          "text": "The museum's legacy website dated back to 1999. Its fixed-width layout, dense content, outdated navigation, and disruptive document browsing made essential information difficult to access, particularly on mobile devices."
+          "text": "The museum's website dated back to 1999. Fixed-width layouts, outdated navigation, and fragmented document browsing made information difficult to access."
         },
         {
           "type": "text",
-          "text": "According to the board, the museum's membership primarily consists of adults aged 80 and older. Modernization needed to improve usability without sacrificing familiarity or institutional identity."
+          "text": "According to the board, the museum's membership primarily consists of adults aged 80 and older."
         },
         {
           "type": "text",
-          "text": "How might we modernize a historic museum's digital presence while enabling its established community to independently access information and essential services?"
+          "text": "The challenge was to modernize the experience without compromising familiarity, accessibility, or institutional identity."
         },
         {
           "type": "text",
@@ -42,23 +42,19 @@
         },
         {
           "type": "text",
-          "text": "Research combined firsthand evaluation of the legacy website, stakeholder discussions, membership demographics, and comparative analysis of glass museum websites across the United States."
+          "text": "Research included stakeholder discussions, an evaluation of the existing website, membership demographics, and comparative analysis of American glass museum websites."
         },
         {
           "type": "text",
-          "text": "The board identified newsletters, announcements, and gift shop information as priorities. Because existing members primarily communicate through Facebook, I positioned the website as a complementary institutional resource rather than a replacement for established communication channels."
+          "text": "The museum was the only institution in the competitive sample with a nonresponsive website."
         },
         {
           "type": "text",
-          "text": "Within the competitive sample reviewed, the Historical Glass Museum was the only website observed to lack responsive design."
+          "text": "Stakeholder discussions identified newsletters, announcements, visitor information, and gift shop visibility as priorities."
         },
         {
           "type": "text",
-          "text": "The audience informed decisions around readable typography, familiar navigation, clear hierarchy, larger interactive elements, and predictable interactions. These requirements were informed by stakeholder discovery and inclusive design considerations rather than formal usability testing."
-        },
-        {
-          "type": "text",
-          "text": "A volunteer-led organization, limited technical resources, and a zero-dollar development budget required a lightweight, maintainable solution."
+          "text": "These findings informed a strategy centered on readability, predictable navigation, and straightforward access to essential information."
         },
         {
           "type": "text",
@@ -66,131 +62,91 @@
         },
         {
           "type": "text",
-          "text": "I reorganized the information architecture around practical visitor needs, prioritizing opening hours, location, announcements, and contact information while preserving access to historical resources."
+          "text": "I reorganized the information architecture around four primary user journeys: planning a visit, becoming a member, making a donation, and accessing historical publications."
         },
         {
           "type": "text",
-          "text": "The experience supports four essential user journeys:"
+          "text": "Existing membership and donation processes were retained to minimize administrative complexity."
         },
         {
           "type": "text",
-          "text": "Visit planning — Homepage → Visitor information → Hours and directions."
+          "text": "The website was positioned as a resource supporting the physical museum rather than replacing established communication channels."
         },
         {
           "type": "text",
-          "text": "Membership — Membership information → Printable application → Submission by mail."
+          "text": "05 — Design & Development"
         },
         {
           "type": "text",
-          "text": "Donations — Support the museum → Existing Donorbox payment platform."
+          "text": "The visual identity preserves the museum's original logo and signature blue, complemented by red and yellow accents inspired by Americana."
         },
         {
           "type": "text",
-          "text": "Historical resources — Newsletter archive → Select and view publication."
+          "text": "The redesign introduced responsive layouts, clearer navigation, improved typography, a dedicated gallery, and an integrated newsletter viewer."
         },
         {
           "type": "text",
-          "text": "I retained established membership and donation processes to minimize administrative complexity. The gift shop remains informational rather than introducing e-commerce."
+          "text": "Inclusive design considerations informed text readability, interactive element sizing, semantic structure, and keyboard accessibility."
         },
         {
           "type": "text",
-          "text": "The product's purpose is to support the physical museum, not transform it into a digital-first institution."
+          "text": "I developed and deployed the website using HTML, CSS, JavaScript, and AI-assisted development tools, retaining ownership of the design and product decisions."
         },
         {
           "type": "text",
-          "text": "05 — Design & Implementation"
+          "text": "06 — Outcomes"
         },
         {
           "type": "text",
-          "text": "The visual direction preserves the museum's original logo and signature blue, introducing complementary red and yellow accents inspired by its Americana identity."
+          "text": "The board approved the redesigned website, which launched in October 2026."
         },
         {
           "type": "text",
-          "text": "Typography, spacing, hierarchy, and recognizable interface patterns were selected to balance institutional character with readability. Existing museum photography was preserved, optimized, and consolidated into a dedicated gallery."
+          "text": "Preliminary server-log analysis in December provided an initial post-launch baseline:"
         },
         {
           "type": "text",
-          "text": "The redesign replaced fixed-width layouts with responsive interfaces and introduced an integrated newsletter viewer to reduce disruptive navigation between browser windows."
+          "text": "Development budget: $0."
         },
         {
           "type": "text",
-          "text": "Accessibility considerations included semantic HTML, descriptive alternative text, keyboard navigation, visible focus indicators, and more prominent interactive elements."
+          "text": "Successful filtered page requests: 357."
         },
         {
           "type": "text",
-          "text": "I followed an implementation-led design process, evaluating and refining the interface directly in the browser. The website uses HTML, CSS, and JavaScript with minimal dependencies."
+          "text": "Mobile and tablet request share: 18.8%."
         },
         {
           "type": "text",
-          "text": "AI-assisted development supported implementation and debugging, while I retained ownership of product requirements, visual direction, design decisions, and deployment."
+          "text": "Distinct historical newsletter PDFs requested: 32."
         },
         {
           "type": "text",
-          "text": "06 — Launch & Outcomes"
+          "text": "HTTP 404 responses identified: 299."
         },
         {
           "type": "text",
-          "text": "The redesigned website received board approval and launched in October 2026. Stakeholder feedback was positive, with subsequent maintenance primarily focused on announcements and routine content updates."
+          "text": "The data reinforced the importance of visitor information and historical resources while identifying opportunities for technical improvements."
         },
         {
           "type": "text",
-          "text": "A preliminary analysis of December 2026 server logs established a baseline for future improvements."
+          "text": "These figures represent three partial days of server activity, not unique visitors or conversions. No comparable pre-launch baseline is available."
         },
         {
           "type": "text",
-          "text": "$0 — Development budget."
+          "text": "07 — Next Steps"
         },
         {
           "type": "text",
-          "text": "357 — Filtered successful page requests."
+          "text": "Version 2 focuses on simplifying navigation, refining visual hierarchy, improving component consistency, and resolving technical issues."
         },
         {
           "type": "text",
-          "text": "18.8% — Mobile and tablet share of filtered page requests."
+          "text": "A structured WCAG 2.2 AA evaluation and representative usability testing are planned to validate accessibility and design decisions."
         },
         {
           "type": "text",
-          "text": "32 — Distinct historical newsletter PDFs requested."
-        },
-        {
-          "type": "text",
-          "text": "61.1% — Share of filtered page requests directed to the homepage."
-        },
-        {
-          "type": "text",
-          "text": "The homepage and contact page accounted for the largest shares of page requests, supporting continued emphasis on practical visitor information. Historical newsletter requests reinforced the importance of preserving archival content."
-        },
-        {
-          "type": "text",
-          "text": "The analysis also identified 299 HTTP 404 responses, including 89 missing favicon responses, providing a starting point for technical remediation."
-        },
-        {
-          "type": "text",
-          "text": "The logs represent three partial days of activity. Requests do not represent unique visitors or completed tasks, and a comparable pre-launch baseline has not been established. These figures are preliminary indicators, not evidence of increased engagement or conversions."
-        },
-        {
-          "type": "text",
-          "text": "07 — Iteration & Accessibility"
-        },
-        {
-          "type": "text",
-          "text": "Following the initial launch, I identified opportunities to improve the visual sophistication of the website without compromising its usability or expanding its scope."
-        },
-        {
-          "type": "text",
-          "text": "Version 2 prioritizes a less cluttered header, clearer navigation, more consistent component proportions, refined typography, stronger visual hierarchy, and improved spacing and alignment."
-        },
-        {
-          "type": "text",
-          "text": "The next iteration also includes a structured evaluation against WCAG 2.2 Level AA, combining automated testing with manual review of contrast, keyboard navigation, focus indicators, text scaling, responsive reflow, forms, and interactive controls."
-        },
-        {
-          "type": "text",
-          "text": "Success will be evaluated through comparable accessibility and performance measurements, resolution of legitimate HTTP errors, preservation of historical resources, and continued stakeholder feedback."
-        },
-        {
-          "type": "text",
-          "text": "Formal WCAG conformance and representative usability testing have not yet been established. Version 2 remains in progress."
+          "text": "Formal accessibility conformance has not yet been established."
         },
         {
           "type": "text",
@@ -198,23 +154,11 @@
         },
         {
           "type": "text",
-          "text": "This project demonstrates the challenges of designing for an established organization with real operational constraints rather than developing a speculative product."
+          "text": "Designing for an established nonprofit required balancing user needs, institutional identity, stakeholder expectations, and limited resources."
         },
         {
           "type": "text",
-          "text": "The initial release prioritized functional modernization. Subsequent evaluation reinforced that technical functionality alone does not guarantee a mature visual experience."
-        },
-        {
-          "type": "text",
-          "text": "Working with a geographically distributed volunteer board required balancing stakeholder communication, institutional identity, accessibility, and technical maintainability."
-        },
-        {
-          "type": "text",
-          "text": "My next priority is to strengthen the visual experience and validate design decisions through more systematic accessibility evaluation and representative user testing."
-        },
-        {
-          "type": "text",
-          "text": "The project remains an ongoing exercise in product ownership, where deployment establishes the foundation for continued evaluation and improvement."
+          "text": "The project reinforced the importance of designing for a specific audience rather than prioritizing visual modernization alone. It remains an ongoing exercise in product ownership and iterative design."
         }
       ]
     }
