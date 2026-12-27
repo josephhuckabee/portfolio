@@ -116,7 +116,8 @@ function detail(p,items){
  const actions=link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
  const fields=discipline(p).toLowerCase().split(' / ');
  const tags=p.tags.filter(tag=>!fields.includes(tag.toLowerCase()));
- const hero=image(p.hero,p.alt,'min(92vw,72rem)',true,'hero');
+ const compact=p.hero==='hair-homepage';
+ const hero=image(p.hero,p.alt,compact?'min(69vw,54rem)':'min(92vw,72rem)',true,compact?'hero compact':'hero');
  const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
    back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">Copyright Joseph Huckabee</span>':'')+'</figure>',

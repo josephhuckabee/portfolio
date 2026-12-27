@@ -15,6 +15,7 @@ const files = {
   'joseph-huckabee': ['images/portrait.jpg',714],
   'historical-glass-museum':['images/web-design/historical-glass-museum.jpg',1600],
   'hair-color-portfolio':['images/web-design/hair-color-portfolio.jpg',1600],
+  'hair-homepage':['images/web-design/hair-homepage.png',1600],
   sirius:['images/web-design/sirius.jpg',1600],
   anthropos:['images/web-design/anthropos.jpg',1600],
   'hair-gallery':['images/web-design/hair-gallery.jpg',1440],
@@ -67,7 +68,7 @@ const files = {
      outputs[w+'.webp']=c.toDataURL('image/webp',.91);
      if(w===max)outputs['display.jpg']=c.toDataURL('image/jpeg',.9);
     }
-    if(mark||!/identity|building|gallery|^devs$|nyc-bike|^dusk|^xplor/.test(id))
+    if(mark||!/identity|building|gallery|^hair-homepage$|^devs$|nyc-bike|^dusk|^xplor/.test(id))
       outputs['share.jpg']=render(1200,630,'#f6f1e8').toDataURL('image/jpeg',.9);
     if(id==='joseph-huckabee')for(const size of [32,180,512]){
       const c=document.createElement('canvas');c.width=c.height=size;

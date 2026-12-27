@@ -326,6 +326,7 @@ main.policy { margin-top: var(--section) }
 .byline { justify-content: space-between; gap: .4rem 1em; font-size: var(--small) }
 .cover { display: grid; justify-items: center }
 .cover .hero,.cover .animation { max-width: 72rem }
+.cover .hero.compact { width: 75%; max-width: 54rem }
 .cover-controls { display: flex; gap: 0 1em; flex-wrap: wrap }
 .enlarge,[data-motion],.chooser button { margin-top: .6rem; text-decoration: underline; text-underline-offset: .3em }
 .cover .animation { aspect-ratio: 1200/630; object-fit: cover }
