@@ -49,32 +49,67 @@ if(logoButtons.length){
  });
 }
 if(typeof viewer?.showModal==='function'){
- let opener;
+ let opener,current;
  const status=viewer.querySelector('[role=status]');
+ const viewport=viewer.querySelector('.screen-image');
+ const zoom=viewer.querySelector('[data-zoom]');
+ const buttons=Array.from(document.querySelectorAll('.enlarge'));
+ function setZoom(active){
+   viewport.classList.toggle('actual-size',active);
+   zoom.textContent=active?'Fit to screen':'Zoom in';
+   viewport.scrollTo(0,0);
+ }
+ function show(btn){
+   const img=btn.closest('figure').querySelector('picture img');
+   if(!img)return;
+   current=btn;
+   viewer.querySelector('img')?.remove();
+   if(viewport){
+     setZoom(false);
+     status.textContent=btn.querySelector('.sr').textContent.trim()+' · '+(buttons.indexOf(btn)+1)+' of '+buttons.length;
+   }
+   const large=new Image();
+   large.alt=img.alt;
+   large.onerror=()=>{
+     if(!large.isConnected)return;
+     large.remove();
+     status.textContent='Enlarged image unavailable. '+img.alt;
+   };
+   (viewport||viewer).append(large);
+   large.src=img.src;
+ }
+ if(viewport){
+   function step(direction){
+     const available=buttons.filter(btn=>!btn.hidden);
+     if(available.length)show(available[(available.indexOf(current)+direction+available.length)%available.length]);
+   }
+   for(const btn of viewer.querySelectorAll('[data-step]')){
+     btn.addEventListener('click',()=>step(Number(btn.dataset.step)));
+   }
+   viewer.addEventListener('keydown',event=>{
+     if(event.target===viewport&&viewport.scrollWidth>viewport.clientWidth)return;
+     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+       event.preventDefault();
+       step(event.key==='ArrowLeft'?-1:1);
+     }
+   });
+   zoom.addEventListener('click',()=>setZoom(!viewport.classList.contains('actual-size')));
+ }
  viewer.addEventListener('close',()=>{
    viewer.querySelector('img')?.remove();
    status.textContent='';
    opener?.focus();
  });
- for(const btn of document.querySelectorAll('.enlarge')){
+ for(const btn of buttons){
    btn.hidden=false;
    const pic=btn.closest('figure').querySelector('picture');
    pic.classList.add('zoom');
    pic.addEventListener('click',()=>btn.click());
    btn.addEventListener('click',()=>{
      stopMotion();
-     const img=pic.querySelector('img');
-     if(!img)return;
+     if(!pic.querySelector('img'))return;
      opener=btn;
-     const large=new Image();
-     large.alt=img.alt;
-     large.onerror=()=>{
-       if(!large.isConnected)return;
-       large.remove();
-       status.textContent='Enlarged image unavailable. '+img.alt;
-     };
-     viewer.append(large);
-     large.src=img.src;
+     show(btn);
      viewer.showModal();
    });
  }

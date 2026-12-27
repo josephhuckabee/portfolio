@@ -59,6 +59,7 @@ function entries(items){
    return `<div class="spread composition">${html.join('\n')}</div>`;
  }).join('\n');
 }
+const paragraphs=copy=>copy.split('\n').map(line=>'<p>'+e(line)+'</p>').join('');
 function narrative(p){
  const sections=[['problem','Problem'],['vision','Product vision'],['approach','Approach'],
    ['objectives','Research objectives'],['findings','Research findings'],['competition','Competitive analysis'],
@@ -67,11 +68,13 @@ function narrative(p){
    ['system','Design system'],['prototyping','Prototypes'],['testing','Usability testing'],
    ['accessibility','Accessibility'],['iterations','Iterations'],['solution','Solution'],
    ['outcomes','Outcomes'],['limitations','Limitations'],['reflection','Reflection']];
- return sections.filter(([key])=>p[key]).map(([key,title])=>`<section><h2>${e(p.sectionTitles?.[key]||title)}</h2><p>${e(p[key])}</p></section>`).join('');
+ const illustrated=new Set(p.screenGroups?.map(group=>group.section));
+ if(p.screenGroups?.length)illustrated.add('outcomes');
+ return sections.filter(([key])=>p[key]&&!illustrated.has(key)).map(([key,title])=>`<section><h2>${e(p.sectionTitles?.[key]||title)}</h2>${paragraphs(p[key])}</section>`).join('');
 }
 function facts(p){
  const fields={
-   role:'Role',year:'Year',timeline:'Timeline',industry:'Industry',
+   role:'Role',year:'Year',timeline:'Timeline',industry:'Industry',disciplines:'Disciplines',
    projectType:'Project type',designStrategy:'Design strategy',team:'Team',
    collaborators:'Collaborators',responsibilities:'Responsibilities',
    deliverable:'Deliverable',tools:'Tools',credits:'Credits',projectStatus:'Status'
@@ -99,19 +102,34 @@ function gallery(p){
  const videos=(p.videos||[]).map(v=>`<figure class="full"><video controls playsinline preload="none" aria-label="${e(v.title)}" src="${asset(v.file)}"><track kind="captions" src="${asset(v.captions)}" label="English" srclang="en" default></video><figcaption>${e(v.transcript)}</figcaption></figure>`).join('');
  return art||videos?tabs+'<div class="visuals">'+art+videos+'</div>':'';
 }
-function screenshots(groups){
- if(!groups?.length)return '';
- const rows=groups.map(group=>{
-   const pair=group.screens.length===2;
-   const size=pair?'(min-width:768px) min(45vw,39rem), 92vw':'(min-width:768px) min(29vw,25rem), min(92vw,26rem)';
-   const screens=group.screens.map(screen=>
-     '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+
-     '<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> '+e(screen.title)+'</span> +</button></figcaption></figure>'
-   ).join('\n');
-   return '<section class="screen-group"><h2>'+e(group.title)+'</h2><p>'+e(group.description)+'</p>'+
-     '<div class="screens '+(pair?'tablet':'phone')+'">'+screens+'</div></section>';
+const enlarge=title=>'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> '+e(title)+'</span> +</button>';
+function screenshots(p){
+ if(!p.screenGroups?.length)return '';
+ const section=(title,copy,figures='')=>`<section class="screen-group">
+   <h2>${e(title)}</h2><div class="screen-copy">${paragraphs(copy)}</div>
+   ${figures}</section>`;
+ const rows=p.screenGroups.map(group=>{
+   const layout=group.screens.length===3?'phone':group.screens.some(s=>s.image===p.hero)?'comparison':'tablet';
+   const screens=group.screens.map((screen,i)=>{
+     const size=layout==='phone'?'(min-width:768px) min(29vw,25rem), min(92vw,26rem)':
+       layout==='comparison'?`(min-width:768px) ${i?'min(36vw,31rem)':'min(54vw,47rem)'}, 92vw`:
+       '(min-width:768px) min(45vw,39rem), 92vw';
+     return '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+enlarge(screen.title)+'</figcaption></figure>';
+   }).join('\n');
+   const copy=group.section?p[group.section]+'\n'+group.description:group.description;
+   return section(group.title,copy,`<div class="screens ${layout}">${screens}</div>`);
  });
- return rows.join('\n')+'<dialog aria-label="Enlarged screenshot"><form method="dialog"><button type="submit" autofocus>Close</button></form><p role="status"></p></dialog>';
+ if(p.outcomes)rows.push(section(p.sectionTitles?.outcomes||'Outcomes',p.outcomes));
+ return rows.join('\n')+`<dialog class="screen-viewer" aria-label="Enlarged screenshot" aria-describedby="screen-status">
+   <form method="dialog">
+     <button type="button" data-step="-1">Previous</button>
+     <button type="button" data-step="1">Next</button>
+     <button type="button" data-zoom>Zoom in</button>
+     <button type="submit" autofocus>Close</button>
+   </form>
+   <p role="status" id="screen-status"></p>
+   <div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>
+ </dialog>`;
 }
 function detail(p,items){
  const study=p.type==='study';
@@ -131,8 +149,8 @@ function detail(p,items){
  const fields=discipline(p).toLowerCase().split(' / ');
  const tags=p.tags.filter(tag=>!fields.includes(tag.toLowerCase()));
  const compact=p.hero==='hair-homepage-dark';
- const hero=image(p.hero,p.alt,compact?'min(69vw,54rem)':'min(92vw,72rem)',true,compact?'hero compact':'hero');
- const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
+ const hero=image(p.hero,p.alt,compact?'(min-width:768px) min(69vw,54rem), 92vw':'min(92vw,72rem)',true,compact?'hero compact':'hero');
+ const zoom=p.screenGroups?.length?enlarge('Desktop homepage'):!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
    back,hero:'<figure class="cover">'+hero+(p.motion?'<div class="cover-controls">'+zoom+motionButton(p.motion)+'</div>':zoom)+(p.watermark?'<span class="mark">Copyright Joseph Huckabee</span>':'')+'</figure>',
    heading:`<header class="title">
@@ -141,7 +159,7 @@ function detail(p,items){
      <div class="byline"><p>${tags.map(e).join(' / ')}</p>${link('View live site',p.live)}</div>
    </header>`,
    story:study?`<p class="lead">${e(p.introduction||p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
-   facts:facts(p),metrics:metrics(p),gallery:gallery(p)+screenshots(p.screenGroups),links:actions?'<div class="actions resources">'+actions+'</div>':'',
+   facts:facts({...p,year:p.caseYear||p.year}),metrics:metrics(p),gallery:gallery(p)+screenshots(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
    pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,arrow+'Previous project')+back+to(1,'Next project'+arrow):back)+'</nav>'
  });
 }

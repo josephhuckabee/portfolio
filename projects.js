@@ -116,8 +116,7 @@ module.exports = [
     "description": "A photography-led portfolio for a hair colorist. Visitors can compare how color reads across textures and lighting, then find the service that fits.",
     "tags": [
       "Front-end development",
-      "Responsive design",
-      "Photography"
+      "Responsive design"
     ],
     "alt": "Joseph Huckabee’s hair color portfolio homepage pairs copper and platinum portraits with “View portfolio” and “Book appointment” links.",
     "live": "https://josephhuckabee.github.io/josephhuckabeehair/",
@@ -130,41 +129,60 @@ module.exports = [
     "thumbnail": "hair-color-portfolio",
     "thumbAlt": "Detail of the portfolio showing pink hair with white bows beside a yellow-haired model in a black coat.",
     "hero": "hair-homepage-dark",
+    "caseYear": "2025–2026",
     "role": "Designer, front-end developer and hair colorist",
     "industry": "Beauty",
+    "disciplines": "Web design, front-end development, responsive design, image curation",
     "tools": "HTML, CSS, JavaScript and FormSubmit",
     "problem": "I use Instagram to share my work. I wanted a site of my own to give new clients confidence in my business and help them find me when searching for a colorist in New York City. I wrote the service menu in HTML and added structured data so search engines could identify the services I offer and where I work.",
-    "approach": "The first homepage scrolled through portraits automatically. It sometimes loaded slowly, and the movement drew my eye away from the color. I rebuilt the carousel so only the first pair of portraits loads with the page. JavaScript brings in the next pair from an HTML template when a visitor swipes, clicks an arrow or uses the keyboard.",
-    "solution": "A gloss takes about 30 minutes. A full highlight can take three hours or more. I show those estimates so clients can plan their day. Prices vary, so I quote them individually. Email is the most direct way to reach me. The booking link opens a draft so clients can tell me about their current color and how often they want to come back.",
-    "credits": "I used AI to help connect the question form to FormSubmit.",
+    "system": "The photography is colorful, expressive, and creative, so I wanted the website to feel understated. I chose Libre Caslon Display for its elegance and maturity. The contrast between the traditional serif typography and the experimental hair color gives the site its personality.\nA neutral palette in both light and dark mode allows the photography to speak for itself.",
+    "approach": "The first homepage scrolled through portraits automatically. It sometimes loaded slowly, and the movement drew my eye away from the color.\nI rebuilt the carousel so only the first pair of portraits loads with the page. JavaScript brings in the next pair from an HTML template when a visitor swipes, clicks an arrow or uses the keyboard.",
+    "solution": "A gloss takes about 30 minutes. A full highlight can take three hours or more. I show those estimates so clients can plan their day.\nPrices vary, so I quote them individually. Email is the most direct way to reach me. The booking link opens a draft so clients can tell me about their current color and how often they want to come back.",
+    "credits": "AI-assisted backend integration",
     "introduction": "My first real front-end project was the website I needed as a hair colorist. I wanted clients to find a look they loved and a color routine they could keep up with.",
     "sectionTitles": {
       "problem": "Why I built my own site",
-      "approach": "Giving clients control of the gallery",
-      "solution": "Time in the chair",
+      "system": "Color against a neutral background",
       "outcomes": "How I measure success"
     },
-    "outcomes": "New clients regularly find me through the site. I judge its success by the inquiries I receive. That’s why I’ve kept the landing page simple. It gives people a feel for my work and a direct way to reach me.",
+    "outcomes": "New clients regularly find me through the site. I judge its success by the inquiries I receive.\nThat’s why I’ve kept the landing page simple. It gives people a feel for my work, helps them understand what I offer, and gives them a direct way to reach me.",
     "screenGroups": [
       {
-        "title": "Browsing on a tablet",
-        "description": "I used CSS Grid to fit four portraits across this tablet view. With srcset and sizes, the browser can choose an image file that fits each column. I also used lazy loading so visitors can start browsing before all 45 photographs load.",
+        "section": "approach",
+        "title": "Giving clients control of the gallery",
+        "description": "The original carousel also placed the introduction over the first portrait. Giving the text its own space lets visitors see the color and texture without any type in the way.",
+        "screens": [
+          {
+            "image": "hair-gallery",
+            "title": "Earlier homepage",
+            "alt": "The introduction and contact links overlap the first of four portraits in the automatic carousel."
+          },
+          {
+            "image": "hair-homepage-dark",
+            "title": "Updated homepage",
+            "alt": "The introduction now sits to the left of two unobstructed portraits showing copper and platinum hair."
+          }
+        ]
+      },
+      {
+        "title": "Designing across devices",
+        "description": "I used CSS Grid to fit four portraits across the tablet view. With srcset and sizes, the browser can choose an image file that fits each column. I also used lazy loading so visitors can start browsing before all 45 photographs load.\nOn wider screens, clients can scan one column to compare appointment times. On phones, I moved the duration directly under each service name.",
         "screens": [
           {
             "image": "hair-tablet-portfolio",
-            "title": "Portfolio",
+            "title": "Tablet portfolio",
             "alt": "Four portraits per row show copper, violet, platinum and chestnut hair on a dark background."
           },
           {
             "image": "hair-tablet-services",
-            "title": "Services",
+            "title": "Tablet services",
             "alt": "The service menu pairs a description with each treatment and aligns durations on the right."
           }
         ]
       },
       {
-        "title": "Color against a neutral background",
-        "description": "I chose the serif typeface Libre Caslon Display for its elegance. A neutral background in both light and dark mode lets the color in the photographs stand out. On phones, the introduction sits above the portraits and the booking link stays visible when the menu opens.",
+        "title": "The mobile homepage",
+        "description": "On phones, the introduction sits above the portraits and the booking link stays visible when the menu opens.",
         "screens": [
           {
             "image": "hair-mobile-light",
@@ -184,8 +202,9 @@ module.exports = [
         ]
       },
       {
-        "title": "Planning a salon visit",
-        "description": "On a wide screen, clients can scan one column to compare times. On phones, I moved the duration directly under each service name. “Ask about pricing” opens the question form, while bookings and editorial inquiries go straight to email.",
+        "section": "solution",
+        "title": "Time in the chair",
+        "description": "“Ask about pricing” opens the question form, while bookings and editorial inquiries go straight to email.",
         "screens": [
           {
             "image": "hair-mobile-services",
@@ -199,14 +218,14 @@ module.exports = [
           },
           {
             "image": "hair-mobile-contact",
-            "title": "Appointments and projects",
+            "title": "Contact links",
             "alt": "The contact page has separate email links for appointments and creative projects."
           }
         ]
       },
       {
         "title": "Form feedback and missing pages",
-        "description": "I check the email service’s response before showing “Question sent.” If the connection drops, the form keeps the client’s draft so they can try again. A broken link leads to a 404 page with links to the homepage and portfolio.",
+        "description": "I used AI to help connect the question form to FormSubmit.\nThe form checks the email service’s response before showing “Question sent.” If the connection drops, the form keeps the client’s draft so they can try again. A broken link leads to a 404 page with links to the homepage and portfolio.",
         "screens": [
           {
             "image": "hair-sent",
@@ -224,14 +243,6 @@ module.exports = [
             "alt": "The 404 page offers links to Home and Portfolio above a pink-haired portrait."
           }
         ]
-      }
-    ],
-    "gallery": [
-      {
-        "title": "Earlier homepage",
-        "image": "hair-gallery",
-        "alt": "Earlier homepage with four fashion portraits below a black navigation bar.",
-        "caption": "The original carousel placed the introduction over the first portrait. Giving the text its own space lets visitors see the color and texture without any type in the way."
       }
     ]
   },

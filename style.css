@@ -324,23 +324,34 @@ main.policy { margin-top: var(--section) }
 .title h1 { margin-block: .15em .22em }
 .title .eyebrow { color: var(--accent) }
 .byline { justify-content: space-between; gap: .4rem 1em; font-size: var(--small) }
-.screen-group { border-top: var(--rule); margin-top: var(--section); padding-top: var(--gap) }
+.screen-group {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 1rem var(--gap);
+  border-top: var(--rule);
+  margin-top: var(--section);
+  padding-top: var(--gap);
+}
 .screen-group h2 { font: 400 clamp(2rem,1.4rem + 1.6vw,3.6rem)/1.02 var(--serif); letter-spacing: -.045em }
-.screen-group > p { max-width: 64ch; margin-block: 1rem var(--gap) }
-.screens { display: grid; gap: var(--gap); align-items: start }
+.screen-copy { max-width: 64ch }
+.screens { display: grid; grid-column: 1/-1; gap: var(--gap); align-items: start; margin-top: calc(var(--gap) - 1rem) }
 .screens picture { outline: 1px solid var(--line); outline-offset: -1px }
-.screens figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: .5rem }
+.screens figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: .5rem; max-width: none }
 .screens .enlarge { margin: 0; color: var(--ink) }
 @media (min-width: 768px) {
+  .screen-group { grid-template-columns: minmax(0,1fr) minmax(0,1.7fr) }
+  /* Match the two homepage heights while keeping their native proportions. */
+  .screens.comparison { grid-template-columns: minmax(0,1.517fr) minmax(0,1fr) }
   .screens.tablet { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .screens.phone { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .cover .hero.compact { width: 75% }
 }
 @media (max-width: 767px) {
   .screens.phone figure { width: min(100%,26rem); justify-self: center }
 }
 .cover { display: grid; justify-items: center }
 .cover .hero,.cover .animation { max-width: 72rem }
-.cover .hero.compact { width: 75%; max-width: 54rem }
+.cover .hero.compact { max-width: 54rem }
 .cover-controls { display: flex; gap: 0 1em; flex-wrap: wrap }
 .enlarge,[data-motion],.chooser button { margin-top: .6rem; text-decoration: underline; text-underline-offset: .3em }
 .cover .animation { aspect-ratio: 1200/630; object-fit: cover }
@@ -368,6 +379,24 @@ figcaption h2 { margin-bottom: .4em; color: var(--ink) }
 dialog { width: min(94vw,100rem); max-width: none; color: var(--ink); background: var(--paper); border: 0; padding: 1rem }
 dialog img { max-height: 72vh; margin-top: 1rem }
 dialog form { text-align: right }
+.screen-viewer[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0,1fr);
+  gap: .75rem;
+  max-height: 94dvh;
+  font-size: var(--small);
+}
+.screen-viewer form { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem }
+.screen-viewer button { padding: .5em .85em }
+.screen-viewer button[type=button] { padding-inline: 0; color: var(--ink); background: none; text-decoration: underline; text-underline-offset: .25em }
+.screen-viewer button[type=button]:hover { color: var(--accent) }
+.screen-viewer button[type=submit] { margin-left: auto }
+.screen-image { overflow: auto; overscroll-behavior: contain }
+.screen-image img { margin: auto; width: auto; max-width: 100% }
+.screen-image.actual-size img { max-width: none; max-height: none }
+@media (max-width: 767px) {
+  .screen-viewer { width: 100%; padding: .75rem }
+}
 dialog::backdrop { background: #000c }
 body:has(dialog[open]) { overflow: hidden }
 .pager { padding-bottom: 0 }
