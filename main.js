@@ -81,3 +81,185 @@ for(const img of document.querySelectorAll('picture img')){
   img.addEventListener('error',failed);
   if(img.complete&&!img.naturalWidth)failed();
 }
+
+
+/* portfolio-analytics-v1 */
+(function () {
+  "use strict";
+
+  const key = "portfolio-analytics-consent-v1";
+  const ga = "G-YQWWY1YMDN";
+  const clarity = "zzfoojli1r";
+  const gpc = navigator.globalPrivacyControl === true;
+  const production =
+    location.hostname === "www.josephhuckabee.com" ||
+    location.hostname === "josephhuckabee.com";
+
+  let choice = null;
+  let started = false;
+
+  try {
+    choice = localStorage.getItem(key);
+  } catch (_) {}
+
+  function load(src) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = src;
+    document.head.appendChild(script);
+  }
+
+  function startAnalytics() {
+    if (started || gpc || !production) return;
+    if (/^\/contact(?:\.html)?\/?$/.test(location.pathname)) return;
+    if (location.search) return;
+
+    started = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+
+    window.gtag("js", new Date());
+
+    window.gtag("config", ga, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname
+    });
+
+    load("https://www.googletagmanager.com/gtag/js?id=" + ga);
+
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+
+    window.clarity("consentv2", {
+      ad_Storage: "denied",
+      analytics_Storage: "granted"
+    });
+
+    load("https://www.clarity.ms/tag/" + clarity);
+  }
+
+  function clearAnalyticsCookies() {
+    document.cookie.split(";").forEach(function (item) {
+      const name = item.split("=")[0].trim();
+
+      if (/^(_ga($|_)|_clck$|_clsk$)/.test(name)) {
+        ["", "; domain=.josephhuckabee.com"].forEach(function (domain) {
+          document.cookie = name +
+            "=; Max-Age=0; path=/" + domain;
+        });
+      }
+    });
+  }
+
+  function save(value) {
+    choice = value;
+
+    try {
+      localStorage.setItem(key, value);
+    } catch (_) {}
+
+    if (value === "accepted") {
+      startAnalytics();
+    } else {
+      window["ga-disable-" + ga] = true;
+
+      if (window.gtag) {
+        window.gtag("consent", "update", {
+          analytics_storage: "denied"
+        });
+      }
+
+      if (window.clarity) {
+        window.clarity("consentv2", {
+          ad_Storage: "denied",
+          analytics_Storage: "denied"
+        });
+      }
+
+      clearAnalyticsCookies();
+
+      if (started) location.reload();
+    }
+  }
+
+  function preferences() {
+    if (document.getElementById("analytics-panel")) return;
+
+    const panel = document.createElement("section");
+    panel.id = "analytics-panel";
+    panel.setAttribute("aria-labelledby", "analytics-title");
+
+    const title = document.createElement("h2");
+    title.id = "analytics-title";
+    title.textContent = "Analytics preferences";
+
+    const text = document.createElement("p");
+    text.textContent = gpc
+      ? "Global Privacy Control is enabled. Optional analytics are disabled."
+      : "Optional analytics help me understand how visitors use this portfolio. You can accept or decline without affecting access to my work.";
+
+    panel.append(title, text);
+
+    function button(label, action) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function () {
+        action();
+        panel.remove();
+        document.getElementById("analytics-preferences")?.focus();
+      });
+      panel.appendChild(b);
+    }
+
+    if (!gpc) {
+      button("Accept analytics", function () {
+        save("accepted");
+      });
+    }
+
+    button("Decline analytics", function () {
+      save("declined");
+    });
+
+    document.body.appendChild(panel);
+  }
+
+  function init() {
+    const trigger = document.getElementById("analytics-preferences");
+
+    if (trigger) {
+      trigger.hidden = false;
+      trigger.addEventListener("click", preferences);
+    }
+
+    if (gpc) {
+      clearAnalyticsCookies();
+      return;
+    }
+
+    if (choice === "accepted") {
+      startAnalytics();
+    } else if (choice !== "declined") {
+      preferences();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

@@ -449,3 +449,51 @@ body:has(dialog[open]) { overflow: hidden }
   figure,dl>div,.project { break-inside: avoid }
   h1,h2 { break-after: avoid }
 }
+
+/* Analytics preferences */
+#analytics-panel {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  width: min(26rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  padding: 1.5rem;
+  background: Canvas;
+  color: CanvasText;
+  border: 1px solid currentColor;
+  z-index: 9999;
+  max-height: 80vh;
+  overflow: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#analytics-panel h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+#analytics-panel button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0.5rem 0 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+#analytics-preferences {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+#analytics-panel button:focus-visible,
+#analytics-preferences:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
