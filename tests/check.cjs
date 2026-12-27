@@ -77,7 +77,8 @@ assert(museum.includes('local automated tests')&&museum.includes('manual accessi
 for(const score of ['168/168','0','83/83','100%','99.6/100','100/100','38.8%']){
  assert(museum.includes('<dd>'+score+'</dd>'),score);
 }
-for(const score of ['100%','38.8%'])assert(listing.includes('<strong>'+score+'</strong>'));
+for(const score of ['168/168','38.8%'])assert(listing.includes('<strong>'+score+'</strong>'));
+assert(!/newsletter/i.test(listing));
 const about=read('about.html');
 assert(!about.includes('Selected Editorial Experience'));
 for(const html of [about,page('resume',['Résumé','Education'],projects)]){

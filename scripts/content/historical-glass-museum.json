@@ -90,6 +90,7 @@
     {
       "value": "168/168",
       "label": "Browser configurations passed",
+      "summary": "Browser configurations passed",
       "kind": "Measured outcome",
       "verified": true,
       "period": "December 2026",
@@ -117,7 +118,6 @@
     {
       "value": "100%",
       "label": "Original newsletter PDF links preserved",
-      "summary": "Original newsletter links preserved",
       "kind": "Measured outcome",
       "verified": true,
       "period": "December 2026",
