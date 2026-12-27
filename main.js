@@ -263,3 +263,119 @@ for(const img of document.querySelectorAll('picture img')){
     init();
   }
 })();
+
+
+/* portfolio-analytics-events-v1 */
+(function () {
+  "use strict";
+
+  function track(name, params = {}) {
+    if (navigator.globalPrivacyControl === true) return;
+    if (!["josephhuckabee.com", "www.josephhuckabee.com"].includes(location.hostname)) return;
+    if (location.search || location.hash) return;
+    if (/^\/contact(?:\.html)?\/?$/.test(location.pathname)) return;
+
+    try {
+      if (localStorage.getItem("portfolio-analytics-consent-v1") !== "accepted") return;
+    } catch (_) {
+      return;
+    }
+
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, params);
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+
+    let url;
+    try {
+      url = new URL(link.href, location.origin);
+    } catch (_) {
+      return;
+    }
+
+    if (!["http:", "https:"].includes(url.protocol)) return;
+
+    const internal = [
+      "josephhuckabee.com",
+      "www.josephhuckabee.com"
+    ].includes(url.hostname);
+
+    const path = url.pathname;
+
+    const projectMatch = path.match(
+      /^\/(case-studies|art-direction)\/([a-z0-9-]+)\.html$/
+    );
+
+    const projects = [
+      "now-roaming",
+      "hair-color-portfolio",
+      "historical-glass-museum",
+      "sirius",
+      "anthropos",
+      "devs",
+      "pet-pricing",
+      "nyc-bike-riders",
+      "dusk-til-dawn",
+      "xplor"
+    ];
+
+    if (internal && projectMatch && projects.includes(projectMatch[2])) {
+      track(
+        projectMatch[1] === "case-studies"
+          ? "case_study_click"
+          : "art_direction_click",
+        { project_name: projectMatch[2] }
+      );
+    } else if (internal && /resume/i.test(path)) {
+      track("resume_click");
+    } else if (!internal && /live site|live project|view site/i.test(link.textContent)) {
+      track("live_project_click");
+    } else if (!internal && /(^|\.)(linkedin\.com|instagram\.com|github\.com)$/.test(url.hostname)) {
+      track("social_link_click");
+    } else if (!internal) {
+      track("external_link_click");
+    } else if (link.closest("header nav")) {
+      track("navigation_click");
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+
+    const category = button.dataset.filter;
+    if (["all", "product-design", "art-direction"].includes(category)) {
+      track("project_filter", {category});
+    }
+  });
+
+  function initEvents() {
+    if (/^Page not found/i.test(document.title)) {
+      track("page_not_found");
+    }
+
+    try {
+      if (
+        typeof window.gtag === "function" &&
+        localStorage.getItem("portfolio-analytics-consent-v1") === "accepted" &&
+        navigator.globalPrivacyControl !== true &&
+        !location.search &&
+        !location.hash &&
+        !/^\/contact(?:\.html)?\/?$/.test(location.pathname) &&
+        sessionStorage.getItem("portfolio-contact-success") === "1"
+      ) {
+        track("generate_lead");
+        sessionStorage.removeItem("portfolio-contact-success");
+      }
+    } catch (_) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEvents);
+  } else {
+    initEvents();
+  }
+})();

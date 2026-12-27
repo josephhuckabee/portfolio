@@ -134,7 +134,17 @@ form.addEventListener('submit',async event=>{
    notice.textContent='Sending your message…';
    const data=await request('send',body);
    accepted=data.ok===true;
-   if(accepted)form.reset();
+   if(accepted){
+     form.reset();
+     try{
+       if(
+         navigator.globalPrivacyControl !== true &&
+         localStorage.getItem("portfolio-analytics-consent-v1")==="accepted"
+       ){
+         sessionStorage.setItem("portfolio-contact-success","1");
+       }
+     }catch(_){}
+   }
    else if(data.errors){
      const invalid=inputs.filter(input=>data.errors[input.name]);
      for(const input of invalid)error(input,data.errors[input.name]);
