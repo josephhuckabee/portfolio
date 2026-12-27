@@ -41,6 +41,13 @@ function validate(all){
     for(const id of [p.hero,p.thumbnail,p.social||p.hero])check(slug(id)&&sizes[id],'Missing cover or social asset');
     check(!p.position||['top','center','bottom','left','right'].includes(p.position),'Invalid thumbnail position');
     for(const link of [p.live,p.prototype,p.study,p.publication].filter(Boolean))external(link);
+    for(const group of p.screenGroups||[]){
+      check(p.type==='study'&&filled(group.title)&&filled(group.description)&&Array.isArray(group.screens)&&
+        [2,3].includes(group.screens.length),'Invalid screenshot group');
+      for(const screen of group.screens){
+        check(slug(screen.image)&&sizes[screen.image]&&filled(screen.title)&&filled(screen.alt),'Invalid screenshot');
+      }
+    }
     for(const q of [...p.gallery||[],...p.pieces||[]]){
       check(q.image||filled(q.caption),'Empty image or caption');
       if(q.image)check(slug(q.image)&&sizes[q.image]&&filled(q.alt),'Missing image or alt text');

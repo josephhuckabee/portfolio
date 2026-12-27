@@ -67,7 +67,7 @@ function narrative(p){
    ['system','Design system'],['prototyping','Prototypes'],['testing','Usability testing'],
    ['accessibility','Accessibility'],['iterations','Iterations'],['solution','Solution'],
    ['outcomes','Outcomes'],['limitations','Limitations'],['reflection','Reflection']];
- return sections.filter(([key])=>p[key]).map(([key,title])=>`<section><h2>${title}</h2><p>${e(p[key])}</p></section>`).join('');
+ return sections.filter(([key])=>p[key]).map(([key,title])=>`<section><h2>${e(p.sectionTitles?.[key]||title)}</h2><p>${e(p[key])}</p></section>`).join('');
 }
 function facts(p){
  const fields={
@@ -99,6 +99,20 @@ function gallery(p){
  const videos=(p.videos||[]).map(v=>`<figure class="full"><video controls playsinline preload="none" aria-label="${e(v.title)}" src="${asset(v.file)}"><track kind="captions" src="${asset(v.captions)}" label="English" srclang="en" default></video><figcaption>${e(v.transcript)}</figcaption></figure>`).join('');
  return art||videos?tabs+'<div class="visuals">'+art+videos+'</div>':'';
 }
+function screenshots(groups){
+ if(!groups?.length)return '';
+ const rows=groups.map(group=>{
+   const pair=group.screens.length===2;
+   const size=pair?'(min-width:768px) min(45vw,39rem), 92vw':'(min-width:768px) min(29vw,25rem), min(92vw,26rem)';
+   const screens=group.screens.map(screen=>
+     '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+
+     '<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> '+e(screen.title)+'</span> +</button></figcaption></figure>'
+   ).join('\n');
+   return '<section class="screen-group"><h2>'+e(group.title)+'</h2><p>'+e(group.description)+'</p>'+
+     '<div class="screens '+(pair?'tablet':'phone')+'">'+screens+'</div></section>';
+ });
+ return rows.join('\n')+'<dialog aria-label="Enlarged screenshot"><form method="dialog"><button type="submit" autofocus>Close</button></form><p role="status"></p></dialog>';
+}
 function detail(p,items){
  const study=p.type==='study';
  const i=items.indexOf(p);
@@ -126,8 +140,8 @@ function detail(p,items){
      <h1>${e(p.title)}</h1>
      <div class="byline"><p>${tags.map(e).join(' / ')}</p>${link('View live site',p.live)}</div>
    </header>`,
-   story:study?`<p class="lead">${e(p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
-   facts:facts(p),metrics:metrics(p),gallery:gallery(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
+   story:study?`<p class="lead">${e(p.introduction||p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
+   facts:facts(p),metrics:metrics(p),gallery:gallery(p)+screenshots(p.screenGroups),links:actions?'<div class="actions resources">'+actions+'</div>':'',
    pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,arrow+'Previous project')+back+to(1,'Next project'+arrow):back)+'</nav>'
  });
 }
@@ -167,7 +181,7 @@ function page(id,info,items,p){
  else if(sections)main=`<article class="policy"><h1>${e(title.split(' | ')[0])}</h1><p>${id==='accessibility'?'Accessibility review':'Updated'} December 26, 2026</p>${sections.map(([a,b])=>`<h2>${e(a)}</h2><p>${e(b)}</p>`).join('')}<p><a href="/contact.html">Open the contact form</a></p></article>`;
  else if(id==='404')main='<div class="policy"><p class="eyebrow">404</p><h1>Page not found</h1><p>This page may have moved. <a href="/">Return home</a> or <a href="/work.html">browse all work</a>.</p></div>';
  else main=template(id==='index'?'home':id,{portrait:id==='about'?portrait():'',resume:process.env.SHOW_RESUME==='true'?'<a href="/resume.html">View résumé</a>':'',entries:id==='work'?entries(items):'',arrow,empty:items.length?'hidden':''});
- const script=p?(p.type==='study'?null:'art'):['work','contact'].includes(id)?id:null;
+ const script=p?(p.type==='study'&&!p.screenGroups?.length?null:'art'):['work','contact'].includes(id)?id:null;
  return template('project-page',{nav,meta,main,kind:p?'detail '+p.type:id,scripts:script?'<script defer src="/'+script+'.js"></script>':'',year:new Date().getFullYear()});
 }
 module.exports={page,pathFor,pageURL};

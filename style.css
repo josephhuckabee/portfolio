@@ -324,6 +324,20 @@ main.policy { margin-top: var(--section) }
 .title h1 { margin-block: .15em .22em }
 .title .eyebrow { color: var(--accent) }
 .byline { justify-content: space-between; gap: .4rem 1em; font-size: var(--small) }
+.screen-group { border-top: var(--rule); margin-top: var(--section); padding-top: var(--gap) }
+.screen-group h2 { font: 400 clamp(2rem,1.4rem + 1.6vw,3.6rem)/1.02 var(--serif); letter-spacing: -.045em }
+.screen-group > p { max-width: 64ch; margin-block: 1rem var(--gap) }
+.screens { display: grid; gap: var(--gap); align-items: start }
+.screens picture { outline: 1px solid var(--line); outline-offset: -1px }
+.screens figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: .5rem }
+.screens .enlarge { margin: 0; color: var(--ink) }
+@media (min-width: 768px) {
+  .screens.tablet { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .screens.phone { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media (max-width: 767px) {
+  .screens.phone figure { width: min(100%,26rem); justify-self: center }
+}
 .cover { display: grid; justify-items: center }
 .cover .hero,.cover .animation { max-width: 72rem }
 .cover .hero.compact { width: 75%; max-width: 54rem }

@@ -183,5 +183,104 @@
       960,
       1440
     ]
+  },
+  "hair-tablet-services": {
+    "w": 1582,
+    "h": 1528,
+    "widths": [
+      480,
+      960,
+      1582
+    ]
+  },
+  "hair-tablet-portfolio": {
+    "w": 1546,
+    "h": 1506,
+    "widths": [
+      480,
+      960,
+      1546
+    ]
+  },
+  "hair-mobile-menu": {
+    "w": 1206,
+    "h": 1026,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-mobile-highlights": {
+    "w": 1206,
+    "h": 2234,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-mobile-light": {
+    "w": 1206,
+    "h": 2211,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-mobile-contact": {
+    "w": 1206,
+    "h": 1475,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-mobile-services": {
+    "w": 1206,
+    "h": 2149,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-mobile-dark": {
+    "w": 1206,
+    "h": 2290,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-sent": {
+    "w": 1206,
+    "h": 954,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-retry": {
+    "w": 1206,
+    "h": 1872,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
+  },
+  "hair-missing": {
+    "w": 1206,
+    "h": 2226,
+    "widths": [
+      480,
+      960,
+      1206
+    ]
   }
 }

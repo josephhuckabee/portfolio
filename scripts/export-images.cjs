@@ -9,7 +9,21 @@ const marks = {
   'xplor-mark':['xxpp.png',1200,'white']
 };
 const marksOnly = process.argv.includes('--marks');
+const screens = {
+  'hair-tablet-portfolio':['images/web-design/hair-tablet-portfolio.png',1546],
+  'hair-tablet-services':['images/web-design/hair-tablet-services.png',1582],
+  'hair-mobile-light':['images/web-design/hair-mobile-light.png',1206],
+  'hair-mobile-dark':['images/web-design/hair-mobile-dark.png',1206],
+  'hair-mobile-menu':['images/web-design/hair-mobile-menu.png',1206],
+  'hair-mobile-services':['images/web-design/hair-mobile-services.png',1206],
+  'hair-mobile-highlights':['images/web-design/hair-mobile-highlights.png',1206],
+  'hair-mobile-contact':['images/web-design/hair-mobile-contact.png',1206],
+  'hair-sent':['images/web-design/hair-sent.png',1206],
+  'hair-retry':['images/web-design/hair-retry.png',1206],
+  'hair-missing':['images/web-design/hair-missing.png',1206]
+};
 const files = {
+  ...screens,
   'now-roaming':['images/web-design/now-roaming.jpg',1600],
   ...marks,
   'joseph-huckabee': ['images/portrait.jpg',714],
@@ -68,7 +82,7 @@ const files = {
      outputs[w+'.webp']=c.toDataURL('image/webp',.91);
      if(w===max)outputs['display.jpg']=c.toDataURL('image/jpeg',.9);
     }
-    if(id!=='hair-color-portfolio' && (mark||!/identity|building|gallery|^devs$|nyc-bike|^dusk|^xplor/.test(id)))
+    if(!Object.hasOwn(screens,id) && id!=='hair-color-portfolio' && (mark||!/identity|building|gallery|^devs$|nyc-bike|^dusk|^xplor/.test(id)))
       outputs['share.jpg']=render(1200,630,'#f6f1e8').toDataURL('image/jpeg',.9);
     if(id==='joseph-huckabee')for(const size of [32,180,512]){
       const c=document.createElement('canvas');c.width=c.height=size;
