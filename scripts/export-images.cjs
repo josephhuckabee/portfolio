@@ -15,7 +15,7 @@ const files = {
   'joseph-huckabee': ['images/portrait.jpg',714],
   'historical-glass-museum':['images/web-design/historical-glass-museum.jpg',1600],
   'hair-color-portfolio':['images/web-design/hair-color-portfolio.jpg',1600],
-  'hair-homepage':['images/web-design/hair-homepage.png',1600],
+  'hair-homepage-dark':['images/web-design/hair-homepage.png',1600,'#15191f'],
   sirius:['images/web-design/sirius.jpg',1600],
   anthropos:['images/web-design/anthropos.jpg',1600],
   'hair-gallery':['images/web-design/hair-gallery.jpg',1440],
@@ -41,7 +41,7 @@ const files = {
     const imgs=await Promise.all(sources.map(async s=>{const i=new Image();i.src=s;await i.decode();return i}));
     const outputs={};
     const mark=id.endsWith('-mark');
-    const ratio=mark?1200/630:imgs.length===4?4/3:imgs[0].width/imgs[0].height;
+    const ratio=id==='hair-homepage-dark'?1600/1340:mark?1200/630:imgs.length===4?4/3:imgs[0].width/imgs[0].height;
     function render(w,h,matte){
      const c=document.createElement('canvas');c.width=w;c.height=h;
      const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
@@ -68,7 +68,7 @@ const files = {
      outputs[w+'.webp']=c.toDataURL('image/webp',.91);
      if(w===max)outputs['display.jpg']=c.toDataURL('image/jpeg',.9);
     }
-    if(mark||!/identity|building|gallery|^hair-homepage$|^devs$|nyc-bike|^dusk|^xplor/.test(id))
+    if(id!=='hair-color-portfolio' && (mark||!/identity|building|gallery|^devs$|nyc-bike|^dusk|^xplor/.test(id)))
       outputs['share.jpg']=render(1200,630,'#f6f1e8').toDataURL('image/jpeg',.9);
     if(id==='joseph-huckabee')for(const size of [32,180,512]){
       const c=document.createElement('canvas');c.width=c.height=size;

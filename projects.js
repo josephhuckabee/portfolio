@@ -120,8 +120,6 @@ module.exports = [
       "Photography"
     ],
     "alt": "Joseph Huckabee’s hair color portfolio homepage pairs copper and platinum portraits with “View portfolio” and “Book appointment” links.",
-    "social": "hair-color-portfolio",
-    "socialAlt": "Three portraits show blonde curls, short pink hair with bows and yellow hair. The homepage offers “Contact” and “View Portfolio”.",
     "live": "https://josephhuckabee.github.io/josephhuckabeehair/",
     "github": "https://github.com/josephhuckabee/josephhuckabeehair",
     "id": "hair-color-portfolio",
@@ -131,7 +129,7 @@ module.exports = [
     "status": "published",
     "thumbnail": "hair-color-portfolio",
     "thumbAlt": "Detail of the portfolio showing pink hair with white bows beside a yellow-haired model in a black coat.",
-    "hero": "hair-homepage",
+    "hero": "hair-homepage-dark",
     "role": "Interface design, image presentation and implementation",
     "industry": "Beauty",
     "tools": "HTML, CSS and JavaScript",

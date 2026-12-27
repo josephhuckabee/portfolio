@@ -87,7 +87,14 @@ Compared with the working directory at the start of the comprehensive brief, inc
 - `display/hair-color-portfolio-960.avif`
 - `display/hair-color-portfolio-960.webp`
 - `display/hair-color-portfolio-display.jpg`
-- `display/hair-color-portfolio-share.jpg`
+- `display/hair-homepage-dark-1600.avif`
+- `display/hair-homepage-dark-1600.webp`
+- `display/hair-homepage-dark-480.avif`
+- `display/hair-homepage-dark-480.webp`
+- `display/hair-homepage-dark-960.avif`
+- `display/hair-homepage-dark-960.webp`
+- `display/hair-homepage-dark-display.jpg`
+- `display/hair-homepage-dark-share.jpg`
 - `display/hair-gallery-1440.avif`
 - `display/hair-gallery-1440.webp`
 - `display/hair-gallery-480.avif`

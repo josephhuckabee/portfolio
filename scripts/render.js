@@ -116,7 +116,7 @@ function detail(p,items){
  const actions=link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
  const fields=discipline(p).toLowerCase().split(' / ');
  const tags=p.tags.filter(tag=>!fields.includes(tag.toLowerCase()));
- const compact=p.hero==='hair-homepage';
+ const compact=p.hero==='hair-homepage-dark';
  const hero=image(p.hero,p.alt,compact?'min(69vw,54rem)':'min(92vw,72rem)',true,compact?'hero compact':'hero');
  const zoom=!study?'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge artwork +</button>':'';
  return template(study?'case-study':'art-direction',{
