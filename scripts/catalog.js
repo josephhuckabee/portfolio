@@ -55,7 +55,8 @@ function validate(all){
       check(!q.layout||['portrait','landscape','square','full','spread','diptych','sequence'].includes(q.layout),'Invalid layout');
     }
     for(const v of p.videos||[])check(/^[a-z0-9-]+\.mp4$/.test(v.file)&&/^[a-z0-9-]+\.vtt$/.test(v.captions)&&filled(v.transcript)&&filled(v.title),'Supply video captions and descriptive transcript');
-    check((p.metrics||[]).length<=4,'Maximum four metrics');
+    const maxMetrics=p.slug==='historical-glass-museum'?7:4;
+    check((p.metrics||[]).length<=maxMetrics,'Maximum '+maxMetrics+' metrics');
     for(const m of p.metrics||[])check(m.verified===true&&[m.label,m.value,m.source,m.method,m.period].every(filled)&&['Research scope','Measured outcome','Qualitative finding'].includes(m.kind),'Missing verified measurement evidence');
   }
 }

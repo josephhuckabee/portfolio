@@ -47,7 +47,9 @@ const files = {
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking']});
  try {
   const pg=await browser.newPage({offline:true});
-  const manifest=marksOnly?JSON.parse(fs.readFileSync('display/sizes.json')):{};
+  // Keep independently exported WebP screenshots when rebuilding the other images.
+  const existing=JSON.parse(fs.readFileSync('display/sizes.json'));
+  const manifest=marksOnly?existing:Object.fromEntries(Object.entries(existing).filter(([,v])=>v.format==='webp'));
   fs.mkdirSync('display',{recursive:true});
   for(const [id,[source,max,bg]] of Object.entries(marksOnly?marks:files)){
    const sources=[source].flat().map(file=>'data:image/'+(file.endsWith('.png')?'png':'jpeg')+';base64,'+fs.readFileSync(file,'base64'));

@@ -1,0 +1,50 @@
+{{back}}
+<article class="museum">
+  <header class="title">
+    <p class="eyebrow">{{discipline}} · {{year}}</p>
+    <h1>{{title}}</h1>
+    <div class="byline"><p class="lead">{{introduction}}</p>{{preview}}</div>
+  </header>
+  <figure class="cover">
+    {{hero}}
+    <figcaption>Redesigned desktop homepage{{zoom}}</figcaption>
+  </figure>
+  <section class="project-copy" id="design-process">
+    <div>
+      <h2><span class="folio">01</span>Overview</h2>
+      <p class="lead">{{problem}}</p>
+      <p>{{approach}}</p>
+    </div>
+    {{facts}}
+  </section>
+  {{challenge}}
+  {{strategy}}
+  {{access}}
+  {{preservation}}
+  <section class="screen-group">
+    <h2><span class="folio">06</span>Development &amp; quality assurance</h2>
+    <div class="screen-copy">
+      <p>I led the project from the first site review through release preparation. I used Codex to speed up implementation and directed the design, content and testing.</p>
+      <p>I built reusable layouts, tracked changes in GitHub and reviewed technical SEO and security settings. I optimized the homepage photograph, measured loading with Lighthouse and ran regression and accessibility checks with Playwright and axe-core.</p>
+    </div>
+  </section>
+  <section class="screen-group">
+    <h2><span class="folio">07</span>Measurable outcomes</h2>
+    <div class="screen-copy">
+      <p>The local regression audit also found no broken images, horizontal overflow, duplicate HTML IDs or browser execution errors.</p>
+    </div>
+    <dl class="museum-results">{{results}}</dl>
+    <p class="audit-note">These results come from local automated tests during development. They do not establish full WCAG or ADA compliance, real-world user outcomes or production performance.</p>
+  </section>
+  <section class="screen-group">
+    <h2><span class="folio">08</span>Reflection</h2>
+    <div class="screen-copy">
+      <p class="lead">The photograph helps visitors recognize the house. The address and hours beside it help them get there.</p>
+      <p>Designing for older members taught me to give practical details as much care as the museum’s visual identity. Organizing the archive by year also gives volunteers a clear place to put the next issue.</p>
+      <p class="museum-status">The preview is live on GitHub Pages. Production launch and final manual accessibility verification are pending.</p>
+      <div class="actions">{{preview}}</div>
+    </div>
+  </section>
+  {{viewer}}
+</article>
+{{pager}}

@@ -13,9 +13,10 @@ const link=(label,url,project='')=>url?`<a href="${e(external(url))}" rel="noope
 // These AVIF exports decode but paint blank in Chrome at their largest size.
 const webpOnly=new Set(['pet-pricing','hair-gallery','sirius-identity']);
 function image(id,alt,size,priority=false,cls=''){
- const {w,h,widths}=sizes[id];
+ const {w,h,widths,format}=sizes[id];
+ const fallback=asset(format==='webp'?id+'-'+w+'.webp':id+'-display.jpg');
  const source=ext=>`<source type="image/${ext}" srcset="${widths.map(n=>asset(id+'-'+n+'.'+ext)+' '+n+'w').join(', ')}" sizes="${size}">`;
- return `<picture class="${cls}">${webpOnly.has(id)?'':source('avif')}${source('webp')}<img src="${asset(id+'-display.jpg')}" alt="${e(alt)}" width="${w}" height="${h}" draggable="false" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
+ return `<picture class="${cls}">${format==='webp'||webpOnly.has(id)?'':source('avif')}${source('webp')}<img src="${fallback}" alt="${e(alt)}" width="${w}" height="${h}" draggable="false" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`;
 }
 function portrait(){
  return image('joseph-huckabee','Joseph Huckabee wearing a dark shirt and necklaces in front of a brick wall','(min-width:768px) min(35vw,32rem), min(80vw,22rem)',true,'portrait');
@@ -29,16 +30,20 @@ function entry(p,index,tier){
      archive:'(min-width:1024px) min(22vw,23rem), (min-width:768px) 33vw, 70vw',
      selected:'(min-width:768px) min(54vw,62rem), 94vw'}[tier];
  const meta=[discipline(p),p.year,p.projectStatus].filter(Boolean);
- const action=p.type==='study'?'Case study overview':'View project';
+ const museum=p.slug==='historical-glass-museum';
+ const action=museum?'View case study':p.type==='study'?'Case study overview':'View project';
  return `<article class="project" id="${p.slug}" data-tier="${tier}" data-categories="${p.categories.join(' ')}">
     <div class="thumb ${p.type} pos-${p.position||'center'}">${image(p.thumbnail,p.thumbAlt||p.alt,size,index===0)}${p.watermark?'<span class="mark" aria-hidden="true">Copyright Joseph Huckabee</span>':''}</div>
     <div class="caption">
       <p class="metadata"><span class="folio" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span>${meta.map(e).join(' · ')}</span></p>
       <h${level}>${e(p.title)}</h${level}>
-      <p>${e(p.description)}</p>
+      <p>${e(p.description)}</p>${museum?`
+      <ul class="museum-highlights">
+        ${p.metrics.filter(m=>m.summary).map(m=>`<li><strong>${e(m.value)}</strong> ${e(m.summary)}</li>`).join('\n        ')}
+      </ul>`:''}
       <div class="destinations">
         <a class="primary" href="${pathFor(p)}"><span>${action}</span><span class="sr"> for ${e(p.title)}</span> ${arrow}</a>
-        ${link('Full case study',p.study,p.title)}${link('Live site',p.live,p.title)}
+        ${link('Full case study',p.study,p.title)}${link(museum?'Live preview':'Live site',p.live,p.title)}
       </div>
     </div>
   </article>`;
@@ -61,85 +66,7 @@ function entries(items){
 }
 const paragraphs=copy=>copy.split('\n').map(line=>'<p>'+e(line)+'</p>').join('');
 
-function expandedMuseumNarrative(p){
- const data=JSON.parse(
-   fs.readFileSync(
-     'scripts/content/historical-glass-museum.json',
-     'utf8'
-   )
- );
-
- const subsections=new Set([
-   'Stakeholder Research',
-   'Audience Analysis',
-   'Competitive Analysis',
-   'Preserving Institutional Identity',
-   'Typography',
-   'Photography',
-   'Design Principles',
-   'Responsive Design',
-   'Newsletter Experience',
-   'Collection Gallery',
-   'Gift Shop',
-   'Visitor Information',
-   'Donations and Membership',
-   'Accessibility',
-   'Product Scope',
-   'AI-Assisted Development',
-   'Preliminary Analytics',
-   'Most Frequently Accessed Pages',
-   'Research Limitations'
- ]);
-
- const intro=[];
- const chapters=[];
- let current=null;
-
- for(const section of data.sections){
-   for(const block of section.blocks){
-     if(block.type!=='text')continue;
-
-     const text=block.text;
-     const match=text.match(/^(\d{2})\s*[—–-]\s*(.+)$/);
-
-     if(match){
-       current={
-         number:Number(match[1]),
-         title:match[2],
-         blocks:[]
-       };
-       chapters.push(current);
-       continue;
-     }
-
-     const html=subsections.has(text) ||
-       text.startsWith('Key Finding —')
-       ? '<h3>'+e(text)+'</h3>'
-       : '<p>'+e(text)+'</p>';
-
-     if(current)current.blocks.push(html);
-     else intro.push(html);
-   }
- }
-
- chapters.sort((a,b)=>a.number-b.number);
-
- return '<section class="museum-overview">'+
-   '<h2>Project Overview</h2>'+
-   intro.join('')+
-   '</section>'+
-   chapters.map(chapter=>
-     '<section class="museum-chapter" id="museum-section-'+
-     chapter.number+'">'+
-     '<h2>'+String(chapter.number).padStart(2,'0')+
-     '. '+e(chapter.title)+'</h2>'+
-     chapter.blocks.join('')+
-     '</section>'
-   ).join('');
-}
-
 function narrative(p){
- if(p.slug==='historical-glass-museum')return expandedMuseumNarrative(p);
  const sections=[['problem','Problem'],['vision','Product vision'],['approach','Approach'],
    ['objectives','Research objectives'],['findings','Research findings'],['competition','Competitive analysis'],
    ['needs','User needs'],['painPoints','Pain points'],['flows','User flows'],['journey','Journey map'],
@@ -182,6 +109,19 @@ function gallery(p){
  return art||videos?tabs+'<div class="visuals">'+art+videos+'</div>':'';
 }
 const enlarge=title=>'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> '+e(title)+'</span> +</button>';
+const screenViewer=`<dialog class="screen-viewer" aria-label="Enlarged screenshot" aria-describedby="screen-status">
+   <form method="dialog">
+     <button type="button" data-step="-1">Previous</button>
+     <button type="button" data-step="1">Next</button>
+     <button type="button" data-zoom>Zoom in</button>
+     <button type="submit" autofocus>Close</button>
+   </form>
+   <p role="status" id="screen-status"></p>
+   <div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>
+ </dialog>`;
+function screenFigure(screen,size){
+ return '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+enlarge(screen.title)+'</figcaption></figure>';
+}
 function screenshots(p){
  if(!p.screenGroups?.length)return '';
  const section=(title,copy,figures='')=>`<section class="screen-group">
@@ -193,22 +133,43 @@ function screenshots(p){
      const size=layout==='phone'?'(min-width:768px) min(29vw,25rem), min(92vw,26rem)':
        layout==='comparison'?`(min-width:768px) ${i?'min(36vw,31rem)':'min(54vw,47rem)'}, 92vw`:
        '(min-width:768px) min(45vw,39rem), 92vw';
-     return '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+enlarge(screen.title)+'</figcaption></figure>';
+     return screenFigure(screen,size);
    }).join('\n');
    const copy=group.section?p[group.section]+'\n'+group.description:group.description;
    return section(group.title,copy,`<div class="screens ${layout}">${screens}</div>`);
  });
  if(p.outcomes)rows.push(section(p.sectionTitles?.outcomes||'Outcomes',p.outcomes));
- return rows.join('\n')+`<dialog class="screen-viewer" aria-label="Enlarged screenshot" aria-describedby="screen-status">
-   <form method="dialog">
-     <button type="button" data-step="-1">Previous</button>
-     <button type="button" data-step="1">Next</button>
-     <button type="button" data-zoom>Zoom in</button>
-     <button type="submit" autofocus>Close</button>
-   </form>
-   <p role="status" id="screen-status"></p>
-   <div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>
- </dialog>`;
+ return rows.join('\n')+screenViewer;
+}
+function museumStudy(p,back,pager){
+ const [challenge,strategy,access,archive,history]=p.screenGroups;
+ const row=(group,layout='tablet',extra='')=>{
+   const size=layout==='phone'?'(min-width:768px) min(27vw,19rem), min(85vw,19rem)':
+     layout==='specimen'?'(min-width:768px) min(29vw,26rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
+   return `<div class="screens ${layout}">${group.screens.map(s=>screenFigure(s,size)).join('\n')}${extra}</div>`;
+ };
+ const chapter=(n,group,visuals,more='')=>`<section class="screen-group">
+    <h2><span class="folio">0${n}</span>${e(group.title)}</h2>
+    <div class="screen-copy"><p>${e(group.description)}</p>${more}</div>
+    ${visuals}
+  </section>`;
+ const palette=`<ul class="museum-palette" aria-label="Museum colors">
+   <li>Denim blue <span>#527A96</span></li>
+   <li>Warm ivory <span>#F8F7F4</span></li>
+   <li>Graphite <span>#18191B</span></li>
+ </ul>`;
+ return template('museum',{
+   back,pager,title:e(p.title),discipline:e(discipline(p)),year:e(p.year),
+   introduction:e(p.introduction),preview:link('View live preview',p.live),
+   hero:image(p.hero,p.alt,'min(92vw,80rem)',true,'hero'),zoom:enlarge('Redesigned desktop homepage'),
+   problem:e(p.problem),approach:e(p.approach),facts:facts({...p,year:null}),
+   challenge:chapter(2,challenge,row(challenge)),
+   strategy:chapter(3,strategy,row(strategy,'specimen',palette)),
+   access:chapter(4,access,row(access,'phone'),paragraphs(p.solution)),
+   preservation:chapter(5,archive,row(archive)+`<p class="museum-history">${e(history.description)}</p>`+row(history)),
+   results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
+   viewer:screenViewer
+ });
 }
 function detail(p,items){
  const study=p.type==='study';
@@ -224,6 +185,8 @@ function detail(p,items){
    return `<a href="${neighbor(items)}" data-sibling ${alternatives.join(' ')}>${label}</a>`;
  }
  const back='<a class="back" href="/work.html" data-back>'+arrow+'Back to Work</a>';
+ const pager='<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,arrow+'Previous project')+back+to(1,'Next project'+arrow):back)+'</nav>';
+ if(p.slug==='historical-glass-museum')return museumStudy(p,back,pager);
  const actions=link('Read Full Case Study',p.study)+link('View Figma Prototype',p.prototype)+link('View Publication',p.publication);
  const fields=discipline(p).toLowerCase().split(' / ');
  const tags=p.tags.filter(tag=>!fields.includes(tag.toLowerCase()));
@@ -239,7 +202,7 @@ function detail(p,items){
    </header>`,
    story:study?`<p class="lead">${e(p.introduction||p.description)}</p>`+narrative(p):`<p class="lead">${e(p.description)}</p><h2>Concept</h2><p>${e(p.concept)}</p>`,
    facts:facts({...p,year:p.caseYear||p.year}),metrics:metrics(p),gallery:gallery(p)+screenshots(p),links:actions?'<div class="actions resources">'+actions+'</div>':'',
-   pager:'<nav class="pager" aria-label="Project navigation">'+(i>=0&&items.length>1?to(-1,arrow+'Previous project')+back+to(1,'Next project'+arrow):back)+'</nav>'
+   pager
  });
 }
 function page(id,info,items,p){

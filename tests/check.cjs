@@ -67,8 +67,17 @@ for(const category of ['product-design','art-direction']){
  });
 }
 const museum=read('case-studies/historical-glass-museum.html');
-assert(museum.includes('late 1990s')&&museum.includes('Legacy website modernization'));
-assert(museum.includes('href="https://historicalglassmuseum.com/"'));
+const preview='href="https://josephhuckabee.github.io/historic_glass_museum_foundation/"';
+const listing=work.split('id="historical-glass-museum"')[1].split('</article>')[0];
+assert(museum.includes(preview)&&listing.includes(preview));
+assert.equal(museum.match(/<h2><span class="folio">/g).length,8);
+assert.equal(museum.match(/<figcaption>Before · /g).length,2);
+assert.equal(museum.match(/<figcaption>After · /g).length,2);
+assert(museum.includes('local automated tests')&&museum.includes('manual accessibility verification'));
+for(const score of ['168/168','0','83/83','100%','99.6/100','100/100','38.8%']){
+ assert(museum.includes('<dd>'+score+'</dd>'),score);
+}
+for(const score of ['100%','38.8%'])assert(listing.includes('<strong>'+score+'</strong>'));
 const about=read('about.html');
 assert(!about.includes('Selected Editorial Experience'));
 for(const html of [about,page('resume',['Résumé','Education'],projects)]){

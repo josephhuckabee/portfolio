@@ -282,5 +282,117 @@
       960,
       1206
     ]
+  },
+  "museum-hero": {
+    "w": 1440,
+    "h": 628,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "format": "webp"
+  },
+  "museum-original": {
+    "w": 1440,
+    "h": 900,
+    "widths": [
+      480,
+      720,
+      1440
+    ],
+    "format": "webp"
+  },
+  "museum-redesign": {
+    "w": 1440,
+    "h": 900,
+    "widths": [
+      480,
+      720,
+      1440
+    ],
+    "format": "webp"
+  },
+  "museum-type-light": {
+    "w": 510,
+    "h": 372,
+    "widths": [
+      510
+    ],
+    "format": "webp"
+  },
+  "museum-type-dark": {
+    "w": 510,
+    "h": 372,
+    "widths": [
+      510
+    ],
+    "format": "webp"
+  },
+  "museum-phone": {
+    "w": 780,
+    "h": 1688,
+    "widths": [
+      390,
+      780
+    ],
+    "format": "webp"
+  },
+  "museum-apply": {
+    "w": 780,
+    "h": 1688,
+    "widths": [
+      390,
+      780
+    ],
+    "format": "webp"
+  },
+  "museum-levels": {
+    "w": 390,
+    "h": 844,
+    "widths": [
+      390
+    ],
+    "format": "webp"
+  },
+  "museum-news-before": {
+    "w": 1084,
+    "h": 880,
+    "widths": [
+      480,
+      720,
+      1084
+    ],
+    "format": "webp"
+  },
+  "museum-news": {
+    "w": 1192,
+    "h": 968,
+    "widths": [
+      480,
+      720,
+      1192
+    ],
+    "format": "webp"
+  },
+  "museum-history": {
+    "w": 1192,
+    "h": 784,
+    "widths": [
+      480,
+      720,
+      1192
+    ],
+    "format": "webp"
+  },
+  "museum-collection": {
+    "w": 1192,
+    "h": 784,
+    "widths": [
+      480,
+      720,
+      1192
+    ],
+    "format": "webp"
   }
 }

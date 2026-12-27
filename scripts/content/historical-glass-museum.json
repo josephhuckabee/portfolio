@@ -1,166 +1,156 @@
 {
-  "title": "Historical Glass Museum Foundation",
-  "sections": [
+  "screenGroups": [
     {
-      "id": "project-overview",
-      "blocks": [
+      "title": "The challenge",
+      "description": "The old homepage put opening hours in the news feed and the address in a narrow sidebar. I needed to make a visit easier to plan on any screen while keeping decades of museum records intact.",
+      "screens": [
         {
-          "type": "text",
-          "text": "01 — Background"
+          "image": "museum-original",
+          "title": "Before · Original homepage",
+          "alt": "A narrow column of announcements sits beside a small address block, donation links and glass photographs."
         },
         {
-          "type": "text",
-          "text": "The Historical Glass Museum is a nonprofit institution in Redlands, California, dedicated to preserving American glass."
-        },
-        {
-          "type": "text",
-          "text": "After experiencing difficulty making a donation through its mobile website, I proposed a redesign and subsequently joined the museum's board of directors."
-        },
-        {
-          "type": "text",
-          "text": "I led the redesign, development, and deployment between March and October 2026 with no development budget."
-        },
-        {
-          "type": "text",
-          "text": "02 — Problem"
-        },
-        {
-          "type": "text",
-          "text": "The museum's website dated back to 1999. Fixed-width layouts, outdated navigation, and fragmented document browsing made information difficult to access."
-        },
-        {
-          "type": "text",
-          "text": "According to the board, the museum's membership primarily consists of adults aged 80 and older."
-        },
-        {
-          "type": "text",
-          "text": "The challenge was to modernize the experience without compromising familiarity, accessibility, or institutional identity."
-        },
-        {
-          "type": "text",
-          "text": "03 — Research & Discovery"
-        },
-        {
-          "type": "text",
-          "text": "Research included stakeholder discussions, an evaluation of the existing website, membership demographics, and comparative analysis of American glass museum websites."
-        },
-        {
-          "type": "text",
-          "text": "The museum was the only institution in the competitive sample with a nonresponsive website."
-        },
-        {
-          "type": "text",
-          "text": "Stakeholder discussions identified newsletters, announcements, visitor information, and gift shop visibility as priorities."
-        },
-        {
-          "type": "text",
-          "text": "These findings informed a strategy centered on readability, predictable navigation, and straightforward access to essential information."
-        },
-        {
-          "type": "text",
-          "text": "04 — Product Strategy"
-        },
-        {
-          "type": "text",
-          "text": "I reorganized the information architecture around four primary user journeys: planning a visit, becoming a member, making a donation, and accessing historical publications."
-        },
-        {
-          "type": "text",
-          "text": "Existing membership and donation processes were retained to minimize administrative complexity."
-        },
-        {
-          "type": "text",
-          "text": "The website was positioned as a resource supporting the physical museum rather than replacing established communication channels."
-        },
-        {
-          "type": "text",
-          "text": "05 — Design & Development"
-        },
-        {
-          "type": "text",
-          "text": "The visual identity preserves the museum's original logo and signature blue, complemented by red and yellow accents inspired by Americana."
-        },
-        {
-          "type": "text",
-          "text": "The redesign introduced responsive layouts, clearer navigation, improved typography, a dedicated gallery, and an integrated newsletter viewer."
-        },
-        {
-          "type": "text",
-          "text": "Inclusive design considerations informed text readability, interactive element sizing, semantic structure, and keyboard accessibility."
-        },
-        {
-          "type": "text",
-          "text": "I developed and deployed the website using HTML, CSS, JavaScript, and AI-assisted development tools, retaining ownership of the design and product decisions."
-        },
-        {
-          "type": "text",
-          "text": "06 — Outcomes"
-        },
-        {
-          "type": "text",
-          "text": "The board approved the redesigned website, which launched in October 2026."
-        },
-        {
-          "type": "text",
-          "text": "Preliminary server-log analysis in December provided an initial post-launch baseline:"
-        },
-        {
-          "type": "text",
-          "text": "Development budget: $0."
-        },
-        {
-          "type": "text",
-          "text": "Successful filtered page requests: 357."
-        },
-        {
-          "type": "text",
-          "text": "Mobile and tablet request share: 18.8%."
-        },
-        {
-          "type": "text",
-          "text": "Distinct historical newsletter PDFs requested: 32."
-        },
-        {
-          "type": "text",
-          "text": "HTTP 404 responses identified: 299."
-        },
-        {
-          "type": "text",
-          "text": "The data reinforced the importance of visitor information and historical resources while identifying opportunities for technical improvements."
-        },
-        {
-          "type": "text",
-          "text": "These figures represent three partial days of server activity, not unique visitors or conversions. No comparable pre-launch baseline is available."
-        },
-        {
-          "type": "text",
-          "text": "07 — Next Steps"
-        },
-        {
-          "type": "text",
-          "text": "Version 2 focuses on simplifying navigation, refining visual hierarchy, improving component consistency, and resolving technical issues."
-        },
-        {
-          "type": "text",
-          "text": "A structured WCAG 2.2 AA evaluation and representative usability testing are planned to validate accessibility and design decisions."
-        },
-        {
-          "type": "text",
-          "text": "Formal accessibility conformance has not yet been established."
-        },
-        {
-          "type": "text",
-          "text": "08 — Reflection"
-        },
-        {
-          "type": "text",
-          "text": "Designing for an established nonprofit required balancing user needs, institutional identity, stakeholder expectations, and limited resources."
-        },
-        {
-          "type": "text",
-          "text": "The project reinforced the importance of designing for a specific audience rather than prioritizing visual modernization alone. It remains an ongoing exercise in product ownership and iterative design."
+          "image": "museum-redesign",
+          "title": "After · Redesigned homepage",
+          "alt": "The redesigned homepage in dark mode places weekend hours, admission by donation and directions in a dedicated Plan Your Visit column."
         }
       ]
+    },
+    {
+      "title": "Design strategy",
+      "description": "The blue siding and white trim of the Victorian house in Redlands inspired the palette. I paired Libre Baskerville headings with 18px system text and kept the same spacing and button positions in both modes.",
+      "screens": [
+        {
+          "image": "museum-type-light",
+          "title": "Light mode",
+          "alt": "Dark serif heading and sans serif introduction on warm ivory, with separate buttons for visiting and supporting the museum."
+        },
+        {
+          "image": "museum-type-dark",
+          "title": "Dark mode",
+          "alt": "The same introduction in ivory on graphite, with a blue Plan Your Visit button and an outlined Support the Museum button."
+        }
+      ]
+    },
+    {
+      "title": "Responsive & accessible design",
+      "description": "On phones, the two main actions come before the photograph. Members can fill out the HTML application and print it, or print a blank copy to complete by hand.",
+      "screens": [
+        {
+          "image": "museum-phone",
+          "title": "Mobile homepage",
+          "alt": "A compact menu and two full-width buttons appear above the photograph of the Victorian house."
+        },
+        {
+          "image": "museum-apply",
+          "title": "Printable application",
+          "alt": "Instructions explain that members mail the printed form. Radio buttons distinguish a new membership from a renewal."
+        },
+        {
+          "image": "museum-levels",
+          "title": "Membership options",
+          "alt": "The dark mode application lists membership levels and fees vertically above an optional donation field."
+        }
+      ]
+    },
+    {
+      "title": "Historical content preservation",
+      "description": "I checked all 35 original newsletter links and their PDF files against the archive. All 35 remain available in a collection of 52 links, grouped by year with file sizes beside each issue.",
+      "screens": [
+        {
+          "image": "museum-news-before",
+          "title": "Before · Newsletter table",
+          "alt": "The original newsletter page fits several linked issue dates into each narrow table row."
+        },
+        {
+          "image": "museum-news",
+          "title": "After · Archive by year",
+          "alt": "The redesigned archive lists each issue on its own line under a year heading with its PDF size."
+        }
+      ]
+    },
+    {
+      "title": "Museum history and collections",
+      "description": "I kept the museum’s history alongside its collection, restoring missing photographs, founder biographies and accounts of how the collection grew.",
+      "screens": [
+        {
+          "image": "museum-history",
+          "title": "The museum’s history",
+          "alt": "A photograph of the Redlands house accompanies the history of the museum and its founding in 1976."
+        },
+        {
+          "image": "museum-collection",
+          "title": "American glass collection",
+          "alt": "Gallery photographs show an apple-green sugar and creamer set, cut crystal and a Fenton glass display."
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "value": "168/168",
+      "label": "Browser configurations passed",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Museum regression audit",
+      "method": "Playwright across 168 browser configurations"
+    },
+    {
+      "value": "0",
+      "label": "Confirmed violations in automated accessibility checks",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Museum regression audit",
+      "method": "Automated axe-core checks"
+    },
+    {
+      "value": "83/83",
+      "label": "Internal destinations verified",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Museum regression audit",
+      "method": "Internal destination checks"
+    },
+    {
+      "value": "100%",
+      "label": "Original newsletter PDF links preserved",
+      "summary": "Original newsletter links preserved",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Newsletter reconciliation",
+      "method": "Compared 35 PDF links and files with the original archive"
+    },
+    {
+      "value": "99.6/100",
+      "label": "Average mobile Lighthouse performance score",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Local Lighthouse audit",
+      "method": "14-page mobile mean, rounded to one decimal"
+    },
+    {
+      "value": "100/100",
+      "label": "Average desktop Lighthouse performance score",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Local Lighthouse audit",
+      "method": "14-page desktop mean"
+    },
+    {
+      "value": "38.8%",
+      "label": "Reduction in mobile homepage Largest Contentful Paint after image optimization",
+      "summary": "Lower mobile LCP in local tests",
+      "kind": "Measured outcome",
+      "verified": true,
+      "period": "December 2026",
+      "source": "Homepage performance verification",
+      "method": "Compared a baseline of approximately 3,800 ms with a three-run median of 2,327 ms"
     }
   ]
 }
