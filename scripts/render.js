@@ -64,7 +64,7 @@ const paragraphs=copy=>copy.split('\n').map(line=>'<p>'+e(line)+'</p>').join('')
 function expandedMuseumNarrative(p){
  const data=JSON.parse(
    fs.readFileSync(
-     'case-studies/content/historical-glass-museum.json',
+     'scripts/content/historical-glass-museum.json',
      'utf8'
    )
  );

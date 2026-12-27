@@ -1,0 +1,1012 @@
+{
+  "title": "Historical Glass Museum Foundation",
+  "sections": [
+    {
+      "id": "project-overview",
+      "title": "Project Overview",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Preserving history through inclusive digital design."
+        },
+        {
+          "type": "text",
+          "text": "Modernizing a legacy museum website to create a responsive, accessible, and intuitive digital experience for an established community of predominantly older adults."
+        },
+        {
+          "type": "text",
+          "text": "Client: Historical Glass Museum Foundation — Redlands, California."
+        },
+        {
+          "type": "text",
+          "text": "Industry: Arts, Culture & Nonprofit."
+        },
+        {
+          "type": "text",
+          "text": "Discipline: Product Design, Inclusive Design, UX/UI Design and Web Development."
+        },
+        {
+          "type": "text",
+          "text": "Role: Product Designer, Developer and Board Member."
+        },
+        {
+          "type": "text",
+          "text": "Timeline: March 2026–Present. Initial launch: October 2026."
+        },
+        {
+          "type": "text",
+          "text": "Development budget: $0. Status: Live — Continuous Improvement."
+        },
+        {
+          "type": "text",
+          "text": "Primary audience: Adults aged 80 and older, based on membership demographics provided by the museum's board."
+        },
+        {
+          "type": "text",
+          "text": "Tools: Visual Studio Code, GitHub, Codex, Adobe Illustrator and cPanel."
+        },
+        {
+          "type": "text",
+          "text": "Technology: HTML, CSS and JavaScript."
+        },
+        {
+          "type": "text",
+          "text": "01 — Background"
+        },
+        {
+          "type": "text",
+          "text": "The Historical Glass Museum is a nonprofit cultural institution dedicated to preserving, exhibiting, and celebrating the history of American glass."
+        },
+        {
+          "type": "text",
+          "text": "The museum's digital presence relied on a legacy website dating back to 1999. Although the website contained valuable historical information, institutional records, photographs, and educational resources, its interface had not adapted to contemporary browsing environments."
+        },
+        {
+          "type": "text",
+          "text": "After attempting to make a donation using a mobile device, I encountered significant usability barriers that made navigating the website unnecessarily difficult."
+        },
+        {
+          "type": "text",
+          "text": "Recognizing an opportunity to improve the museum's digital presence, I independently approached the organization with a proposal to redesign its website."
+        },
+        {
+          "type": "text",
+          "text": "Rather than receiving financial compensation, I joined the museum's board of directors, establishing an ongoing relationship with the organization and assuming responsibility for its digital experience."
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "The Challenge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "02 — Problem Definition"
+        },
+        {
+          "type": "text",
+          "text": "The original website served an important institutional purpose but relied on a fixed-width layout, outdated navigation patterns, and inefficient content organization."
+        },
+        {
+          "type": "text",
+          "text": "These limitations were particularly apparent on mobile devices, where the interface did not adapt to smaller screen sizes."
+        },
+        {
+          "type": "text",
+          "text": "According to information provided by the board, the museum's membership primarily consists of adults aged 80 and older. Modernization therefore required balancing contemporary design standards with familiar interaction patterns, readable content, and straightforward access to information."
+        },
+        {
+          "type": "text",
+          "text": "Identified problems included nonresponsive layouts, poor mobile usability, slow perceived loading, inefficient information architecture, limited visual hierarchy, disruptive newsletter navigation, inconsistent content presentation, and an outdated visual experience."
+        },
+        {
+          "type": "text",
+          "text": "Design challenge: How might we modernize the digital presence of a historic nonprofit museum while preserving its institutional identity and enabling adults aged 80 and older to independently access information and essential services?"
+        },
+        {
+          "type": "text",
+          "text": "03 — Organizational Objectives"
+        },
+        {
+          "type": "text",
+          "text": "The website serves as an informational and communication platform supporting the museum's physical location, existing membership, and broader institutional mission."
+        },
+        {
+          "type": "text",
+          "text": "Organizational objectives include increasing awareness, encouraging attendance, facilitating financial and material donations, supporting membership acquisition and renewal, recruiting volunteers, preserving historical information, providing educational resources, maintaining engagement with existing members, and introducing the museum to younger generations."
+        },
+        {
+          "type": "text",
+          "text": "The objective was not to transform the museum into a digital-first institution. Instead, the website needed to function as a reliable introduction to the physical museum and a practical resource for its existing community."
+        }
+      ]
+    },
+    {
+      "id": "role-responsibilities",
+      "title": "Product Ownership & Constraints",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I independently initiated the project and assumed responsibility for its design, implementation, deployment, and ongoing maintenance."
+        },
+        {
+          "type": "text",
+          "text": "My responsibilities include stakeholder communication, content preservation, information architecture, responsive interface design, accessibility considerations, interaction design, front-end implementation, version control, deployment, and iterative improvements."
+        },
+        {
+          "type": "text",
+          "text": "05 — Project Constraints"
+        },
+        {
+          "type": "text",
+          "text": "The project was developed within the operational and financial limitations of a volunteer-led nonprofit organization."
+        },
+        {
+          "type": "text",
+          "text": "Zero-dollar development budget — Minimize paid tools, subscriptions, and unnecessary dependencies."
+        },
+        {
+          "type": "text",
+          "text": "Predominantly older membership — Prioritize inclusive design, familiar interaction patterns, and readable content."
+        },
+        {
+          "type": "text",
+          "text": "Volunteer-led operations — Simplify ongoing maintenance and avoid introducing unnecessary administrative responsibilities."
+        },
+        {
+          "type": "text",
+          "text": "Geographically distributed board — Accommodate flexible communication and stakeholder coordination."
+        },
+        {
+          "type": "text",
+          "text": "Existing hosting infrastructure — Maintain compatibility with established technical arrangements."
+        },
+        {
+          "type": "text",
+          "text": "Established institutional identity — Preserve the museum's original logo, signature color, and historical character."
+        },
+        {
+          "type": "text",
+          "text": "Historical content library — Protect existing information, photographs, newsletters, and educational resources."
+        },
+        {
+          "type": "text",
+          "text": "Existing donation arrangements — Maintain familiar payment methods and established third-party services."
+        },
+        {
+          "type": "text",
+          "text": "Limited technical resources — Avoid unnecessary architectural complexity."
+        },
+        {
+          "type": "text",
+          "text": "These constraints established clear boundaries for the project and helped prevent unnecessary feature development."
+        }
+      ]
+    },
+    {
+      "id": "research-competitive-analysis",
+      "title": "Research & Discovery",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "04 — Research & Discovery"
+        },
+        {
+          "type": "text",
+          "text": "Research was informed by firsthand evaluation of the original website, stakeholder discussions, membership demographics provided by the board, and comparative analysis of other glass museum websites across the United States."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholder Research"
+        },
+        {
+          "type": "text",
+          "text": "Through communication with the museum's board of directors, three content areas emerged as particularly important: newsletters, announcements, and gift shop information."
+        },
+        {
+          "type": "text",
+          "text": "The museum's existing community primarily uses Facebook for communication and engagement. The website was therefore positioned as a complementary institutional resource rather than a replacement for established communication channels."
+        },
+        {
+          "type": "text",
+          "text": "Monthly board meetings provide opportunities to discuss museum operations, review announcements, and identify necessary website updates."
+        },
+        {
+          "type": "text",
+          "text": "Audience Analysis"
+        },
+        {
+          "type": "text",
+          "text": "The museum's predominantly older membership influenced the project's approach to typography, navigation, interaction design, and accessibility."
+        },
+        {
+          "type": "text",
+          "text": "Rather than assuming that older adults share identical abilities or technical preferences, the design prioritizes broadly inclusive interaction patterns that benefit visitors across different ages, devices, and levels of digital familiarity."
+        },
+        {
+          "type": "text",
+          "text": "Visual accessibility — Legible typography and sufficient contrast."
+        },
+        {
+          "type": "text",
+          "text": "Navigation — Familiar, consistent navigation patterns."
+        },
+        {
+          "type": "text",
+          "text": "Motor accessibility — Larger interactive elements and reduced interaction precision requirements."
+        },
+        {
+          "type": "text",
+          "text": "Cognitive accessibility — Clear information hierarchy and predictable interactions."
+        },
+        {
+          "type": "text",
+          "text": "Device compatibility — Responsive layouts that accommodate different screen sizes."
+        },
+        {
+          "type": "text",
+          "text": "Information retrieval — Direct access to essential visitor and membership content."
+        },
+        {
+          "type": "text",
+          "text": "Established habits — Preservation of existing museum services and communication channels."
+        },
+        {
+          "type": "text",
+          "text": "These considerations informed the design direction rather than representing findings from formal usability testing."
+        },
+        {
+          "type": "text",
+          "text": "Competitive Analysis"
+        },
+        {
+          "type": "text",
+          "text": "I reviewed several glass museum websites across the United States to evaluate industry conventions, visual presentation, navigation, and functionality."
+        },
+        {
+          "type": "text",
+          "text": "The websites reviewed generally relied on simple, static informational layouts with limited visual differentiation."
+        },
+        {
+          "type": "text",
+          "text": "Within the sample reviewed, the Historical Glass Museum was the only website observed to lack responsive design."
+        },
+        {
+          "type": "text",
+          "text": "This presented an opportunity to improve the museum's digital presence without introducing unnecessary complexity or departing from familiar institutional website conventions."
+        },
+        {
+          "type": "text",
+          "text": "06 — Legacy Website Evaluation"
+        },
+        {
+          "type": "text",
+          "text": "The original website contained substantial historical and institutional content but presented that information through an outdated interface."
+        },
+        {
+          "type": "text",
+          "text": "Its fixed-width layout created significant barriers on smaller devices. Navigation relied on a traditional sidebar structure, while content was frequently presented through dense text, photographs, and separate documents."
+        },
+        {
+          "type": "text",
+          "text": "Newsletter links opened PDFs in separate browser windows, interrupting the browsing experience and requiring visitors to navigate between multiple contexts."
+        },
+        {
+          "type": "text",
+          "text": "The original experience exhibited limited typographic hierarchy, inefficient content organization, dispersed photography, inconsistent visual presentation, and slow perceived loading."
+        },
+        {
+          "type": "text",
+          "text": "Although the visual presentation required modernization, the existing content remained valuable. The redesign therefore focused on improving how information was organized, presented, and accessed rather than replacing the museum's historical digital assets."
+        }
+      ]
+    },
+    {
+      "id": "information-architecture",
+      "title": "Information Architecture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "07 — Information Architecture"
+        },
+        {
+          "type": "text",
+          "text": "The original website's navigation structure was reorganized to create clearer relationships between content categories."
+        },
+        {
+          "type": "text",
+          "text": "The revised architecture prioritizes practical visitor information while maintaining access to the museum's institutional resources."
+        },
+        {
+          "type": "text",
+          "text": "Primary information: opening hours, location, visitor information, and announcements."
+        },
+        {
+          "type": "text",
+          "text": "Secondary information: museum history, collection gallery, gift shop, newsletters, membership, donations, volunteer opportunities, and educational resources."
+        },
+        {
+          "type": "text",
+          "text": "The homepage prioritizes opening hours, location, and announcements because these directly support the immediate needs of museum visitors and existing members."
+        },
+        {
+          "type": "text",
+          "text": "Related information was consolidated into more coherent sections, reducing unnecessary navigation and supporting content discoverability."
+        },
+        {
+          "type": "text",
+          "text": "The information architecture uses familiar terminology rather than requiring visitors to understand the museum's internal organizational structure."
+        },
+        {
+          "type": "text",
+          "text": "The intended experience is straightforward: visitors should be able to identify where they need to go, understand what information is available, and recognize the next action without unnecessary interpretation."
+        }
+      ]
+    },
+    {
+      "id": "user-flows",
+      "title": "User Journeys & Interaction Design",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The following flows document the intended pathways through the redesigned experience. They describe the implemented interaction model rather than findings from observed usability sessions."
+        },
+        {
+          "type": "text",
+          "text": "Visit planning: Homepage → Visitor information → Opening hours → Location and directions."
+        },
+        {
+          "type": "text",
+          "text": "Membership: Homepage → Membership → Membership information → Download printable application → Submit application and payment by mail."
+        },
+        {
+          "type": "text",
+          "text": "The membership pathway preserves the museum's existing operational process. An earlier online application approach was replaced with a printable application to reduce administrative and technical dependencies."
+        },
+        {
+          "type": "text",
+          "text": "Donations: Homepage → Support or donations → Donation information → Existing external donation platform, Donorbox."
+        },
+        {
+          "type": "text",
+          "text": "The donation pathway maintains established payment arrangements rather than introducing a new financial processing system."
+        },
+        {
+          "type": "text",
+          "text": "Newsletter access: Homepage or navigation → Newsletters → Select publication → View available document."
+        },
+        {
+          "type": "text",
+          "text": "The newsletter interface reduces the need to navigate between separate browser windows while preserving access to historical publications."
+        },
+        {
+          "type": "text",
+          "text": "Collection exploration: Navigation → Gallery → Explore museum photography."
+        },
+        {
+          "type": "text",
+          "text": "Gift shop: Navigation → Gift shop information → Plan an in-person visit."
+        },
+        {
+          "type": "text",
+          "text": "Contact: Navigation → Contact → Contact information or inquiry interface."
+        },
+        {
+          "type": "text",
+          "text": "The contact interface incorporates labeled fields, validation, and feedback considerations. Telephone contact provides an alternative pathway. Contact-form delivery requires configuration before it can be treated as a reliable communication channel."
+        },
+        {
+          "type": "text",
+          "text": "Each pathway was designed to minimize unnecessary decisions and provide a recognizable next action."
+        }
+      ]
+    },
+    {
+      "id": "visual-identity-design-system",
+      "title": "Visual Design Strategy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "08 — Visual Design Strategy"
+        },
+        {
+          "type": "text",
+          "text": "Preserving Institutional Identity"
+        },
+        {
+          "type": "text",
+          "text": "The redesign builds upon the museum's established visual identity rather than introducing a complete rebrand."
+        },
+        {
+          "type": "text",
+          "text": "The original logo and signature blue were retained to preserve institutional recognition and familiarity."
+        },
+        {
+          "type": "text",
+          "text": "Complementary red and yellow accents were introduced to reinforce the museum's classic Americana character, drawing upon the historical and cultural qualities associated with its collections."
+        },
+        {
+          "type": "text",
+          "text": "The visual direction balances historical character with contemporary web design, avoiding an aesthetic that would feel disconnected from the institution itself."
+        },
+        {
+          "type": "text",
+          "text": "Typography"
+        },
+        {
+          "type": "text",
+          "text": "Typography was selected to balance elegance with legibility. The objective was to create a refined institutional experience while accommodating the reading needs of an older audience."
+        },
+        {
+          "type": "text",
+          "text": "Typographic hierarchy distinguishes headings, supporting information, navigation, and body content, allowing visitors to identify relevant information more efficiently."
+        },
+        {
+          "type": "text",
+          "text": "Photography"
+        },
+        {
+          "type": "text",
+          "text": "Existing museum photography was preserved and migrated into the redesigned website. Images were optimized for web delivery while maintaining their historical authenticity."
+        },
+        {
+          "type": "text",
+          "text": "Rather than replacing original assets with generic imagery, the design uses the museum's existing photographs to communicate its identity and showcase its collection."
+        },
+        {
+          "type": "text",
+          "text": "Design Principles"
+        },
+        {
+          "type": "text",
+          "text": "The visual strategy is informed by hierarchy, balance, alignment, contrast, proximity, repetition, consistency, proportion, simplicity, and accessibility."
+        },
+        {
+          "type": "text",
+          "text": "These principles provide a framework for evaluating both the initial release and subsequent design refinements."
+        },
+        {
+          "type": "text",
+          "text": "09 — Design Process"
+        },
+        {
+          "type": "text",
+          "text": "The project followed an iterative, implementation-led design process."
+        },
+        {
+          "type": "text",
+          "text": "Because the museum already had an established website, content library, visual identity, and operational structure, the redesign began with an evaluation of the existing experience rather than a traditional new-product development process."
+        },
+        {
+          "type": "text",
+          "text": "Design decisions were implemented directly in code, allowing the interface to evolve through browser-based evaluation and visual refinement."
+        },
+        {
+          "type": "text",
+          "text": "Existing content and photographs were manually preserved, reorganized, and incorporated into the redesigned website."
+        },
+        {
+          "type": "text",
+          "text": "This approach allowed design and development to progress together while accommodating the project's financial and technical constraints."
+        },
+        {
+          "type": "text",
+          "text": "Project workflow: Evaluate the existing website → Identify usability and accessibility barriers → Establish stakeholder requirements → Review comparable museum websites → Preserve existing content → Reorganize information architecture → Establish visual direction → Develop responsive layouts → Implement functional improvements → Obtain stakeholder approval → Deploy → Maintain and evaluate."
+        }
+      ]
+    },
+    {
+      "id": "usability-testing-iterations",
+      "title": "Design Iterations & Accessibility",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10 — Version 1: Foundational Modernization"
+        },
+        {
+          "type": "text",
+          "text": "March–October 2026."
+        },
+        {
+          "type": "text",
+          "text": "The initial redesign focused on addressing the most immediate limitations of the original website."
+        },
+        {
+          "type": "text",
+          "text": "Rather than prioritizing extensive visual experimentation, Version 1 established a functional, responsive foundation that could support the museum's existing services and communication requirements."
+        },
+        {
+          "type": "text",
+          "text": "Responsive Design"
+        },
+        {
+          "type": "text",
+          "text": "The original fixed-width interface was replaced with responsive layouts that adapt to different screen sizes. This addressed the mobile usability barriers that initially motivated the project."
+        },
+        {
+          "type": "text",
+          "text": "Newsletter Experience"
+        },
+        {
+          "type": "text",
+          "text": "Previously, selecting a newsletter opened a PDF in a separate browser window. A JavaScript-powered newsletter interface was introduced to allow visitors to select and view available publications without leaving the page."
+        },
+        {
+          "type": "text",
+          "text": "This maintains browsing continuity and reduces unnecessary navigation between windows."
+        },
+        {
+          "type": "text",
+          "text": "Collection Gallery"
+        },
+        {
+          "type": "text",
+          "text": "Museum photography was consolidated into a dedicated gallery experience, providing visitors with a centralized way to explore the collection."
+        },
+        {
+          "type": "text",
+          "text": "The gallery preserves authentic museum imagery while improving its presentation and organization."
+        },
+        {
+          "type": "text",
+          "text": "Gift Shop"
+        },
+        {
+          "type": "text",
+          "text": "The gift shop was reorganized into a structured informational experience supporting in-person visits. The redesign maintains the museum's existing operational model rather than introducing an e-commerce platform."
+        },
+        {
+          "type": "text",
+          "text": "Visitor Information"
+        },
+        {
+          "type": "text",
+          "text": "Essential information, including opening hours, location, and contact details, was given greater prominence within the website's information hierarchy."
+        },
+        {
+          "type": "text",
+          "text": "Donations and Membership"
+        },
+        {
+          "type": "text",
+          "text": "The museum's existing donation arrangements were preserved. Rather than introducing new payment infrastructure, the redesign maintains established donation methods while improving access to supporting information."
+        },
+        {
+          "type": "text",
+          "text": "Membership discoverability was addressed through a more prominent membership action and expandable content."
+        },
+        {
+          "type": "text",
+          "text": "Accessibility"
+        },
+        {
+          "type": "text",
+          "text": "Accessibility was a primary objective of the initial redesign. Implementation incorporated responsive layouts, readable typography, descriptive image alternatives, semantic structure, keyboard accessibility considerations, and more prominent interactive elements."
+        },
+        {
+          "type": "text",
+          "text": "Additional accessibility considerations include focus indicators, labeled form controls, skip navigation, and reduced-motion support. These features require verification through a structured accessibility evaluation."
+        },
+        {
+          "type": "text",
+          "text": "Formal accessibility conformance has not yet been established."
+        },
+        {
+          "type": "text",
+          "text": "14 — Version 2: Visual & Accessibility Refinement"
+        },
+        {
+          "type": "text",
+          "text": "December 2026–Ongoing."
+        },
+        {
+          "type": "text",
+          "text": "Following approximately two months of operation, the project entered a second major design iteration."
+        },
+        {
+          "type": "text",
+          "text": "Although Version 1 addressed the original website's immediate responsive and functional limitations, opportunities remained to improve its visual sophistication and design consistency."
+        },
+        {
+          "type": "text",
+          "text": "The second iteration is motivated by a critical evaluation of the existing interface, particularly its header, navigation, spacing, proportions, and overall composition."
+        },
+        {
+          "type": "text",
+          "text": "Identified opportunities include reducing visual clutter within the header, simplifying navigation presentation, improving spacing and alignment, establishing more consistent component proportions, refining typography and visual hierarchy, strengthening relationships between content sections, improving visual cohesion, evaluating accessibility, resolving technical issues, and preserving historical content."
+        },
+        {
+          "type": "text",
+          "text": "Version 2 focuses on creating a more refined institutional experience without compromising the familiarity and simplicity required by the museum's established audience."
+        },
+        {
+          "type": "text",
+          "text": "The visual direction continues to reflect the museum's Americana identity while introducing more intentional composition, restrained decorative elements, and consistent interface patterns."
+        },
+        {
+          "type": "text",
+          "text": "The objective is not to increase the complexity of the website, but to improve the quality of its existing experience."
+        },
+        {
+          "type": "text",
+          "text": "Product Scope"
+        },
+        {
+          "type": "text",
+          "text": "The website will remain an informational platform supporting the physical museum. Expansion into e-commerce, a comprehensive digital museum, or a complex content management platform falls outside the current project scope."
+        },
+        {
+          "type": "text",
+          "text": "15 — Accessibility Evaluation"
+        },
+        {
+          "type": "text",
+          "text": "The second iteration includes a planned structured evaluation of the website against WCAG 2.2 Level AA accessibility criteria."
+        },
+        {
+          "type": "text",
+          "text": "Color contrast — Text and interface visibility."
+        },
+        {
+          "type": "text",
+          "text": "Typography — Readability and text scaling."
+        },
+        {
+          "type": "text",
+          "text": "Keyboard navigation — Access to interactive elements without a pointing device."
+        },
+        {
+          "type": "text",
+          "text": "Focus indicators — Visible and distinguishable keyboard focus."
+        },
+        {
+          "type": "text",
+          "text": "Semantic structure — Meaningful document hierarchy and landmarks."
+        },
+        {
+          "type": "text",
+          "text": "Alternative text — Descriptive alternatives for meaningful image content."
+        },
+        {
+          "type": "text",
+          "text": "Interactive controls — Appropriate target sizes and clear labeling."
+        },
+        {
+          "type": "text",
+          "text": "Responsive behavior — Reflow across screen sizes and zoom levels."
+        },
+        {
+          "type": "text",
+          "text": "Forms — Accessible labels, instructions, validation, and error handling."
+        },
+        {
+          "type": "text",
+          "text": "Navigation — Consistency and predictability."
+        },
+        {
+          "type": "text",
+          "text": "Motion — Respect for reduced-motion preferences."
+        },
+        {
+          "type": "text",
+          "text": "Documents — Accessible newsletter navigation and evaluation of document accessibility."
+        },
+        {
+          "type": "text",
+          "text": "Automated testing will be supplemented by manual evaluation where appropriate. Automated accessibility scores alone will not be treated as evidence of full WCAG conformance."
+        },
+        {
+          "type": "text",
+          "text": "Formal moderated usability testing with representative older adults remains an important opportunity for future evaluation."
+        }
+      ]
+    },
+    {
+      "id": "final-product",
+      "title": "Development, Implementation & Launch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11 — Development & Implementation"
+        },
+        {
+          "type": "text",
+          "text": "The website was independently developed using HTML, CSS, and JavaScript."
+        },
+        {
+          "type": "text",
+          "text": "Development tools included Visual Studio Code, GitHub, OpenAI Codex, Adobe Illustrator, and cPanel."
+        },
+        {
+          "type": "text",
+          "text": "GitHub supports source-code management and version control. Production hosting is identified in the project documentation as the museum's existing InMotion Hosting infrastructure."
+        },
+        {
+          "type": "text",
+          "text": "The implementation avoids unnecessary framework dependencies and additional development expenses."
+        },
+        {
+          "type": "text",
+          "text": "Although ongoing maintenance requires foundational web development knowledge, the lightweight architecture provides a relatively straightforward technical foundation for future developers."
+        },
+        {
+          "type": "text",
+          "text": "Technical priorities include responsive behavior, maintainable source code, optimized image assets, semantic HTML, accessible interaction patterns, infrastructure compatibility, minimal external dependencies, and preservation of historical content."
+        },
+        {
+          "type": "text",
+          "text": "AI-Assisted Development"
+        },
+        {
+          "type": "text",
+          "text": "AI-assisted development supported code production, debugging, implementation, and technical review. I retained responsibility for defining requirements, establishing the visual direction, evaluating the interface, making design decisions, and overseeing the resulting product."
+        },
+        {
+          "type": "text",
+          "text": "12 — Launch & Stakeholder Feedback"
+        },
+        {
+          "type": "text",
+          "text": "October 2026."
+        },
+        {
+          "type": "text",
+          "text": "The redesigned website received board approval and was launched in October 2026."
+        },
+        {
+          "type": "text",
+          "text": "Following deployment, the museum's board expressed positive feedback regarding the redesigned experience."
+        },
+        {
+          "type": "text",
+          "text": "Only minor adjustments were required following launch, with ongoing maintenance primarily focused on institutional announcements and routine content updates."
+        },
+        {
+          "type": "text",
+          "text": "Monthly board meetings continue to provide opportunities to identify necessary changes and maintain alignment with the museum's operational requirements."
+        },
+        {
+          "type": "text",
+          "text": "The initial release established a modernized digital foundation without introducing additional development expenses."
+        },
+        {
+          "type": "text",
+          "text": "The production experience includes visitor information, collection resources, membership applications, donation pathways, newsletter archives, gift shop information, educational resources, and contact information."
+        },
+        {
+          "type": "image",
+          "src": "assets/historical-glass-museum/museum-building.jpg",
+          "alt": "The Historical Glass Museum's blue Victorian building in Redlands, California.",
+          "caption": "The museum's Victorian architecture informed the visual direction of the digital experience."
+        },
+        {
+          "type": "link",
+          "label": "Explore the live website",
+          "url": "https://historicalglassmuseum.com/"
+        }
+      ]
+    },
+    {
+      "id": "outcomes-reflections",
+      "title": "Analytics, Outcomes & Reflection",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13 — Post-Launch Evaluation"
+        },
+        {
+          "type": "text",
+          "text": "December 2026."
+        },
+        {
+          "type": "text",
+          "text": "Prior to beginning the second major design iteration, available server access logs were reviewed to establish a preliminary post-launch baseline."
+        },
+        {
+          "type": "text",
+          "text": "The analysis focused on page requests, device classifications, historical document access, and technical errors."
+        },
+        {
+          "type": "text",
+          "text": "Preliminary Analytics"
+        },
+        {
+          "type": "text",
+          "text": "Raw request records: 2,990."
+        },
+        {
+          "type": "text",
+          "text": "Duplicate records removed: 409."
+        },
+        {
+          "type": "text",
+          "text": "Identifiable automated requests: 950."
+        },
+        {
+          "type": "text",
+          "text": "Filtered successful page requests: 357."
+        },
+        {
+          "type": "text",
+          "text": "Mobile and tablet page request share: 18.8%."
+        },
+        {
+          "type": "text",
+          "text": "Historical newsletter PDFs requested: 32 distinct documents."
+        },
+        {
+          "type": "text",
+          "text": "Recorded HTTP 404 responses: 299."
+        },
+        {
+          "type": "text",
+          "text": "Most Frequently Accessed Pages"
+        },
+        {
+          "type": "text",
+          "text": "Homepage: 61.1%. Contact: 9.5%. About: 7.0%. Gallery: 6.4%. Gift Shop: 4.2%. Resources: 3.4%. Support: 3.4%. Newsletters: 2.5%. Donations: 2.5%."
+        },
+        {
+          "type": "text",
+          "text": "Key Finding — Responsive Design Remains Relevant"
+        },
+        {
+          "type": "text",
+          "text": "Approximately 18.8% of filtered successful page requests originated from identifiable mobile or tablet browsers, reinforcing the importance of maintaining responsive layouts."
+        },
+        {
+          "type": "text",
+          "text": "Key Finding — Practical Visitor Information Is a Priority"
+        },
+        {
+          "type": "text",
+          "text": "The homepage and contact page accounted for the largest shares of filtered page requests, supporting continued emphasis on opening hours, location, and contact information."
+        },
+        {
+          "type": "text",
+          "text": "Key Finding — Historical Documents Retain Relevance"
+        },
+        {
+          "type": "text",
+          "text": "Requests were recorded for 32 distinct newsletter PDFs, including historical editions dating back to 2013–2014."
+        },
+        {
+          "type": "text",
+          "text": "This reinforces the importance of preserving historical documents and maintaining access to existing URLs."
+        },
+        {
+          "type": "text",
+          "text": "Key Finding — Technical Maintenance Remains Necessary"
+        },
+        {
+          "type": "text",
+          "text": "Recorded HTTP errors identified opportunities to resolve missing resources, investigate failed requests, and improve legacy URL redirects."
+        },
+        {
+          "type": "text",
+          "text": "Research Limitations"
+        },
+        {
+          "type": "text",
+          "text": "The available logs represent three partial days of recorded activity rather than a comprehensive monthly or annual dataset."
+        },
+        {
+          "type": "text",
+          "text": "Server requests do not directly represent individual visitors, completed tasks, satisfaction, or donation conversions. Automated traffic may remain within the filtered sample."
+        },
+        {
+          "type": "text",
+          "text": "A directly comparable pre-launch visitor analytics baseline has not been established. Consequently, the available figures cannot establish a quantitative improvement attributable to the redesign."
+        },
+        {
+          "type": "text",
+          "text": "The findings are treated as preliminary behavioral and technical indicators rather than definitive measures of redesign success."
+        },
+        {
+          "type": "text",
+          "text": "16 — Success Metrics"
+        },
+        {
+          "type": "text",
+          "text": "Version 2 will be evaluated against a combination of visual, functional, accessibility, and technical criteria."
+        },
+        {
+          "type": "text",
+          "text": "Development budget: $0 baseline. Objective: Maintain."
+        },
+        {
+          "type": "text",
+          "text": "Responsive design: Implemented. Objective: Maintain and refine."
+        },
+        {
+          "type": "text",
+          "text": "Visual consistency: Qualitative concerns identified. Objective: Improve."
+        },
+        {
+          "type": "text",
+          "text": "Navigation clarity: Refinement required. Objective: Improve."
+        },
+        {
+          "type": "text",
+          "text": "Historical document access: 32 distinct PDFs requested. Objective: Preserve access."
+        },
+        {
+          "type": "text",
+          "text": "Missing favicon responses: 89 recorded. Objective: Resolve missing resource."
+        },
+        {
+          "type": "text",
+          "text": "HTTP 404 responses: 299 recorded. Objective: Investigate and reduce legitimate failures."
+        },
+        {
+          "type": "text",
+          "text": "Lighthouse accessibility: Pending baseline measurement. Objective: Improve toward 100."
+        },
+        {
+          "type": "text",
+          "text": "Lighthouse performance: Pending baseline measurement. Objective: Improve toward 90 or higher."
+        },
+        {
+          "type": "text",
+          "text": "WCAG 2.2 AA: Not formally verified. Objective: Evaluate and remediate."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholder satisfaction: Positive qualitative feedback. Objective: Maintain."
+        },
+        {
+          "type": "text",
+          "text": "Technical measurements will be collected under comparable conditions before and after implementation wherever possible."
+        },
+        {
+          "type": "text",
+          "text": "17 — Reflection"
+        },
+        {
+          "type": "text",
+          "text": "The Historical Glass Museum project demonstrates the challenges of designing within an established organization rather than developing a speculative product."
+        },
+        {
+          "type": "text",
+          "text": "The project required balancing accessibility, institutional identity, historical preservation, technical maintainability, financial limitations, and stakeholder communication."
+        },
+        {
+          "type": "text",
+          "text": "One of the most significant challenges was coordinating communication with a geographically distributed board whose members had varying levels of technical familiarity."
+        },
+        {
+          "type": "text",
+          "text": "The initial release prioritized solving immediate usability problems. Continued evaluation identified opportunities to improve the visual experience without changing the museum's fundamental digital strategy."
+        },
+        {
+          "type": "text",
+          "text": "The project also reinforced the distinction between functional implementation and mature visual design. A website can successfully address technical requirements while still benefiting from stronger composition, hierarchy, consistency, and refinement."
+        },
+        {
+          "type": "text",
+          "text": "Moving forward, the project provides an opportunity to develop a more systematic approach to design evaluation, accessibility validation, representative usability testing, and measurable product improvement."
+        },
+        {
+          "type": "text",
+          "text": "18 — Conclusion"
+        },
+        {
+          "type": "text",
+          "text": "The Historical Glass Museum redesign transforms a legacy digital presence into a responsive informational website that preserves the institution's history while improving access to its essential services."
+        },
+        {
+          "type": "text",
+          "text": "Developed with a zero-dollar development budget and maintained through ongoing stakeholder collaboration, the project demonstrates how thoughtful design and lightweight technology can support a small nonprofit organization."
+        },
+        {
+          "type": "text",
+          "text": "The continuing refinement of the website reflects an ongoing product lifecycle in which deployment is not the conclusion of the design process, but the foundation for future evaluation and improvement."
+        },
+        {
+          "type": "text",
+          "text": "The central objective remains unchanged: to create a digital experience that respects the museum's history, serves its established community, and makes essential information accessible without unnecessary complexity."
+        }
+      ]
+    }
+  ]
+}
