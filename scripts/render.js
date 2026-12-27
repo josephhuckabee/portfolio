@@ -60,7 +60,86 @@ function entries(items){
  }).join('\n');
 }
 const paragraphs=copy=>copy.split('\n').map(line=>'<p>'+e(line)+'</p>').join('');
+
+function expandedMuseumNarrative(p){
+ const data=JSON.parse(
+   fs.readFileSync(
+     'case-studies/content/historical-glass-museum.json',
+     'utf8'
+   )
+ );
+
+ const subsections=new Set([
+   'Stakeholder Research',
+   'Audience Analysis',
+   'Competitive Analysis',
+   'Preserving Institutional Identity',
+   'Typography',
+   'Photography',
+   'Design Principles',
+   'Responsive Design',
+   'Newsletter Experience',
+   'Collection Gallery',
+   'Gift Shop',
+   'Visitor Information',
+   'Donations and Membership',
+   'Accessibility',
+   'Product Scope',
+   'AI-Assisted Development',
+   'Preliminary Analytics',
+   'Most Frequently Accessed Pages',
+   'Research Limitations'
+ ]);
+
+ const intro=[];
+ const chapters=[];
+ let current=null;
+
+ for(const section of data.sections){
+   for(const block of section.blocks){
+     if(block.type!=='text')continue;
+
+     const text=block.text;
+     const match=text.match(/^(\d{2})\s*[—–-]\s*(.+)$/);
+
+     if(match){
+       current={
+         number:Number(match[1]),
+         title:match[2],
+         blocks:[]
+       };
+       chapters.push(current);
+       continue;
+     }
+
+     const html=subsections.has(text) ||
+       text.startsWith('Key Finding —')
+       ? '<h3>'+e(text)+'</h3>'
+       : '<p>'+e(text)+'</p>';
+
+     if(current)current.blocks.push(html);
+     else intro.push(html);
+   }
+ }
+
+ chapters.sort((a,b)=>a.number-b.number);
+
+ return '<section class="museum-overview">'+
+   '<h2>Project Overview</h2>'+
+   intro.join('')+
+   '</section>'+
+   chapters.map(chapter=>
+     '<section class="museum-chapter" id="museum-section-'+
+     chapter.number+'">'+
+     '<h2>'+String(chapter.number).padStart(2,'0')+
+     '. '+e(chapter.title)+'</h2>'+
+     chapter.blocks.join('')+
+     '</section>'
+   ).join('');
+}
+
 function narrative(p){
+ if(p.slug==='historical-glass-museum')return expandedMuseumNarrative(p);
  const sections=[['problem','Problem'],['vision','Product vision'],['approach','Approach'],
    ['objectives','Research objectives'],['findings','Research findings'],['competition','Competitive analysis'],
    ['needs','User needs'],['painPoints','Pain points'],['flows','User flows'],['journey','Journey map'],

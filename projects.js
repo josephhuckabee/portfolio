@@ -1,39 +1,39 @@
 // Build input only. Never ship this file to browsers.
 module.exports = [
-{
-  "slug": "now-roaming",
-  "title": "Now Roaming",
-  "categories": [
-    "product-design",
-    "art-direction"
-  ],
-  "type": "study",
-  "tier": "flagship",
-  "discipline": "Product Design / Art Direction",
-  "description": "A digital travel journal where readers can trace a route on a map, then explore each stop through photographs and field notes.",
-  "tags": [
-    "Product design",
-    "UX/UI",
-    "Art direction",
-    "Content management"
-  ],
-  "alt": "Now Roaming homepage featuring a mountainous Vietnamese landscape, editorial typography and gold navigation buttons.",
-  "live": "https://youarenowroaming.com/",
-  "id": "now-roaming",
-  "order": 5,
-  "featured": true,
-  "visibility": "public",
-  "status": "published",
-  "thumbnail": "now-roaming",
-  "hero": "now-roaming",
-  "year": "2026",
-  "role": "Product design, art direction and development",
-  "industry": "Travel and digital publishing",
-  "tools": "Eleventy, JavaScript, CSS, Supabase and Leaflet",
-  "problem": "How could a reader follow a journey on a map without losing the thread of a story? I also needed a way to publish short updates alongside longer journal entries.",
-  "approach": "I gave photographs and long-form writing the most space in the journal. For readers curious about a location, I designed a second way into the publication through routes and check-ins.",
-  "solution": "Readers can trace a route on an interactive map or browse the journal and field notes. I built a custom publishing system to manage the entries and location updates."
-},
+  {
+    "slug": "now-roaming",
+    "title": "Now Roaming",
+    "categories": [
+      "product-design",
+      "art-direction"
+    ],
+    "type": "study",
+    "tier": "flagship",
+    "discipline": "Product Design / Art Direction",
+    "description": "A digital travel journal where readers can trace a route on a map, then explore each stop through photographs and field notes.",
+    "tags": [
+      "Product design",
+      "UX/UI",
+      "Art direction",
+      "Content management"
+    ],
+    "alt": "Now Roaming homepage featuring a mountainous Vietnamese landscape, editorial typography and gold navigation buttons.",
+    "live": "https://youarenowroaming.com/",
+    "id": "now-roaming",
+    "order": 5,
+    "featured": true,
+    "visibility": "public",
+    "status": "published",
+    "thumbnail": "now-roaming",
+    "hero": "now-roaming",
+    "year": "2026",
+    "role": "Product design, art direction and development",
+    "industry": "Travel and digital publishing",
+    "tools": "Eleventy, JavaScript, CSS, Supabase and Leaflet",
+    "problem": "How could a reader follow a journey on a map without losing the thread of a story? I also needed a way to publish short updates alongside longer journal entries.",
+    "approach": "I gave photographs and long-form writing the most space in the journal. For readers curious about a location, I designed a second way into the publication through routes and check-ins.",
+    "solution": "Readers can trace a route on an interactive map or browse the journal and field notes. I built a custom publishing system to manage the entries and location updates."
+  },
   {
     "slug": "historical-glass-museum",
     "title": "Historical Glass Museum Foundation",
@@ -43,7 +43,7 @@ module.exports = [
     "type": "study",
     "tier": "flagship",
     "discipline": "Product Design / UX",
-    "description": "A mobile-first museum website that brings hours, directions and collection highlights together for visitors planning a trip to Redlands.",
+    "description": "Modernizing a legacy museum website for an established community of predominantly older adults.",
     "tags": [
       "UX / UI",
       "Information architecture",
@@ -60,10 +60,10 @@ module.exports = [
     "thumbnail": "historical-glass-museum",
     "hero": "historical-glass-museum",
     "year": 2026,
-    "industry": "Arts and culture · Nonprofit",
-    "role": "Product designer",
-    "collaborators": "Historical Glass Museum Foundation leadership",
-    "tools": "HTML, CSS, JavaScript, GitHub Pages and Codex",
+    "industry": "Arts, Culture & Nonprofit",
+    "role": "Product Designer, Developer & Board Member",
+    "collaborators": "Historical Glass Museum Board of Directors",
+    "tools": "VS Code, GitHub, Codex, Adobe Illustrator, cPanel, HTML, CSS and JavaScript",
     "problem": "The Historical Glass Museum’s website dated back to the late 1990s. After years of updates, the volunteer team needed a site they could maintain and visitors could use on a phone. Someone planning a trip needed hours and directions. A prospective member needed to compare benefits and find the application.",
     "approach": "I worked with museum leadership to organize the site around visiting, exploring the collection and supporting the museum. I started with the smallest screen, giving the navigation short labels and the text room to breathe. I included a skip link and visible focus indicators for people navigating by keyboard.",
     "solution": "The museum’s Victorian home anchors the responsive homepage. Beside the photograph, “Plan Your Visit” and “Support the Museum” give visitors two clear starting points. A persistent membership link leads to benefits, an application and mailing instructions. Donations follow a separate route to Donorbox.",
@@ -75,8 +75,13 @@ module.exports = [
       }
     ],
     "projectType": "Legacy website modernization",
-    "designStrategy": "Mobile-first design and digital accessibility",
-    "deliverable": "Live, responsive website"
+    "designStrategy": "Inclusive, responsive and age-conscious design",
+    "deliverable": "Live responsive museum website",
+    "timeline": "March 2026 – Present",
+    "disciplines": "Product Design, Inclusive Design, UX/UI",
+    "responsibilities": "Research, design, development, deployment and ongoing maintenance",
+    "projectStatus": "Live — Continuous Improvement",
+    "introduction": "Preserving history through inclusive digital design."
   },
   {
     "id": "devs",
