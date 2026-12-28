@@ -19,29 +19,28 @@
     {{facts}}
   </section>
   {{challenge}}
+  {{search}}
   {{strategy}}
   {{access}}
   {{newsletters}}
   <section class="screen-group" id="testing">
-    <h2><span class="folio">06</span>Testing the redesign</h2>
+    <h2><span class="folio">07</span>Testing the redesign</h2>
     <div class="screen-copy">
-      <p>I used Playwright to check the redesign across browsers and screen sizes, axe-core to flag accessibility issues and Lighthouse to measure performance. After optimizing the photograph of the museum, I ran the tests again to see how much sooner the main content appeared on mobile.</p>
-      <p>AI helped me create and run these checks. I could repeat the same tests across 14 pages and catch problems that were easy to miss in a visual review.</p>
-      <p>The results give me a technical baseline. I still need manual accessibility verification and usability testing with real visitors to understand where people encounter barriers.</p>
+      <p>The photograph helps visitors recognize the house, but it was slowing down the mobile homepage. I optimized the image and ran three mobile Lighthouse tests locally. The first content appeared after a median of 1.05 seconds. The largest visible element appeared after 2.33 seconds, down from about 3.8 seconds.</p>
+      <p>I used Playwright to check layouts and interactions across browsers and axe-core to flag accessibility issues. I still need manual accessibility verification and usability testing with visitors to understand where they encounter barriers.</p>
     </div>
     <dl class="museum-results">{{results}}</dl>
     <details class="museum-notes">
       <summary>What the local tests measured</summary>
-      <p>My local automated tests found no broken images or content extending beyond the screen. The axe-core checks flagged no accessibility violations.</p>
-      <p>On the mobile homepage, Largest Contentful Paint fell from about 3.8 seconds to a median of 2.33 seconds across three runs. Lighthouse performance scores averaged 99.6 out of 100 on mobile and 100 on desktop across 14 pages. Actual load times vary with each visitor’s device and connection.</p>
+      <p>My local automated tests verified all 83 internal destinations and found no broken images or content extending beyond the screen. The axe-core checks flagged no accessibility violations.</p>
+      <p>I used the median First Contentful Paint and Largest Contentful Paint from the same three runs. These are lab measurements. Visitors’ load times depend on their devices and connections.</p>
     </details>
   </section>
   <section class="screen-group" id="publishing">
-    <h2><span class="folio">07</span>Publishing an update</h2>
+    <h2><span class="folio">08</span>Publishing an update</h2>
     <div class="screen-copy">
-      <p>Publishing a newsletter used to mean uploading files by hand in cPanel. I wanted to cut down on repetitive work and make it easy to trace each issue and its archive entry to the same update.</p>
-      <p>With AI assistance, I set up automated publishing through GitHub Actions while keeping the museum’s existing InMotion hosting.</p>
-      <p>I make changes locally in VS Code, then use the terminal to review them in Git and run tests. GitHub keeps a record of each change. When I push to the main branch, GitHub Actions publishes the update and checks the live site.</p>
+      <p>Publishing a newsletter used to require a manual upload in cPanel. I set up GitHub Actions so I can publish the PDF and its archive entry together while keeping the museum’s existing InMotion hosting.</p>
+      <p>I review my changes in Git and run tests locally. When I push to the main branch, GitHub Actions publishes the update and checks that the live site responds. The Git history shows exactly what changed with each issue.</p>
     </div>
     <figure class="museum-release">
       <ol aria-label="Publishing workflow">
@@ -52,46 +51,17 @@
         <li>InMotion production hosting</li>
         <li>Automated production verification</li>
       </ol>
-      <figcaption>
-        <strong>14 seconds</strong>
-        <span>One successful GitHub Actions run on December 27, 2026, including verification of 5 critical files and HTTP checks on 9 public URLs.</span>
-      </figcaption>
     </figure>
-    <details class="museum-notes">
-      <summary>Deployment safeguards and troubleshooting</summary>
-      <p>I gave the publishing workflow its own restricted SSH credentials and stored them as encrypted secrets in GitHub Actions. The CI/CD workflow verifies the server’s identity, runs one update at a time and removes temporary credentials after each attempt.</p>
-      <p>After reviewing the old server directories, I kept backups and obsolete files out of routine updates. The workflow transfers only eligible website files tracked in Git and preserves their permissions on the live server.</p>
-      <p>When an early run failed, I reviewed the results with AI assistance. All five files had arrived, but the live site check had failed. I corrected how the check identified itself to the server and verified that all nine URLs responded successfully on the next run.</p>
-      <p>I learned to check delivery and availability separately. A file can reach the server even when a visitor can’t open the page.</p>
-    </details>
   </section>
   <section class="screen-group">
-    <h2><span class="folio">08</span>Finding the museum</h2>
+    <h2><span class="folio">09</span>From search to a visit</h2>
     <div class="screen-copy">
-      <p>The old contact page and resource directory both had the title “Historical Glass Museum - Links.” I gave each page a distinct title, description and canonical URL so people could tell them apart in search results and browser tabs.</p>
-      <p>I checked legacy links to protect existing bookmarks. The old newsletter and About addresses led to the right pages and returned HTTP 200. A nonexistent page correctly returned 404.</p>
-      <h3>What search engines found</h3>
-      <p>I pointed robots.txt to the XML sitemap. On December 27, 2026, Google Search Console confirmed a successful submission and reported <strong>12 pages discovered</strong>. Discovery alone doesn’t confirm indexing.</p>
-      <p>Google confirmed that the homepage was indexed, that Googlebot successfully crawled it as a smartphone and that Google’s chosen canonical URL matched mine. Bing Webmaster Tools verified ownership and was still processing the sitemap.</p>
-      <details>
-        <summary>How the structured data connects the museum and foundation</summary>
-        <p>I used JSON-LD on the homepage to distinguish the governing Historical Glass Museum Foundation (Organization) from the physical museum in Redlands (Museum). The foundation lists the museum as its location and publishes the website (WebSite). The homepage (WebPage) belongs to that site and identifies the museum as its subject.</p>
-        <p>These connections and the semantic HTML help search engines and AI-assisted discovery tools interpret the site. Google’s Rich Results Test detected valid Local Business data.</p>
-      </details>
-    </div>
-  </section>
-  <section class="screen-group">
-    <h2><span class="folio">09</span>Measuring visitor needs</h2>
-    <div class="screen-copy">
-      <p>Can a visitor who finds the museum through search get directions? Can a collector find an earlier issue of the newsletter? I designed a measurement plan around these tasks.</p>
-      <p>Historical hosting records give context for traffic before launch. Search Console shows which queries lead to impressions and clicks. I’ll use those reports to establish a baseline for search visibility and visitor acquisition.</p>
-      <h3>Configured, awaiting approval</h3>
-      <p>I configured Google Analytics 4 to count page views and actions such as opening directions or a newsletter PDF. For Microsoft Clarity, I selected strict masking and excluded sensitive pages from click and scroll recordings.</p>
-      <p>Both services remain off pending museum approval. I’ll verify each integration after activation and collect a baseline only from visitors who opt in. A click through to Donorbox tells me someone followed a link. It can’t confirm a donation.</p>
-      <details>
-        <summary>Ongoing review plan</summary>
-        <p>I proposed monthly PageSpeed Insights checks and repeat checks after releases for the homepage, gallery and membership form. I’ll review loading, responsiveness and layout stability alongside accessibility findings, failed links and availability checks, then prioritize a fix for the next update.</p>
-      </details>
+      <p>The old contact page and resource directory shared the title “Historical Glass Museum - Links.” I gave each page a distinct title, description and canonical URL. I also checked that the old newsletter and About links still worked.</p>
+      <p>After I submitted the XML sitemap, Google Search Console reported <strong>12 pages discovered</strong> on December 27, 2026. I confirmed that Google had indexed the homepage and verified ownership in Bing Webmaster Tools.</p>
+      <p>To see whether more people find the museum, I’ll compare searches for its name with broader queries about Redlands attractions and American glass. Search Console shows how often the museum appears and which queries bring people to the site.</p>
+      <h3>How I’ll measure interest in visiting</h3>
+      <p>A click on Get Directions suggests someone is planning a trip. To see whether that interest translates into visits, I’d compare monthly directions clicks with attendance at the museum.</p>
+      <p>I configured Google Analytics 4 to count directions clicks and set up Microsoft Clarity with strict masking. Both services remain off pending museum approval. I’ll collect a baseline only from visitors who opt in.</p>
     </div>
   </section>
   <section class="screen-group">
@@ -100,8 +70,7 @@
       <p class="lead">We’re working on online membership. For now, applicants still mail the printed form and a check.</p>
       <h3>Applications and renewals</h3>
       <p>I’m designing a way to apply online while keeping the option to pay by mail. I’ve also proposed online renewals. The museum already accepts donations through Donorbox, but using it for membership dues requires board approval before implementation.</p>
-      <h3>Evaluation and maintenance</h3>
-      <p>I plan to test both paths for usability and accessibility, review analytics over time and measure completed memberships and donations separately from clicks. I also proposed automated regression tests before deployment, rollback safeguards and continuous uptime monitoring between releases.</p>
+      <p>I plan to test both paths for usability and accessibility and measure completed memberships separately from clicks.</p>
       <div class="actions">{{live}}</div>
     </div>
   </section>

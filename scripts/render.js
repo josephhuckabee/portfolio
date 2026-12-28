@@ -142,7 +142,7 @@ function screenshots(p){
  return rows.join('\n')+screenViewer('<section class="screen-image" tabindex="0" aria-label="Screenshot"></section>');
 }
 function museumStudy(p,back,pager){
- const [challenge,strategy,access,newsletters,history]=p.screenGroups;
+ const [challenge,strategy,access,newsletters,search]=p.screenGroups;
  const specimen=(screen,size)=>{
    const swatches=Object.entries(screen.palette).map(([role,hex])=>
      `<li><svg aria-hidden="true" width="100%" height="48"><rect width="100%" height="100%" fill="${e(hex)}"/></svg>${e(role)}<span>${e(hex)}</span></li>`);
@@ -153,7 +153,7 @@ function museumStudy(p,back,pager){
      layout==='specimen'?'(min-width:768px) min(45vw,32rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
    const screens=group.screens.map((s,i)=>{
      if(s.palette)return specimen(s,size);
-     if(layout==='reader')return screenFigure(s,`(min-width:768px) ${i===2?'min(26vw,22rem)':'min(32vw,28rem)'}, 92vw`);
+     if(layout==='reader')return screenFigure(s,`(min-width:768px) ${i===0?'min(40vw,34rem)':'min(25vw,22rem)'}, 92vw`);
      return screenFigure(s,size);
    });
    return `<div class="screens ${layout}">${screens.join('\n')}</div>`;
@@ -169,11 +169,11 @@ function museumStudy(p,back,pager){
    hero:image(p.hero,p.alt,'min(92vw,80rem)',true,'hero'),zoom:enlarge('Redesigned desktop homepage'),
    problem:e(p.problem),approach:e(p.approach),facts:facts({...p,year:null}),
    challenge:chapter(2,challenge,row(challenge)),
-   strategy:chapter(3,strategy,row(strategy,'specimen')),
-   access:chapter(4,access,row(access,'phone'),paragraphs(p.solution)),
-   newsletters:chapter(5,newsletters,
-     row(newsletters,'reader')+`<div class="museum-history"><h3>${e(history.title)}</h3><p>${e(history.description)}</p></div>`+row(history),
-     `<div class="actions">${link('Try the newsletter reader',new URL('newsletter.html',p.live).href)}</div>`),
+   search:chapter(3,search,row(search)),
+   strategy:chapter(4,strategy,row(strategy,'specimen')),
+   access:chapter(5,access,row(access,'phone'),paragraphs(p.solution)),
+   newsletters:chapter(6,newsletters,row(newsletters,'reader'),
+     `<div class="actions">${link('Read the newsletters',new URL('newsletter.html',p.live).href)}</div>`),
    results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
    viewer:screenViewer(`<section class="screen-image" tabindex="0" aria-label="${e(p.title)} screenshot"></section>`)
  });

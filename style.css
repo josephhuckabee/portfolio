@@ -466,7 +466,6 @@ body:has(dialog[open]) { overflow: hidden }
 @media (max-width: 420px), (min-width: 768px) and (max-width: 940px) {
   .museum-palette { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
-.museum-history { grid-column: 1/-1; max-width: 60ch; margin-top: 1.5rem }
 .museum-results {
   grid-column: 1/-1;
   display: grid;
@@ -551,17 +550,6 @@ body:has(dialog[open]) { overflow: hidden }
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
-.museum-release figcaption {
-  display: grid;
-  align-items: center;
-  gap: .75rem var(--gap);
-  max-width: none;
-  margin-top: var(--gap);
-  padding-block: calc(var(--gap) * .75) calc(var(--gap) * .75 - 1rem);
-  border-top: var(--rule);
-}
-.museum-release strong { font: 400 clamp(2.5rem,5cqi,4.5rem)/1 var(--serif); letter-spacing: -.05em; color: var(--accent) }
-.museum-release figcaption span { max-width: 60ch; color: var(--ink); font-size: var(--base) }
 @container (min-width: 43rem) {
   .museum-release ol { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem }
   .museum-release li { flex-direction: column; text-align: center }
@@ -570,14 +558,12 @@ body:has(dialog[open]) { overflow: hidden }
     left: calc(100% + .25rem);
     transform: rotate(-45deg);
   }
-  .museum-release figcaption { grid-template-columns: minmax(0,1fr) minmax(0,1.7fr) }
 }
 @media (min-width: 768px) {
-  /* Match the original page and both readers in height without cropping. */
-  .museum .reader { grid-template-columns: repeat(2,minmax(0,1fr)) minmax(0,.805fr) }
+  /* Match the landscape website and portrait newsletter pages in height. */
+  .museum .reader { grid-template-columns: minmax(0,1.594fr) repeat(2,minmax(0,1fr)) }
   .museum .title h1 { font-size: min(8.3vw,7.25rem) }
   .museum .byline .lead { font-size: min(2.45vw,2rem) }
-  .museum-history { grid-column: 2 }
   .museum-results { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: calc(var(--gap) * .65) }
   .museum-results dd { font-size: min(5.5cqi,4.5rem) }
 }

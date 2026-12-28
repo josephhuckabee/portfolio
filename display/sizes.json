@@ -366,23 +366,23 @@
     ],
     "format": "webp"
   },
-  "museum-news-tablet": {
-    "w": 960,
-    "h": 968,
+  "museum-news-september": {
+    "w": 1360,
+    "h": 1760,
     "widths": [
       480,
-      720,
-      960
+      816,
+      1360
     ],
     "format": "webp"
   },
-  "museum-news": {
-    "w": 1192,
-    "h": 968,
+  "museum-news-november": {
+    "w": 1360,
+    "h": 1760,
     "widths": [
       480,
-      720,
-      1192
+      816,
+      1360
     ],
     "format": "webp"
   },

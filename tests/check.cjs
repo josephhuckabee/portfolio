@@ -79,20 +79,23 @@ const workflow=museum.split('<ol aria-label="Publishing workflow">')[1].split('<
 assert.deepEqual([...workflow.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]),
   ['Local development','GitHub version control','GitHub Actions','Secure SSH deployment',
    'InMotion production hosting','Automated production verification']);
-for(const fact of ['14 seconds','5 critical files','9 public URLs','12 pages discovered','Both services remain off','board approval']){
+for(const fact of ['Local SEO and AI search','First Contentful Paint','12 pages discovered','Both services remain off','board approval']){
  assert(museum.includes(fact),fact);
 }
+assert(!/14 seconds|Deployment safeguards|Ongoing review plan|How the structured data/i.test(museum));
+assert(!/\bAI\b|Codex/i.test(museum.split('id="publishing"')[1].split('</section>')[0]));
 assert(museum.includes('<figcaption>Before · Original homepage'));
 assert(museum.includes('<figcaption>After · Redesigned homepage'));
 const reader=museum.split('<div class="screens reader">')[1].split('</div>')[0];
 assert.deepEqual([...reader.matchAll(/<figcaption>([^<]+)/g)].map(m=>m[1]),
-  ['Original newsletter page','Desktop · Light mode','Tablet · Dark mode']);
+  ['Original newsletter page','September 2025','November 2025']);
+assert(reader.includes('museum-news-september-1360.webp')&&reader.includes('museum-news-november-1360.webp'));
 const mobile=museum.split('<div class="screens phone">')[1].split('</div>')[0];
 assert.deepEqual([...mobile.matchAll(/<figcaption>([^<]+)/g)].map(m=>m[1]),
   ['Mobile homepage','Expanded mobile menu','Printable application']);
 assert(museum.includes('href="https://historicalglassmuseum.com/newsletter.html"'));
 assert(museum.includes('local automated tests')&&museum.includes('manual accessibility verification'));
-for(const score of ['168/168','83/83','55/55','38.8%']){
+for(const score of ['168/168','1.05 s','55/55','38.8%']){
  assert(museum.includes('<dd>'+score+'</dd>'),score);
 }
 for(const score of ['168/168','38.8%'])assert(listing.includes('<strong>'+score+'</strong>'));
