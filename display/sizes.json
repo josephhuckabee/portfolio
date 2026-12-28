@@ -405,5 +405,24 @@
       1192
     ],
     "format": "webp"
+  },
+  "museum-news-desktop": {
+    "w": 1360,
+    "h": 758,
+    "widths": [
+      480,
+      816,
+      1360
+    ],
+    "format": "webp"
+  },
+  "museum-news-mobile": {
+    "w": 764,
+    "h": 1024,
+    "widths": [
+      414,
+      764
+    ],
+    "format": "webp"
   }
 }

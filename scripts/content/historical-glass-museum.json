@@ -75,14 +75,14 @@
           "alt": "The original Newsletter for Members page lists issue dates in a table. Each date links to a separate PDF."
         },
         {
-          "image": "museum-news-september",
-          "title": "September 2025",
-          "alt": "The September newsletter opens with news about the museum’s new treasurer and a blue glass paperweight from the collection."
+          "image": "museum-news-desktop",
+          "title": "Redesigned desktop experience",
+          "alt": "Light-mode newsletter interface with an issue selector, accessibility guidance and embedded PDF reader."
         },
         {
-          "image": "museum-news-november",
-          "title": "November 2025",
-          "alt": "The November newsletter features the Redlands Heritage Fair, a green glass punch bowl and news about museum tours."
+          "image": "museum-news-mobile",
+          "title": "Responsive mobile navigation",
+          "alt": "Dark-mode mobile newsletter interface with large issue selection buttons and a highlighted September 2025 issue."
         }
       ]
     },

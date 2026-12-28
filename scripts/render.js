@@ -173,7 +173,7 @@ function museumStudy(p,back,pager){
    strategy:chapter(4,strategy,row(strategy,'specimen')),
    access:chapter(5,access,row(access,'phone'),paragraphs(p.solution)),
    newsletters:chapter(6,newsletters,row(newsletters,'reader'),
-     `<div class="actions">${link('Read the newsletters',new URL('newsletter.html',p.live).href)}</div>`),
+     ``),
    results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
    viewer:screenViewer(`<section class="screen-image" tabindex="0" aria-label="${e(p.title)} screenshot"></section>`)
  });
