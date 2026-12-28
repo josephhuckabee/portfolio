@@ -139,7 +139,7 @@ function screenshots(p){
    return section(group.title,copy,`<div class="screens ${layout}">${screens}</div>`);
  });
  if(p.outcomes)rows.push(section(p.sectionTitles?.outcomes||'Outcomes',p.outcomes));
- return rows.join('\n')+screenViewer('<div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>');
+ return rows.join('\n')+screenViewer('<section class="screen-image" tabindex="0" aria-label="Screenshot"></section>');
 }
 function museumStudy(p,back,pager){
  const [challenge,strategy,access,archive,history]=p.screenGroups;
