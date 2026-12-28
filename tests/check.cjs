@@ -67,14 +67,25 @@ for(const category of ['product-design','art-direction']){
  });
 }
 const museum=read('case-studies/historical-glass-museum.html');
-const preview='href="https://josephhuckabee.github.io/historic_glass_museum_foundation/"';
+const live='href="https://historicalglassmuseum.com/"';
 const listing=work.split('id="historical-glass-museum"')[1].split('</article>')[0];
-assert(museum.includes(preview)&&listing.includes(preview));
-assert.equal(museum.match(/<h2><span class="folio">/g).length,8);
+assert(museum.includes(live)&&listing.includes(live));
+assert(museum.includes('first built in the late 1990s')&&listing.includes('first built in the late 1990s'));
+assert(museum.includes('working on online membership')&&museum.includes('mail the printed form and a check'));
+assert(!/github\.io|launch (is )?pending|seniors/i.test(museum));
+assert.deepEqual([...museum.matchAll(/<h2><span class="folio">(\d+)<\/span>/g)].map(m=>m[1]),
+  ['01','02','03','04','05','06','07','08','09','10']);
+const workflow=museum.split('<ol aria-label="Publishing workflow">')[1].split('</ol>')[0];
+assert.deepEqual([...workflow.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]),
+  ['Local development','GitHub version control','GitHub Actions','Secure SSH deployment',
+   'InMotion production hosting','Automated production verification']);
+for(const fact of ['14 seconds','5 critical files','9 public URLs','12 pages discovered','Both services remain off','board approval']){
+ assert(museum.includes(fact),fact);
+}
 assert.equal(museum.match(/<figcaption>Before · /g).length,2);
 assert.equal(museum.match(/<figcaption>After · /g).length,2);
 assert(museum.includes('local automated tests')&&museum.includes('manual accessibility verification'));
-for(const score of ['168/168','0','83/83','100%','99.6/100','100/100','38.8%']){
+for(const score of ['168/168','83/83','55/55','38.8%']){
  assert(museum.includes('<dd>'+score+'</dd>'),score);
 }
 for(const score of ['168/168','38.8%'])assert(listing.includes('<strong>'+score+'</strong>'));

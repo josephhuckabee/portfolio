@@ -43,7 +43,7 @@ function entry(p,index,tier){
       </ul>`:''}
       <div class="destinations">
         <a class="primary" href="${pathFor(p)}"><span>${action}</span><span class="sr"> for ${e(p.title)}</span> ${arrow}</a>
-        ${link('Full case study',p.study,p.title)}${link(museum?'Live preview':'Live site',p.live,p.title)}
+        ${link('Full case study',p.study,p.title)}${link('Live site',p.live,p.title)}
       </div>
     </div>
   </article>`;
@@ -109,7 +109,7 @@ function gallery(p){
  return art||videos?tabs+'<div class="visuals">'+art+videos+'</div>':'';
 }
 const enlarge=title=>'<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> '+e(title)+'</span> +</button>';
-const screenViewer=`<dialog class="screen-viewer" aria-label="Enlarged screenshot" aria-describedby="screen-status">
+const screenViewer=viewport=>`<dialog class="screen-viewer" aria-label="Enlarged screenshot" aria-describedby="screen-status">
    <form method="dialog">
      <button type="button" data-step="-1">Previous</button>
      <button type="button" data-step="1">Next</button>
@@ -117,7 +117,7 @@ const screenViewer=`<dialog class="screen-viewer" aria-label="Enlarged screensho
      <button type="submit" autofocus>Close</button>
    </form>
    <p role="status" id="screen-status"></p>
-   <div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>
+   ${viewport}
  </dialog>`;
 function screenFigure(screen,size){
  return '<figure>'+image(screen.image,screen.alt,size)+'<figcaption>'+e(screen.title)+enlarge(screen.title)+'</figcaption></figure>';
@@ -139,7 +139,7 @@ function screenshots(p){
    return section(group.title,copy,`<div class="screens ${layout}">${screens}</div>`);
  });
  if(p.outcomes)rows.push(section(p.sectionTitles?.outcomes||'Outcomes',p.outcomes));
- return rows.join('\n')+screenViewer;
+ return rows.join('\n')+screenViewer('<div class="screen-image" tabindex="0" role="region" aria-label="Screenshot"></div>');
 }
 function museumStudy(p,back,pager){
  const [challenge,strategy,access,archive,history]=p.screenGroups;
@@ -160,7 +160,7 @@ function museumStudy(p,back,pager){
   </section>`;
  return template('museum',{
    back,pager,title:e(p.title),discipline:e(discipline(p)),year:e(p.year),
-   introduction:e(p.introduction),preview:link('View live preview',p.live),
+   introduction:e(p.introduction),live:link('Visit museum website',p.live),
    hero:image(p.hero,p.alt,'min(92vw,80rem)',true,'hero'),zoom:enlarge('Redesigned desktop homepage'),
    problem:e(p.problem),approach:e(p.approach),facts:facts({...p,year:null}),
    challenge:chapter(2,challenge,row(challenge)),
@@ -168,7 +168,7 @@ function museumStudy(p,back,pager){
    access:chapter(4,access,row(access,'phone'),paragraphs(p.solution)),
    preservation:chapter(5,archive,row(archive)+`<p class="museum-history">${e(history.description)}</p>`+row(history)),
    results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
-   viewer:screenViewer
+   viewer:screenViewer(`<section class="screen-image" tabindex="0" aria-label="${e(p.title)} screenshot"></section>`)
  });
 }
 function detail(p,items){

@@ -477,19 +477,107 @@ body:has(dialog[open]) { overflow: hidden }
 .museum-results div { display: flex; flex-direction: column; border-top: var(--rule); padding-top: 1rem }
 .museum-results dd { order: -1; font: 400 clamp(2.2rem,9cqi,5rem)/1.05 var(--serif); letter-spacing: -.055em; margin-bottom: .15em }
 .museum-results dt { max-width: 30ch; color: var(--ink) }
-.museum-results div:last-child { grid-column: span 2 }
-.museum-results div:last-child dt { max-width: 44ch }
-.museum-results div:last-child dd { color: var(--accent) }
-.audit-note,.museum-status { color: var(--muted); font-size: var(--small); max-width: 78ch }
-.audit-note { grid-column: 1/-1 }
-.museum-status { border-top: var(--rule); padding-top: 1rem; margin-top: 2rem }
-.museum .actions { margin-top: .5rem }
+.museum-results div:first-child dd { color: var(--accent) }
+.museum .actions { margin-top: 1.5rem }
+.museum h3 { margin-block: 1.6em .5em }
+.museum details { border-top: var(--rule); margin-top: 1.5rem; font-size: var(--small) }
+.museum .museum-notes { grid-column: 1/-1; margin-top: 0 }
+.museum details p { max-width: 68ch }
+.museum summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent);
+  font-weight: 500;
+  padding-block: .85em;
+  min-height: 44px;
+}
+.museum summary::-webkit-details-marker { display: none }
+.museum summary:hover { color: var(--ink) }
+.museum summary::after {
+  content: "";
+  flex: none;
+  width: .6em;
+  height: .6em;
+  margin: .3em .25em 0 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.museum details[open] summary::after { transform: translateY(.25em) rotate(225deg) }
+.museum-release { grid-column: 1/-1; margin-top: calc(var(--gap) - 1rem) }
+.museum-release ol {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 2rem;
+  font-size: var(--small);
+  font-weight: 500;
+  line-height: 1.3;
+  counter-reset: stage;
+}
+.museum-release li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  counter-increment: stage;
+  text-wrap: balance;
+}
+.museum-release li::before {
+  content: counter(stage,decimal-leading-zero);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  color: var(--accent);
+  border: 1px solid;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+.museum-release li:last-child::before { background: var(--accent); color: var(--paper); border-color: var(--accent) }
+.museum-release li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + .75rem);
+  left: calc(1.35em - .25rem);
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.museum-release figcaption {
+  display: grid;
+  align-items: center;
+  gap: .75rem var(--gap);
+  max-width: none;
+  margin-top: var(--gap);
+  padding-block: calc(var(--gap) * .75) calc(var(--gap) * .75 - 1rem);
+  border-top: var(--rule);
+}
+.museum-release strong { font: 400 clamp(2.5rem,5cqi,4.5rem)/1 var(--serif); letter-spacing: -.05em; color: var(--accent) }
+.museum-release figcaption span { max-width: 60ch; color: var(--ink); font-size: var(--base) }
+@container (min-width: 43rem) {
+  .museum-release ol { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem }
+  .museum-release li { flex-direction: column; text-align: center }
+  .museum-release li:not(:last-child)::after {
+    top: calc(1.35em - .25rem);
+    left: calc(100% + .25rem);
+    transform: rotate(-45deg);
+  }
+  .museum-release figcaption { grid-template-columns: minmax(0,1fr) minmax(0,1.7fr) }
+}
 @media (min-width: 768px) {
   .museum .title h1 { font-size: min(8.3vw,7.25rem) }
   .museum .byline .lead { font-size: min(2.45vw,2rem) }
   .museum-history { grid-column: 2 }
   .museum-results { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: calc(var(--gap) * .65) }
-  .museum-results dd { font-size: min(5.9cqi,5rem) }
+  .museum-results dd { font-size: min(5.5cqi,4.5rem) }
 }
 @media (max-width: 767px) {
   .museum .byline { margin-top: .9rem }

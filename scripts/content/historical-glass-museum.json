@@ -2,7 +2,7 @@
   "screenGroups": [
     {
       "title": "The challenge",
-      "description": "The old homepage put opening hours in the news feed and the address in a narrow sidebar. I needed to make a visit easier to plan on any screen while keeping decades of museum records intact.",
+      "description": "On the old homepage, I found the weekend hours buried in the news feed and the address tucked into a sidebar. I brought hours, admission and directions together beside a photograph of the house so visitors could recognize it when they arrived.\nI organized the navigation around what people come to do, from browsing the collection to joining, donating or volunteering.",
       "screens": [
         {
           "image": "museum-original",
@@ -18,7 +18,7 @@
     },
     {
       "title": "Design strategy",
-      "description": "Seniors make up most of the museum’s audience. I chose 18px sans serif text to make details like opening hours easier to read at the default zoom level. In the homepage introduction, I used a line height of 1.6 to help readers keep their place.\nI made the “Plan Your Visit” and “Support the Museum” buttons at least 48px tall so they’re easy to tap. A 12px gap helps prevent accidental taps on the neighboring button.\nThe house’s blue siding and white trim inspired the palette. I kept the blue visit button and Libre Baskerville headings consistent across both modes.",
+      "description": "The house’s blue siding and white trim inspired the palette. I paired Libre Baskerville headings with 18px sans serif text and gave the introduction a line height of 1.6 to help readers keep their place.\nI kept the blue “Plan Your Visit” button prominent in both modes. The two main buttons are at least 48px tall, with 12px between them to reduce accidental taps.",
       "screens": [
         {
           "image": "museum-type-light",
@@ -46,7 +46,7 @@
     },
     {
       "title": "Responsive & accessible design",
-      "description": "On phones, the two main actions come before the photograph. Members can fill out the HTML application and print it, or print a blank copy to complete by hand.",
+      "description": "On phones, I put the visit and support buttons above the photograph. I also designed a membership form that works on screen and on paper. Applicants can type before printing or fill it out by hand, then mail it with a check.",
       "screens": [
         {
           "image": "museum-phone",
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "title": "Historical content preservation",
-      "description": "I checked all 35 original newsletter links and their PDF files against the archive. All 35 remain available in a collection of 52 links, grouped by year with file sizes beside each issue.",
+      "title": "Preserving the archive",
+      "description": "I replaced the dense newsletter table with a list grouped by year. Each issue has its own line and a file size so readers can decide what to download. Volunteers have a clear place to add the next issue.\nThe archive links to 52 PDFs. I preserved all 55 files in the original newsletter folder byte for byte, including older forms and an article.",
       "screens": [
         {
           "image": "museum-news-before",
@@ -83,7 +83,7 @@
     },
     {
       "title": "Museum history and collections",
-      "description": "I kept the museum’s history alongside its collection, restoring missing photographs, founder biographies and accounts of how the collection grew.",
+      "description": "I restored missing photographs and founder biographies, kept the gallery images with their collection stories and preserved public documents, including the photography guidelines and a community news article.",
       "screens": [
         {
           "image": "museum-history",
@@ -100,23 +100,23 @@
   ],
   "metrics": [
     {
-      "value": "168/168",
-      "label": "Browser configurations passed",
-      "summary": "Browser configurations passed",
+      "value": "55/55",
+      "label": "PDFs preserved in the newsletter archive",
       "kind": "Measured outcome",
       "verified": true,
       "period": "December 2026",
-      "source": "Museum regression audit",
-      "method": "Playwright across 168 browser configurations"
+      "source": "Newsletter reconciliation",
+      "method": "Compared original and current PDFs byte for byte"
     },
     {
-      "value": "0",
-      "label": "Confirmed violations in automated accessibility checks",
+      "value": "168/168",
+      "label": "Page and browser tests passed",
+      "summary": "Page and browser tests passed",
       "kind": "Measured outcome",
       "verified": true,
       "period": "December 2026",
       "source": "Museum regression audit",
-      "method": "Automated axe-core checks"
+      "method": "Playwright across 14 pages and 12 test configurations"
     },
     {
       "value": "83/83",
@@ -128,35 +128,8 @@
       "method": "Internal destination checks"
     },
     {
-      "value": "100%",
-      "label": "Original newsletter PDF links preserved",
-      "kind": "Measured outcome",
-      "verified": true,
-      "period": "December 2026",
-      "source": "Newsletter reconciliation",
-      "method": "Compared 35 PDF links and files with the original archive"
-    },
-    {
-      "value": "99.6/100",
-      "label": "Average mobile Lighthouse performance score",
-      "kind": "Measured outcome",
-      "verified": true,
-      "period": "December 2026",
-      "source": "Local Lighthouse audit",
-      "method": "14-page mobile mean, rounded to one decimal"
-    },
-    {
-      "value": "100/100",
-      "label": "Average desktop Lighthouse performance score",
-      "kind": "Measured outcome",
-      "verified": true,
-      "period": "December 2026",
-      "source": "Local Lighthouse audit",
-      "method": "14-page desktop mean"
-    },
-    {
       "value": "38.8%",
-      "label": "Reduction in mobile homepage Largest Contentful Paint after image optimization",
+      "label": "Lower Largest Contentful Paint on the mobile homepage in local tests",
       "summary": "Lower mobile LCP in local tests",
       "kind": "Measured outcome",
       "verified": true,
