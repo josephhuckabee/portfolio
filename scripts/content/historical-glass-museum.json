@@ -67,17 +67,17 @@
     },
     {
       "title": "An interactive newsletter reader",
-      "description": "On the old site, clicking a newsletter link opened the PDF on a separate page. To read another issue, visitors had to return to the list.\nI placed the featured newsletters beside an embedded PDF viewer. Now readers can select a date to switch issues without leaving the page. I kept the full archive below the viewer, organized by year.",
+      "description": "On the old site, each newsletter opened as a PDF on a separate page. Readers had to go back to the list to choose another issue.\nI added an interactive reader for featured newsletters. Selecting a date updates the newsletter and highlights the active issue without leaving the page. The full archive is still available below, organized by year.",
       "screens": [
         {
-          "image": "museum-news-before",
-          "title": "Before · PDF on a separate page",
-          "alt": "The September 2025 newsletter fills the browser. The sidebar shows pages within the PDF, with no way to select another issue."
+          "image": "museum-news",
+          "title": "Desktop · Light mode",
+          "alt": "September 2025 is highlighted beside the open newsletter. Page thumbnails let readers move through the six-page issue."
         },
         {
-          "image": "museum-news",
-          "title": "After · Featured issues on the same page",
-          "alt": "September 2025 is highlighted in the list of featured issues beside the open newsletter. Other issue dates remain available to select."
+          "image": "museum-news-tablet",
+          "title": "Tablet · Dark mode",
+          "alt": "November 2025 is highlighted in the dark issue list. The first page fills the width of the viewer beside it."
         }
       ]
     },

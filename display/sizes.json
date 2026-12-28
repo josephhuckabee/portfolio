@@ -355,13 +355,13 @@
     ],
     "format": "webp"
   },
-  "museum-news-before": {
-    "w": 1084,
-    "h": 880,
+  "museum-news-tablet": {
+    "w": 960,
+    "h": 968,
     "widths": [
       480,
       720,
-      1084
+      960
     ],
     "format": "webp"
   },

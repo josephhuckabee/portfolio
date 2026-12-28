@@ -151,7 +151,12 @@ function museumStudy(p,back,pager){
  const row=(group,layout='tablet')=>{
    const size=layout==='phone'?'(min-width:768px) min(27vw,19rem), min(85vw,19rem)':
      layout==='specimen'?'(min-width:768px) min(45vw,32rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
-   return `<div class="screens ${layout}">${group.screens.map(s=>s.palette?specimen(s,size):screenFigure(s,size)).join('\n')}</div>`;
+   const screens=group.screens.map((s,i)=>{
+     if(s.palette)return specimen(s,size);
+     if(layout==='reader')return screenFigure(s,`(min-width:768px) ${i?'min(41vw,35rem)':'min(51vw,44rem)'}, 92vw`);
+     return screenFigure(s,size);
+   });
+   return `<div class="screens ${layout}">${screens.join('\n')}</div>`;
  };
  const chapter=(n,group,visuals,more='')=>`<section class="screen-group">
     <h2><span class="folio">0${n}</span>${e(group.title)}</h2>
@@ -166,7 +171,9 @@ function museumStudy(p,back,pager){
    challenge:chapter(2,challenge,row(challenge)),
    strategy:chapter(3,strategy,row(strategy,'specimen')),
    access:chapter(4,access,row(access,'phone'),paragraphs(p.solution)),
-   newsletters:chapter(5,newsletters,row(newsletters)+`<div class="museum-history"><h3>${e(history.title)}</h3><p>${e(history.description)}</p></div>`+row(history)),
+   newsletters:chapter(5,newsletters,
+     row(newsletters,'reader')+`<div class="museum-history"><h3>${e(history.title)}</h3><p>${e(history.description)}</p></div>`+row(history),
+     `<div class="actions">${link('Try the newsletter reader',new URL('newsletter.html',p.live).href)}</div>`),
    results:p.metrics.map(m=>`<div><dt>${e(m.label)}</dt><dd>${e(m.value)}</dd></div>`).join('\n'),
    viewer:screenViewer(`<section class="screen-image" tabindex="0" aria-label="${e(p.title)} screenshot"></section>`)
  });

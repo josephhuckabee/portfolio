@@ -82,8 +82,12 @@ assert.deepEqual([...workflow.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]),
 for(const fact of ['14 seconds','5 critical files','9 public URLs','12 pages discovered','Both services remain off','board approval']){
  assert(museum.includes(fact),fact);
 }
-assert.equal(museum.match(/<figcaption>Before · /g).length,2);
-assert.equal(museum.match(/<figcaption>After · /g).length,2);
+assert(museum.includes('<figcaption>Before · Original homepage'));
+assert(museum.includes('<figcaption>After · Redesigned homepage'));
+const reader=museum.split('<div class="screens reader">')[1].split('</div>')[0];
+assert(reader.includes('<figcaption>Desktop · Light mode'));
+assert(reader.includes('<figcaption>Tablet · Dark mode'));
+assert(museum.includes('href="https://historicalglassmuseum.com/newsletter.html"'));
 assert(museum.includes('local automated tests')&&museum.includes('manual accessibility verification'));
 for(const score of ['168/168','83/83','55/55','38.8%']){
  assert(museum.includes('<dd>'+score+'</dd>'),score);
