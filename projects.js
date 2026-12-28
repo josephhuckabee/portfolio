@@ -42,7 +42,7 @@ module.exports = [
     "tier": "flagship",
     "discipline": "Product Design / UX",
     "description": "I modernized a museum website first built in the late 1990s, from the way visitors plan a trip to the way the museum publishes updates.",
-    "metaDescription": "Joseph Huckabee modernized the Historical Glass Museum’s late-1990s website, rebuilding navigation, preserving the archive and automating updates.",
+    "metaDescription": "Joseph Huckabee redesigned the Historical Glass Museum website with clearer navigation, an interactive newsletter reader and automated publishing.",
     "seoTitle": "Historical Glass Museum | Product Design Case Study | Joseph Huckabee",
     "tags": ["Product design", "Art direction", "UX/UI", "Information architecture", "Accessibility", "Front-end implementation", "Technical SEO", "Analytics"],
     "alt": "Redesigned Historical Glass Museum homepage with the blue Victorian house, visit and support links, weekend hours and directions.",
