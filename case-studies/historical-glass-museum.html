@@ -84,27 +84,29 @@
 <figure><picture class=""><source type="image/webp" srcset="/display/museum-news-480.webp 480w, /display/museum-news-720.webp 720w, /display/museum-news-1192.webp 1192w" sizes="(min-width:768px) min(45vw,39rem), 92vw"><img src="/display/museum-news-1192.webp" alt="The redesigned archive lists each issue on its own line under a year heading with its PDF size." width="1192" height="968" draggable="false" loading="lazy" decoding="async"></picture><figcaption>After · Archive by year<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> After · Archive by year</span> +</button></figcaption></figure></div><p class="museum-history">I restored missing photographs and founder biographies, kept the gallery images with their collection stories and preserved public documents, including the photography guidelines and a community news article.</p><div class="screens tablet"><figure><picture class=""><source type="image/webp" srcset="/display/museum-history-480.webp 480w, /display/museum-history-720.webp 720w, /display/museum-history-1192.webp 1192w" sizes="(min-width:768px) min(45vw,39rem), 92vw"><img src="/display/museum-history-1192.webp" alt="A photograph of the Redlands house accompanies the history of the museum and its founding in 1976." width="1192" height="784" draggable="false" loading="lazy" decoding="async"></picture><figcaption>The museum’s history<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> The museum’s history</span> +</button></figcaption></figure>
 <figure><picture class=""><source type="image/webp" srcset="/display/museum-collection-480.webp 480w, /display/museum-collection-720.webp 720w, /display/museum-collection-1192.webp 1192w" sizes="(min-width:768px) min(45vw,39rem), 92vw"><img src="/display/museum-collection-1192.webp" alt="Gallery photographs show an apple-green sugar and creamer set, cut crystal and a Fenton glass display." width="1192" height="784" draggable="false" loading="lazy" decoding="async"></picture><figcaption>American glass collection<button type="button" class="enlarge" hidden aria-haspopup="dialog">Enlarge<span class="sr"> American glass collection</span> +</button></figcaption></figure></div>
   </section>
-  <section class="screen-group">
+  <section class="screen-group" id="testing">
     <h2><span class="folio">06</span>Testing the redesign</h2>
     <div class="screen-copy">
-      <p>The house photograph helps visitors recognize the museum, but it was also slowing down the homepage. I optimized the image and used Lighthouse to check how quickly the main content appeared on mobile.</p>
-      <p>I tested the reusable layouts across 14 pages. My local automated tests found no broken images or horizontal overflow. The axe-core checks flagged no accessibility violations.</p>
+      <p>I used Playwright to check the redesign across browsers and screen sizes, axe-core to flag accessibility issues and Lighthouse to measure performance. After optimizing the photograph of the museum, I ran the tests again to see how much sooner the main content appeared on mobile.</p>
+      <p>AI helped me create and run these checks. I could repeat the same tests across 14 pages and catch problems that were easy to miss in a visual review.</p>
+      <p>The results give me a technical baseline. I still need manual accessibility verification and usability testing with real visitors to understand where people encounter barriers.</p>
     </div>
     <dl class="museum-results"><div><dt>PDFs preserved in the newsletter archive</dt><dd>55/55</dd></div>
 <div><dt>Page and browser tests passed</dt><dd>168/168</dd></div>
 <div><dt>Internal destinations verified</dt><dd>83/83</dd></div>
 <div><dt>Lower Largest Contentful Paint on the mobile homepage in local tests</dt><dd>38.8%</dd></div></dl>
     <details class="museum-notes">
-      <summary>How I tested the site</summary>
-      <p>I ran Playwright checks across screen sizes and browsers. Automated checks can miss barriers, so manual accessibility verification remains part of the work.</p>
-      <p>Mobile homepage Largest Contentful Paint fell from about 3.8 seconds to a three-run median of 2.33 seconds in local tests. Across 14 pages, Lighthouse performance scores averaged 99.6 out of 100 on mobile and 100 on desktop. These lab results describe test conditions. Visitors’ devices and connections vary.</p>
+      <summary>What the local tests measured</summary>
+      <p>My local automated tests found no broken images or content extending beyond the screen. The axe-core checks flagged no accessibility violations.</p>
+      <p>On the mobile homepage, Largest Contentful Paint fell from about 3.8 seconds to a median of 2.33 seconds across three runs. Lighthouse performance scores averaged 99.6 out of 100 on mobile and 100 on desktop across 14 pages. Actual load times vary with each visitor’s device and connection.</p>
     </details>
   </section>
-  <section class="screen-group">
+  <section class="screen-group" id="publishing">
     <h2><span class="folio">07</span>Publishing an update</h2>
     <div class="screen-copy">
-      <p>Publishing a newsletter used to mean uploading files by hand in cPanel. I kept the museum’s InMotion hosting and made GitHub the source of truth for content and code. Now I can trace each issue and its archive entry to the same update.</p>
-      <p>I use VS Code to work on the site locally and the terminal to review Git changes and run tests. I configured the deployment stage of the CI/CD workflow in GitHub Actions. A push to the main branch publishes the update and checks the live site.</p>
+      <p>Publishing a newsletter used to mean uploading files by hand in cPanel. I wanted to cut down on repetitive work and make it easy to trace each issue and its archive entry to the same update.</p>
+      <p>With AI assistance, I set up automated publishing through GitHub Actions while keeping the museum’s existing InMotion hosting.</p>
+      <p>I make changes locally in VS Code, then use the terminal to review them in Git and run tests. GitHub keeps a record of each change. When I push to the main branch, GitHub Actions publishes the update and checks the live site.</p>
     </div>
     <figure class="museum-release">
       <ol aria-label="Publishing workflow">
@@ -122,9 +124,10 @@
     </figure>
     <details class="museum-notes">
       <summary>Deployment safeguards and troubleshooting</summary>
-      <p>I configured SSH authentication with dedicated, restricted credentials stored as encrypted GitHub Actions secrets. The workflow verifies the server’s identity, runs one deployment at a time and removes temporary credentials even if a release fails.</p>
-      <p>I reviewed legacy server directories and kept backups, obsolete site copies and development files out of routine updates. Only eligible website files tracked in Git can deploy. The transfer preserves production file permissions.</p>
-      <p>When a release failed, I read the logs to isolate the problem. All five files had passed verification, but the HTTP availability check failed. I changed how the check identified itself to the server and confirmed that all nine URLs returned HTTP 200 on the next run.</p>
+      <p>I gave the publishing workflow its own restricted SSH credentials and stored them as encrypted secrets in GitHub Actions. The CI/CD workflow verifies the server’s identity, runs one update at a time and removes temporary credentials after each attempt.</p>
+      <p>After reviewing the old server directories, I kept backups and obsolete files out of routine updates. The workflow transfers only eligible website files tracked in Git and preserves their permissions on the live server.</p>
+      <p>When an early run failed, I reviewed the results with AI assistance. All five files had arrived, but the live site check had failed. I corrected how the check identified itself to the server and verified that all nine URLs responded successfully on the next run.</p>
+      <p>I learned to check delivery and availability separately. A file can reach the server even when a visitor can’t open the page.</p>
     </details>
   </section>
   <section class="screen-group">
