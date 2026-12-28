@@ -573,13 +573,16 @@ body:has(dialog[open]) { overflow: hidden }
   .museum-release figcaption { grid-template-columns: minmax(0,1fr) minmax(0,1.7fr) }
 }
 @media (min-width: 768px) {
-  /* The two reader captures share a height of 968px. */
-  .museum .reader { grid-template-columns: minmax(0,1192fr) minmax(0,960fr) }
+  /* Match the original page and both readers in height without cropping. */
+  .museum .reader { grid-template-columns: repeat(2,minmax(0,1fr)) minmax(0,.805fr) }
   .museum .title h1 { font-size: min(8.3vw,7.25rem) }
   .museum .byline .lead { font-size: min(2.45vw,2rem) }
   .museum-history { grid-column: 2 }
   .museum-results { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: calc(var(--gap) * .65) }
   .museum-results dd { font-size: min(5.5cqi,4.5rem) }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .museum :is(.reader,.phone) figcaption { flex-direction: column; align-items: flex-start }
 }
 @media (max-width: 767px) {
   .museum .byline { margin-top: .9rem }

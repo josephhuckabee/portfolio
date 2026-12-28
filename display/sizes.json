@@ -330,28 +330,39 @@
     "format": "webp"
   },
   "museum-phone": {
-    "w": 780,
-    "h": 1688,
+    "w": 828,
+    "h": 1792,
     "widths": [
-      390,
-      780
+      414,
+      828
+    ],
+    "format": "webp"
+  },
+  "museum-menu": {
+    "w": 828,
+    "h": 1792,
+    "widths": [
+      414,
+      828
     ],
     "format": "webp"
   },
   "museum-apply": {
-    "w": 780,
-    "h": 1688,
+    "w": 828,
+    "h": 1792,
     "widths": [
-      390,
-      780
+      414,
+      828
     ],
     "format": "webp"
   },
-  "museum-levels": {
-    "w": 390,
-    "h": 844,
+  "museum-news-original": {
+    "w": 1084,
+    "h": 880,
     "widths": [
-      390
+      480,
+      720,
+      1084
     ],
     "format": "webp"
   },

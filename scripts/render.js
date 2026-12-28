@@ -153,7 +153,7 @@ function museumStudy(p,back,pager){
      layout==='specimen'?'(min-width:768px) min(45vw,32rem), min(92vw,32rem)':'(min-width:768px) min(45vw,39rem), 92vw';
    const screens=group.screens.map((s,i)=>{
      if(s.palette)return specimen(s,size);
-     if(layout==='reader')return screenFigure(s,`(min-width:768px) ${i?'min(41vw,35rem)':'min(51vw,44rem)'}, 92vw`);
+     if(layout==='reader')return screenFigure(s,`(min-width:768px) ${i===2?'min(26vw,22rem)':'min(32vw,28rem)'}, 92vw`);
      return screenFigure(s,size);
    });
    return `<div class="screens ${layout}">${screens.join('\n')}</div>`;

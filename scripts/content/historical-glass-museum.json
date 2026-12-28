@@ -51,17 +51,17 @@
         {
           "image": "museum-phone",
           "title": "Mobile homepage",
-          "alt": "A compact menu and two full-width buttons appear above the photograph of the Victorian house."
+          "alt": "The museum logo sits opposite the Menu button. Visit and support buttons appear above the photograph of the Victorian house."
+        },
+        {
+          "image": "museum-menu",
+          "title": "Expanded mobile menu",
+          "alt": "The menu opens beneath the museum logo with links to Home, Visit, Collections, About, Membership and Contact, followed by an outlined Donate button."
         },
         {
           "image": "museum-apply",
           "title": "Printable application",
           "alt": "Instructions explain that members mail the printed form. Radio buttons distinguish a new membership from a renewal."
-        },
-        {
-          "image": "museum-levels",
-          "title": "Membership options",
-          "alt": "The dark mode application lists membership levels and fees vertically above an optional donation field."
         }
       ]
     },
@@ -69,6 +69,11 @@
       "title": "An interactive newsletter reader",
       "description": "On the old site, each newsletter opened as a PDF on a separate page. Readers had to go back to the list to choose another issue.\nI added an interactive reader for featured newsletters. Selecting a date updates the newsletter and highlights the active issue without leaving the page. The full archive is still available below, organized by year.",
       "screens": [
+        {
+          "image": "museum-news-original",
+          "title": "Original newsletter page",
+          "alt": "The original Newsletter for Members page lists issue dates in a table. Each date links to a separate PDF."
+        },
         {
           "image": "museum-news",
           "title": "Desktop · Light mode",

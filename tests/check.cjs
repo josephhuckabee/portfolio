@@ -85,8 +85,11 @@ for(const fact of ['14 seconds','5 critical files','9 public URLs','12 pages dis
 assert(museum.includes('<figcaption>Before · Original homepage'));
 assert(museum.includes('<figcaption>After · Redesigned homepage'));
 const reader=museum.split('<div class="screens reader">')[1].split('</div>')[0];
-assert(reader.includes('<figcaption>Desktop · Light mode'));
-assert(reader.includes('<figcaption>Tablet · Dark mode'));
+assert.deepEqual([...reader.matchAll(/<figcaption>([^<]+)/g)].map(m=>m[1]),
+  ['Original newsletter page','Desktop · Light mode','Tablet · Dark mode']);
+const mobile=museum.split('<div class="screens phone">')[1].split('</div>')[0];
+assert.deepEqual([...mobile.matchAll(/<figcaption>([^<]+)/g)].map(m=>m[1]),
+  ['Mobile homepage','Expanded mobile menu','Printable application']);
 assert(museum.includes('href="https://historicalglassmuseum.com/newsletter.html"'));
 assert(museum.includes('local automated tests')&&museum.includes('manual accessibility verification'));
 for(const score of ['168/168','83/83','55/55','38.8%']){
